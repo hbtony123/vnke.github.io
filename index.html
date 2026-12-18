@@ -76,6 +76,24 @@
         .social-link { color: white; font-size: 1.3rem; transition: all 0.3s ease; text-decoration: none; }
         .social-link:hover { transform: scale(1.2); color: var(--accent); }
         @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } .section-title { font-size: 1.6rem; } .grid { grid-template-columns: 1fr; } .quote-text { font-size: 1.1rem; } .modal-content { padding: 1.5rem; } .modal-title { font-size: 1.5rem; } }
+    
+        /* WorkBuddy AI 指南入口 */
+        .promo-wb { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.5rem 0; }
+        .promo-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 2rem; background: linear-gradient(135deg, #243c36 0%, #2f6a5d 55%, #3a8f7a 100%); color: #fff; border-radius: 24px; padding: 2.6rem 2.8rem; box-shadow: 0 24px 50px -30px rgba(45, 74, 66, 0.7); }
+        .promo-card::after { content: ""; position: absolute; right: -70px; top: -70px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(138, 201, 181, 0.4), transparent 65%); pointer-events: none; }
+        .promo-tag { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 0.9rem; }
+        .promo-copy h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; margin-bottom: 0.7rem; color: #fff; }
+        .promo-copy p { color: rgba(255, 255, 255, 0.78); font-size: 0.98rem; line-height: 1.75; max-width: 620px; margin-bottom: 1.4rem; }
+        .promo-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+        .promo-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.72rem 1.5rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: transform 0.2s, background 0.2s; }
+        .promo-btn.primary { background: #fff; color: #2d4a42; }
+        .promo-btn.primary:hover { transform: translateY(-2px); background: #f0f7f0; }
+        .promo-btn.ghost { border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; }
+        .promo-btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
+        .promo-badge { position: relative; z-index: 1; flex: none; width: 150px; height: 150px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 1px dashed rgba(255, 255, 255, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+        .promo-badge b { font-size: 2.6rem; line-height: 1; letter-spacing: -0.02em; }
+        .promo-badge span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); }
+        @media (max-width: 768px) { .promo-card { flex-direction: column; align-items: flex-start; padding: 2rem 1.6rem; gap: 1.4rem; } .promo-badge { display: none; } }
     </style>
 </head>
 <body>
@@ -90,6 +108,20 @@
     <section class="daily-quote">
         <div class="quote-text" id="daily-quote">"在信息过载的时代，清晰就是力量。"</div>
         <div class="quote-author">— 每日商业金句</div>
+    </section>
+    <section class="promo-wb">
+        <div class="promo-card">
+            <div class="promo-copy">
+                <span class="promo-tag">新推荐 · AI 工具指南</span>
+                <h2>把 AI 变成你的桌面同事</h2>
+                <p>WorkBuddy AI 使用指南：它能读写本地文件、做表格和 PPT、跑定时任务。通过指南里的链接注册，新人立得 450 积分。</p>
+                <div class="promo-actions">
+                    <a class="promo-btn primary" href="workbuddy/">阅读指南 →</a>
+                    <a class="promo-btn ghost" href="workbuddy/en/" hreflang="en" lang="en">English</a>
+                </div>
+            </div>
+            <div class="promo-badge" aria-hidden="true"><b>450</b><span>新人积分</span></div>
+        </div>
     </section>
     <section class="content-section" id="content">
         <h2 class="section-title">🔥 热门商业冷知识</h2>
