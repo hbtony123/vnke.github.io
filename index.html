@@ -1,493 +1,547 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VNKE - 一分钟商业智慧</title>
-    <meta name="description" content="VNKE - 一分钟商业智慧。用娱乐化的方式传递商业洞察、职场智慧和创业故事。每天一分钟，让你的认知升级。">
-    <meta name="keywords" content="商业知识，职场智慧，创业故事，商业冷知识，一分钟课堂，知识娱乐，VNKE">
-    <meta name="author" content="VNKE">
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💡</text></svg>">
-    <style>
-        :root { 
-            --primary: #4a9f8a; 
-            --primary-dark: #3a8f7a; 
-            --secondary: #6ab5a0; 
-            --accent: #8ac9b5; 
-            --dark: #2d4a42; 
-            --light: #f0f7f0; 
-            --gray: #6b8c85; 
-            --gradient: linear-gradient(135deg, #4a9f8a 0%, #6ab5a0 100%);
-            --bg-gradient: linear-gradient(135deg, #e6f7f0 0%, #f0f7f0 100%);
-        }
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif; line-height: 1.6; color: var(--dark); background: var(--bg-gradient); overflow-x: hidden; }
-        .hero { min-height: 100vh; background: var(--gradient); display: flex; align-items: center; justify-content: center; text-align: center; padding: 2rem; position: relative; overflow: hidden; }
-        .hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="white" opacity="0.1"/></svg>'); background-size: 50px 50px; animation: float 20s infinite linear; }
-        @keyframes float { 0% { transform: translateY(0) rotate(0deg); } 100% { transform: translateY(-100px) rotate(360deg); } }
-        .hero-content { position: relative; z-index: 2; max-width: 800px; }
-        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); font-weight: 800; color: white; margin-bottom: 1rem; text-shadow: 2px 2px 4px rgba(0,0,0,0.3); animation: fadeInUp 0.8s ease; letter-spacing: 2px; }
-        .hero .logo { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Segoe UI Emoji', sans-serif; font-weight: 700; background: linear-gradient(135deg, #ffffff 0%, #d4f0e6 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; display: inline-block; position: relative; }
-        .hero .logo::after { content: '.com'; font-size: 0.6em; vertical-align: super; color: rgba(255,255,255,0.8); margin-left: 2px; }
-        .hero p { font-size: clamp(1.1rem, 3vw, 1.5rem); color: rgba(255,255,255,0.9); margin-bottom: 2rem; animation: fadeInUp 0.8s ease 0.2s both; }
-        .hero .tagline { font-size: clamp(0.9rem, 2.5vw, 1.2rem); color: rgba(255,255,255,0.8); font-style: italic; margin-bottom: 3rem; animation: fadeInUp 0.8s ease 0.4s both; }
-        .cta-button { display: inline-block; padding: 1rem 2.5rem; background: white; color: var(--primary); font-size: 1.1rem; font-weight: 600; text-decoration: none; border-radius: 50px; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(0,0,0,0.2); animation: fadeInUp 0.8s ease 0.6s both; }
-        .cta-button:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.3); }
-        @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px); } to { opacity: 1; transform: translateY(0); } }
-        .daily-quote { background: white; padding: 2rem 1.5rem; text-align: center; border-bottom: 1px solid #e2e8f0; }
-        .quote-text { font-size: 1.2rem; font-style: italic; color: var(--dark); margin-bottom: 0.5rem; max-width: 800px; margin-left: auto; margin-right: auto; }
-        .quote-author { color: var(--gray); font-size: 0.9rem; }
-        .content-section { padding: 2rem 1.5rem; max-width: 900px; margin: 0 auto; }
-        .section-title { text-align: center; font-size: 1.8rem; margin-bottom: 0.8rem; color: var(--dark); }
-        .section-subtitle { text-align: center; color: var(--gray); margin-bottom: 1.5rem; font-size: 0.9rem; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin-bottom: 2rem; }
-        .card { background: white; border-radius: 10px; padding: 1.2rem; box-shadow: 0 2px 8px rgba(0,0,0,0.06); transition: all 0.2s ease; cursor: pointer; position: relative; overflow: hidden; }
-        .card::before { content: ''; position: absolute; top: 0; left: 0; width: 5px; height: 100%; background: var(--gradient); }
-        .card:hover { transform: translateY(-3px); box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
-        .card-icon { font-size: 2rem; margin-bottom: 0.6rem; }
-        .card h3 { font-size: 1.1rem; margin-bottom: 0.5rem; color: var(--dark); }
-        .card p { color: var(--gray); font-size: 0.85rem; line-height: 1.5; margin-bottom: 0.6rem; }
-        .card-tag { display: inline-block; padding: 0.2rem 0.6rem; background: rgba(74, 159, 138, 0.15); color: var(--primary); border-radius: 12px; font-size: 0.7rem; font-weight: 500; }
-        .random-section { text-align: center; padding: 2rem 1.5rem; background: linear-gradient(135deg, #e6f7f0 0%, #d4f0e6 100%); }
-        .random-btn { background: var(--gradient); color: white; border: none; padding: 0.8rem 2rem; font-size: 1rem; font-weight: 600; border-radius: 50px; cursor: pointer; transition: all 0.3s ease; box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4); }
-        .random-btn:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6); }
-        #random-card { margin-top: 1.5rem; display: none; }
-        /* 详情模态框 */
-        .modal-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1rem; }
-        .modal-content { background: white; border-radius: 15px; max-width: 800px; width: 100%; max-height: 90vh; overflow-y: auto; padding: 2rem; position: relative; }
-        .modal-close { position: absolute; top: 1rem; right: 1rem; background: none; border: none; font-size: 1.5rem; cursor: pointer; color: var(--gray); }
-        .modal-header { margin-bottom: 1.5rem; }
-        .modal-icon { font-size: 3rem; margin-bottom: 1rem; }
-        .modal-title { font-size: 1.8rem; margin-bottom: 0.5rem; color: var(--dark); }
-        .modal-tag { display: inline-block; padding: 0.3rem 0.8rem; background: rgba(74, 159, 138, 0.15); color: var(--primary); border-radius: 15px; font-size: 0.9rem; font-weight: 500; }
-        .modal-section { margin-bottom: 2rem; }
-        .modal-section h3 { font-size: 1.3rem; margin-bottom: 0.8rem; color: var(--dark); border-bottom: 2px solid var(--primary); padding-bottom: 0.3rem; }
-        .modal-section p { color: var(--gray); line-height: 1.7; margin-bottom: 1rem; }
-        .case-list { list-style: none; padding-left: 0; }
-        .case-list li { background: #f8fafc; border-left: 4px solid var(--primary); padding: 1rem; margin-bottom: 1rem; border-radius: 0 8px 8px 0; }
-        .case-list strong { color: var(--dark); }
-        .related-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
-        .related-tag { padding: 0.3rem 0.8rem; background: #f1f5f9; color: var(--gray); border-radius: 12px; font-size: 0.8rem; }
-        footer { background: var(--dark); color: white; text-align: center; padding: 2rem 1.5rem; margin-top: 3rem; }
-        .footer-content { max-width: 600px; margin: 0 auto; }
-        .footer-logo { font-size: 1.8rem; font-weight: 700; margin-bottom: 0.8rem; }
-        .footer-text { color: rgba(255,255,255,0.7); margin-bottom: 1.5rem; }
-        .social-links { display: flex; justify-content: center; gap: 1.2rem; margin-bottom: 1.5rem; }
-        .social-link { color: white; font-size: 1.3rem; transition: all 0.3s ease; text-decoration: none; }
-        .social-link:hover { transform: scale(1.2); color: var(--accent); }
-        @media (max-width: 768px) { .hero h1 { font-size: 2.2rem; } .section-title { font-size: 1.6rem; } .grid { grid-template-columns: 1fr; } .quote-text { font-size: 1.1rem; } .modal-content { padding: 1.5rem; } .modal-title { font-size: 1.5rem; } }
-    
-        /* WorkBuddy AI 指南入口 */
-        .promo-wb { max-width: 1180px; margin: 0 auto; padding: 2.5rem 1.5rem 0; }
-        .promo-card { position: relative; overflow: hidden; display: flex; align-items: center; justify-content: space-between; gap: 2rem; background: linear-gradient(135deg, #243c36 0%, #2f6a5d 55%, #3a8f7a 100%); color: #fff; border-radius: 24px; padding: 2.6rem 2.8rem; box-shadow: 0 24px 50px -30px rgba(45, 74, 66, 0.7); }
-        .promo-card::after { content: ""; position: absolute; right: -70px; top: -70px; width: 260px; height: 260px; border-radius: 50%; background: radial-gradient(circle, rgba(138, 201, 181, 0.4), transparent 65%); pointer-events: none; }
-        .promo-tag { display: inline-block; padding: 0.3rem 0.8rem; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-size: 0.8rem; letter-spacing: 0.08em; margin-bottom: 0.9rem; }
-        .promo-copy h2 { font-size: clamp(1.5rem, 3vw, 2rem); line-height: 1.25; margin-bottom: 0.7rem; color: #fff; }
-        .promo-copy p { color: rgba(255, 255, 255, 0.78); font-size: 0.98rem; line-height: 1.75; max-width: 620px; margin-bottom: 1.4rem; }
-        .promo-actions { display: flex; flex-wrap: wrap; gap: 0.7rem; }
-        .promo-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.72rem 1.5rem; border-radius: 999px; font-weight: 600; font-size: 0.95rem; text-decoration: none; transition: transform 0.2s, background 0.2s; }
-        .promo-btn.primary { background: #fff; color: #2d4a42; }
-        .promo-btn.primary:hover { transform: translateY(-2px); background: #f0f7f0; }
-        .promo-btn.ghost { border: 1px solid rgba(255, 255, 255, 0.35); color: #fff; }
-        .promo-btn.ghost:hover { background: rgba(255, 255, 255, 0.12); }
-        .promo-badge { position: relative; z-index: 1; flex: none; width: 150px; height: 150px; border-radius: 50%; background: rgba(255, 255, 255, 0.08); border: 1px dashed rgba(255, 255, 255, 0.35); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
-        .promo-badge b { font-size: 2.6rem; line-height: 1; letter-spacing: -0.02em; }
-        .promo-badge span { font-size: 0.85rem; color: rgba(255, 255, 255, 0.75); }
-        @media (max-width: 768px) { .promo-card { flex-direction: column; align-items: flex-start; padding: 2rem 1.6rem; gap: 1.4rem; } .promo-badge { display: none; } }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy AI 使用指南：把 AI 变成你的桌面同事（新人注册领 450 积分）</title>
+<meta name="description" content="一篇讲清楚 WorkBuddy AI 是什么、能做什么、怎么上手的指南。腾讯出品的桌面 AI Agent：读写本地文件、生成文档表格 PPT、定时任务、专家与技能。通过本页链接注册，新人立得 450 积分。">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313161b'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' fill='none' stroke='%23ff4d2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vnke.com/">
+<link rel="alternate" hreflang="zh-CN" href="https://vnke.com/">
+<link rel="alternate" hreflang="en" href="https://vnke.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://vnke.com/en/">
+<script>
+(function () {
+  try {
+    var p = location.pathname.replace(/\/+$/, '') || '/';
+    var isEn = p === '/en' || p.indexOf('/en/') === 0;
+    var q = new URLSearchParams(location.search);
+    if (q.get('lang')) return;
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+    var primary = String(langs[0] || 'en').toLowerCase();
+    var want = pref || (primary.indexOf('zh') === 0 ? 'zh' : 'en');
+    if (want === 'zh' && isEn) { location.replace('/' + location.search + location.hash); return; }
+    if (want === 'en' && !isEn) { location.replace('/en/' + location.search + location.hash); return; }
+  } catch (e) {}
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="assets/styles.css">
 </head>
 <body>
-    <section class="hero">
-        <div class="hero-content">
-            <h1><span class="logo">vnke</span></h1>
-            <p>一分钟商业智慧</p>
-            <p class="tagline">用娱乐化的方式，让知识变得有趣</p>
-            <a href="#content" class="cta-button">开始探索</a>
-        </div>
-    </section>
-    <section class="daily-quote">
-        <div class="quote-text" id="daily-quote">"在信息过载的时代，清晰就是力量。"</div>
-        <div class="quote-author">— 每日商业金句</div>
-    </section>
-    <section class="promo-wb">
-        <div class="promo-card">
-            <div class="promo-copy">
-                <span class="promo-tag">新推荐 · AI 工具指南</span>
-                <h2>把 AI 变成你的桌面同事</h2>
-                <p>WorkBuddy AI 使用指南：它能读写本地文件、做表格和 PPT、跑定时任务。通过指南里的链接注册，新人立得 450 积分。</p>
-                <div class="promo-actions">
-                    <a class="promo-btn primary" href="workbuddy/">阅读指南 →</a>
-                    <a class="promo-btn ghost" href="workbuddy/en/" hreflang="en" lang="en">English</a>
-                </div>
-            </div>
-            <div class="promo-badge" aria-hidden="true"><b>450</b><span>新人积分</span></div>
-        </div>
-    </section>
-    <section class="content-section" id="content">
-        <h2 class="section-title">🔥 热门商业冷知识</h2>
-        <p class="section-subtitle">这些你可能不知道的商界趣闻，让你成为聚会中的话题王者</p>
-        <div class="grid" id="facts-grid"></div>
-    </section>
-    <section class="content-section" style="background: #f8fafc;">
-        <h2 class="section-title">💡 一分钟职场智慧</h2>
-        <p class="section-subtitle">每天一分钟，让你的职场认知升级</p>
-        <div class="grid" id="wisdom-grid"></div>
-    </section>
-    <section class="random-section">
-        <h2 class="section-title">🎲 随机知识卡片</h2>
-        <p class="section-subtitle">不知道看什么？点击获取随机惊喜！</p>
-        <button class="random-btn" onclick="showRandomCard()">🎯 给我来个惊喜</button>
-        <div id="random-card"></div>
-    </section>
-    <footer>
-        <div class="footer-content">
-            <div class="footer-logo">VNKE.com</div>
-            <p class="footer-text">让知识变得有趣，让商业变得简单</p>
-            <p style="color: rgba(255,255,255,0.5); font-size: 0.9rem;">© 2026 vnke.com 保留所有权利。</p>
-        </div>
-    </footer>
-    
-    <!-- 详情模态框 -->
-    <div id="detail-modal" class="modal-overlay">
-        <div class="modal-content">
-            <button class="modal-close" onclick="closeModal()">×</button>
-            <div class="modal-header">
-                <div class="modal-icon" id="modal-icon"></div>
-                <h1 class="modal-title" id="modal-title"></h1>
-                <span class="modal-tag" id="modal-tag"></span>
-            </div>
-            
-            <div class="modal-section">
-                <h3>📖 详细解释</h3>
-                <p id="modal-content"></p>
-            </div>
-            
-            <div class="modal-section">
-                <h3>🎯 实战案例</h3>
-                <ul class="case-list" id="modal-cases"></ul>
-            </div>
-            
-            <div class="modal-section">
-                <h3>🔗 相关知识点</h3>
-                <div class="related-tags" id="modal-related"></div>
-            </div>
-        </div>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WorkBuddy AI 指南 首页">
+      <span class="brand-mark">WB</span>
+      <span>WorkBuddy AI 指南<small style="display:block;margin-top:-2px">使用指南与新人福利</small></span>
+    </a>
+    <nav class="nav-links" aria-label="页面导航">
+      <a href="#why">它是什么</a>
+      <a href="#features">核心能力</a>
+      <a href="#who">适合谁</a>
+      <a href="#start">三步上手</a>
+      <a href="#credits">积分福利</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" aria-label="Switch to English" title="手动切换语言（默认跟随系统语言）" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">EN</a>
+      <a class="btn btn-primary btn-sm" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">免费注册 · 领 450 积分
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <button class="nav-burger" id="burger" aria-label="打开导航" aria-expanded="false"><span></span></button>
     </div>
-    
-    <script>
-        // 商业冷知识池（20条完整数据）
-        const businessFacts = [
-            { 
-                icon: "📱", title: "iPhone 的秘密", content: "乔布斯把 iPhone 定价 499 美元而非 500 美元，利用'左位效应'让价格看起来更便宜。", tag: "定价策略",
-                detail: "左位效应（Left-digit effect）是心理学定价策略，消费者更关注价格最左边的数字。499 美元感觉比 500 美元便宜很多，尽管只差 1 美元。这种策略在零售业广泛应用，能显著提升销量。",
-                cases: ["苹果产品线普遍使用此策略：iPad 499 美元、MacBook 999 美元、Apple Watch 399 美元", "亚马逊商品定价大量使用 .99 结尾，如 29.99 美元、49.99 美元", "中国电商平台常用 9.9 元、99 元、199 元等定价吸引用户"],
-                related: ["心理定价", "锚定效应", "价格感知"]
-            },
-            { 
-                icon: "☕", title: "星巴克的魔法", content: "星巴克全球 3 万家门店，年收入超 300 亿，靠的是'第三空间'概念而非咖啡本身。", tag: "品牌定位",
-                detail: "第三空间（Third Place）指家庭和工作场所之外的社会空间。星巴克创始人霍华德·舒尔茨将这个概念商业化，创造了一个介于家和办公室之间的舒适空间，让人们可以社交、工作、放松。",
-                cases: ["星巴克店内设计：舒适沙发、免费 Wi-Fi、电源插座，鼓励长时间停留", "会员体系：星享卡、积分兑换，增加用户粘性和复购率", "季节性营销：节日限定饮品、城市杯，创造社交话题和收藏价值"],
-                related: ["体验经济", "场景营销", "用户粘性"]
-            },
-            { 
-                icon: "👟", title: "耐克的钩子", content: "耐克的 Swoosh 标志当年只花了 35 美元，如今品牌价值超 240 亿美元。", tag: "品牌价值",
-                detail: "1971 年，耐克创始人菲尔·奈特找到波特兰州立大学设计系学生卡罗琳·戴维森，支付 35 美元设计了这个标志。Swoosh 代表希腊胜利女神翅膀的羽毛，象征速度、动感和力量。",
-                cases: ["耐克与乔丹合作：1985 年 Air Jordan 系列，开创球星签名鞋先河", "Just Do It 口号：1988 年推出，成为全球最知名的品牌口号之一", "数字化营销：Nike+ 跑步应用、Nike Training Club，从卖产品到卖服务"],
-                related: ["品牌故事", "IP 合作", "数字化转型"]
-            },
-            { 
-                icon: "🍔", title: "麦当劳的地产商", content: "麦当劳本质是房地产公司，利润主要来自门店租金而非汉堡。", tag: "商业模式",
-                detail: "麦当劳创始人雷·克洛克发现，真正的利润来自房地产而非汉堡。公司购买或租赁黄金地段土地，然后转租给加盟商，赚取租金差价。这种模式让麦当劳成为全球最大的房地产所有者之一。",
-                cases: ["加盟模式：加盟商支付初始费用+销售额 4% 服务费+4.5% 租金", "地产投资：麦当劳拥有全球 45% 门店的土地和 70% 门店的建筑", "资产证券化：将房地产打包成 REITs（房地产投资信托）融资"],
-                related: ["加盟连锁", "资产运营", "现金流管理"]
-            },
-            { 
-                icon: "🎮", title: "任天堂的转型", content: "任天堂 1889 年做扑克牌起家，1970 年代转型游戏，如今市值超 600 亿。", tag: "企业转型",
-                detail: "任天堂最初生产花札（日本传统纸牌），1960 年代尝试出租车、爱情旅馆等业务失败。1970 年代抓住电子游戏机遇，推出 Game & Watch、红白机，成功转型为游戏巨头。",
-                cases: ["红白机（1983）：全球销量 6191 万台，拯救美国游戏业", "Wii（2006）：体感游戏机，吸引非传统玩家，销量超 1 亿台", "Switch（2017）：家用机+掌机二合一，创造新游戏场景"],
-                related: ["第二曲线", "蓝海战略", "产品创新"]
-            },
-            { 
-                icon: "🚗", title: "特斯拉的预售", content: "Model 3 发布 24 小时获 32.5 万预订，预收款超 20 亿美元，史上最大预售之一。", tag: "营销策略",
-                detail: "特斯拉采用'预售+饥饿营销'策略。Model 3 发布前制造神秘感，发布会后开放预订，用户需支付 1000 美元定金。这种策略测试市场需求、锁定早期用户、获得无息贷款。",
-                cases: ["Cybertruck 发布会：玻璃破碎成营销事件，引发全网讨论", "中国 Model 3 降价：多次调价制造新闻，保持品牌热度", "FSD 软件预售：提前销售自动驾驶功能，创造软件收入"],
-                related: ["饥饿营销", "社群运营", "软件定义汽车"]
-            },
-            { 
-                icon: "📺", title: "Netflix 的赌注", content: "Netflix 无试播集直接投 1 亿订 2 季《纸牌屋》，开启流媒体原创时代。", tag: "内容战略",
-                detail: "Netflix 基于用户数据发现：喜欢大卫·芬奇导演、凯文·史派西主演、英国政治剧的用户重合度高。于是跳过试播集，直接订购 2 季，用大数据驱动内容创作。",
-                cases: ["《怪奇物语》：复古科幻+青少年成长，精准击中 80 后怀旧市场", "区域化内容：《鱿鱼游戏》韩国制作全球爆火，证明本地内容全球潜力", "互动电影：《黑镜：潘达斯奈基》让用户决定剧情，创新观影体验"],
-                related: ["数据驱动", "内容 IP", "订阅经济"]
-            },
-            { 
-                icon: "🔍", title: "谷歌的免费策略", content: "谷歌搜索免费，靠广告年赚 1500 亿，'免费+广告'模式改变互联网。", tag: "盈利模式",
-                detail: "谷歌提供免费搜索服务吸引海量用户，通过 AdWords 和 AdSense 向广告主收费。用户数据优化广告匹配，形成'用户免费使用→广告主付费推广→谷歌赚钱'的三角模式。",
-                cases: ["Gmail 免费邮箱：用广告支持服务，同时收集用户兴趣数据", "Android 开源：免费操作系统，通过 Google Play 和应用内广告盈利", "Google Maps API：基础功能免费，企业级功能收费"],
-                related: ["平台经济", "数据变现", "网络效应"]
-            },
-            { 
-                icon: "🛒", title: "亚马逊的飞轮", content: "低价→多客户→多卖家→低成本→更低价的飞轮效应，造就万亿巨头。", tag: "增长策略",
-                detail: "亚马逊飞轮是自我强化的增长循环：更低价格吸引更多客户，更多客户吸引更多第三方卖家，更多卖家降低亚马逊成本结构，成本降低允许更低价格，循环往复。",
-                cases: ["Prime 会员：年费制锁定用户，提高复购率和客单价", "FBA 物流：为第三方卖家提供仓储配送，抽成 15-20%", "AWS 云服务：内部技术外化，成为最大利润来源"],
-                related: ["网络效应", "生态系统", "规模经济"]
-            },
-            { 
-                icon: "📱", title: "微信的超级应用", content: "微信 12 亿用户，集社交、支付、购物、打车于一体，一个 App 搞定生活。", tag: "生态战略",
-                detail: "微信从即时通讯工具发展为操作系统级平台。通过小程序、公众号、支付等功能，构建封闭生态。用户无需离开微信就能完成社交、购物、生活服务等所有需求。",
-                cases: ["小程序：无需下载安装，即用即走，降低用户使用门槛", "微信支付：从红包功能切入，颠覆传统支付市场", "视频号：对标抖音，用社交关系链分发短视频内容"],
-                related: ["超级应用", "社交电商", "平台垄断"]
-            },
-            { 
-                icon: "💰", title: "巴菲特的复利", content: "巴菲特 99% 的财富在 50 岁后获得，复利+长期主义是财富密码。", tag: "投资智慧",
-                detail: "复利是财富增长的核武器。年化 20% 回报，10 年翻 6 倍，20 年翻 38 倍，30 年翻 237 倍。巴菲特坚持价值投资、长期持有，让时间和复利发挥作用。",
-                cases: ["可口可乐投资：1988 年买入，持有 30 多年，回报超 20 倍", "苹果投资：2016 年买入，成为第一大重仓股，回报超 5 倍", "不投不懂的：错过科技股早期，但避开了互联网泡沫"],
-                related: ["价值投资", "长期主义", "资产配置"]
-            },
-            { 
-                icon: "📦", title: "宜家的平板包装", content: "宜家平板包装降低 70% 运输成本，让用户自己组装，价格低一半。", tag: "成本控制",
-                detail: "宜家创始人发现：家具运输成本占售价 60%。平板包装将家具拆成板件，减少体积和重量，降低运输和仓储成本。用户自己组装，节省人工成本，实现低价策略。",
-                cases: ["BILLY 书架：全球每 10 秒卖出一个，标准化生产极致降本", "肉丸餐厅：用食品吸引客流，延长停留时间，提高家具销量", "AR 应用：用手机预览家具效果，降低退货率"],
-                related: ["供应链优化", "用户体验", "跨界营销"]
-            },
-            { 
-                icon: "🎬", title: "迪士尼的 IP 帝国", content: "迪士尼靠 IP 授权和衍生品赚钱，电影只是入口，授权收入超票房。", tag: "IP 运营",
-                detail: "迪士尼构建'电影+乐园+衍生品+流媒体'的 IP 全产业链。电影创造 IP，乐园体验 IP，衍生品变现 IP，流媒体放大 IP。米老鼠一个 IP 年收入超 50 亿美元。",
-                cases: ["漫威宇宙：11 年 23 部电影，全球票房超 220 亿美元", "星球大战：1977 年至今，衍生品收入超 420 亿美元", "冰雪奇缘：艾莎裙子一年卖出 300 万条，收入 4.5 亿美元"],
-                related: ["内容生态", "粉丝经济", "跨媒体叙事"]
-            },
-            { 
-                icon: "🚀", title: "SpaceX 的回收", content: "SpaceX 火箭回收技术将发射成本降低 90%，彻底改变航天业。", tag: "技术创新",
-                detail: "传统火箭一次性使用，发射成本高昂。SpaceX 研发可重复使用火箭，一级火箭垂直降落回收，翻新后再次发射。将单次发射成本从 1.5 亿美元降至 1500 万美元。",
-                cases: ["猎鹰 9 号：一级火箭重复使用 19 次，创造世界纪录", "星链计划：用低成本火箭发射 4 万颗卫星，构建全球网络", "星舰：完全可重复使用，目标将火星旅行成本降至 50 万美元"],
-                related: ["颠覆创新", "成本革命", "私人航天"]
-            },
-            { 
-                icon: "📱", title: "拼多多的下沉", content: "拼多多瞄准下沉市场，用社交裂变 3 年上市，市值超京东。", tag: "市场定位",
-                detail: "拼多多避开一二线红海，专注三四五线城市和乡镇市场。用'拼团砍价'社交裂变获客，主打低价白牌商品。满足价格敏感用户需求，实现快速增长。",
-                cases: ["百亿补贴：品牌商品低价补贴，吸引一二线用户", "多多买菜：社区团购切入本地生活，日单量超 3000 万", "Temu 出海：复制国内模式，进军欧美市场"],
-                related: ["下沉市场", "社交电商", "增长黑客"]
-            },
-            { 
-                icon: "🎧", title: "Spotify 的订阅", content: "Spotify 用订阅制颠覆音乐产业，用户付费意愿远超想象。", tag: "订阅经济",
-                detail: "传统音乐销售按专辑/单曲收费，Spotify 推出月费订阅，无限畅听。通过个性化推荐、歌单社交、播客等内容增强粘性。付费用户超 2 亿，证明音乐订阅的可行性。",
-                cases: ["Discover Weekly：每周个性化推荐歌单，发现率超 50%", "Wrapped 年度总结：用户分享年度听歌报告，病毒式传播", "播客收购：30 亿美元收购播客平台，拓展音频内容"],
-                related: ["SaaS 模式", "内容推荐", "用户习惯"]
-            },
-            { 
-                icon: "🏨", title: "Airbnb 的轻资产", content: "Airbnb 无一间房，靠平台模式成为全球最大酒店集团。", tag: "平台经济",
-                detail: "Airbnb 不拥有任何房产，通过连接房东和房客收取佣金。轻资产模式快速扩张，全球房源超 700 万间，是最大酒店集团万豪的 3 倍。用信任体系和评价机制解决陌生人交易问题。",
-                cases: ["体验活动：房东提供烹饪、徒步等本地体验，拓展收入", "豪华房源：高端房源吸引商务客，提高客单价", "长期住宿：月租功能满足数字游民需求，提高入住率"],
-                related: ["共享经济", "双边市场", "信任体系"]
-            },
-            { 
-                icon: "📱", title: "TikTok 的算法", content: "TikTok 推荐算法让用户'停不下来'，18 个月用户破 10 亿。", tag: "算法驱动",
-                detail: "TikTok 算法基于用户互动（点赞、评论、分享、观看时长）实时调整推荐。个性化内容流让用户不断刷到感兴趣的视频，形成'上瘾'体验。去中心化推荐给新人曝光机会。",
-                cases: ["For You 页面：完全个性化，用户平均使用时长 52 分钟/天", "挑战赛：品牌发起话题挑战，用户创作内容，病毒式传播", "直播带货：结合短视频和直播，转化率超传统电商"],
-                related: ["推荐系统", "内容创作", "注意力经济"]
-            },
-            { 
-                icon: "🛍️", title: "Costco 的会员", content: "Costco 商品毛利仅 14%，靠会员费赚钱，续费率超 90%。", tag: "会员经济",
-                detail: "Costco 商品定价接近成本，毛利率控制在 14% 以内。主要利润来自会员费（年费 60-120 美元）。优质低价吸引用户付费成为会员，高续费率保证稳定现金流。",
-                cases: ["自有品牌 Kirkland：占销售额 30%，毛利高于品牌商品", "加油站：会员专享低价汽油，吸引高频到店", "旅游服务：机票、租车、酒店预订，拓展会员权益"],
-                related: ["仓储零售", "自有品牌", "用户忠诚"]
-            },
-            { 
-                icon: "🎮", title: "索尼的生态", content: "索尼 PlayStation 硬件不赚钱，靠游戏销售和订阅盈利。", tag: "生态闭环",
-                detail: "索尼 PlayStation 主机以接近成本价销售，甚至亏本卖硬件。通过游戏销售（30% 分成）、PS+ 订阅服务、配件等赚钱。构建'硬件+内容+服务'的封闭生态。",
-                cases: ["独占游戏：《战神》《最后生还者》等大作吸引用户购买主机", "PS+ 订阅：月费制提供免费游戏、联机服务，收入超硬件", "VR 生态：PS VR2 搭配专属游戏，构建沉浸体验"],
-                related: ["硬件补贴", "内容为王", "服务变现"]
-            }
-        ];
-        
-        // 职场智慧池（15条完整数据）
-        const wisdomCards = [
-            { 
-                icon: "💼", title: "谈判技巧", content: "谈判时让对方先报价，谁先亮底牌谁被动。掌握主动权的关键是'后发制人'。", tag: "沟通",
-                detail: "谈判中，先报价的一方会暴露自己的底线，让对方占据心理优势。让对方先报价，你可以了解对方的预期，然后调整自己的策略。这种'后发制人'策略在薪资谈判、商业合作中尤其有效。",
-                cases: ["薪资谈判：当 HR 问期望薪资时，反问'这个职位的薪资范围是多少？'", "商业合作：客户问报价时，先了解对方预算和需求，再给出定制方案", "采购谈判：让供应商先报价，对比多家后再还价"],
-                related: ["心理博弈", "信息收集", "议价能力"]
-            },
-            { 
-                icon: "⏰", title: "时间管理", content: "'两分钟法则'：2 分钟内能做的事，立刻做，别拖延。", tag: "效率",
-                detail: "两分钟法则来自戴维·艾伦的《搞定》一书。如果一件事能在两分钟内完成，就立即去做，不要加入待办清单。这个法则能减少心理负担，避免小事堆积，提高执行效率。",
-                cases: ["邮件回复：简单的邮件立即回复，复杂邮件标记稍后处理", "文件整理：下载的文件立即分类保存，不要堆在桌面", "任务拆解：大任务拆成多个两分钟小任务，逐个击破"],
-                related: ["GTD 方法", "任务分解", "拖延克服"]
-            },
-            { 
-                icon: "🎯", title: "目标设定", content: "SMART 原则：具体、可衡量、可实现、相关性强、有时限。模糊目标=模糊结果。", tag: "规划",
-                detail: "SMART 原则是目标管理的经典框架：Specific（具体）、Measurable（可衡量）、Achievable（可实现）、Relevant（相关）、Time-bound（有时限）。清晰的目标能提供方向、衡量进度、增强动力。",
-                cases: ["错误目标：'提高销售额' → SMART 目标：'Q2 通过新渠道将销售额提升 20%'", "错误目标：'学习英语' → SMART 目标：'6 个月内通过雅思 6.5 分'", "错误目标：'减肥' → SMART 目标：'3 个月内通过运动和控制饮食减重 5 公斤'"],
-                related: ["OKR 管理", "绩效评估", "进度跟踪"]
-            },
-            { 
-                icon: "🤝", title: "人脉建设", content: "人脉不是认识多少人，而是多少人认可你的价值。先给价值，再求回报。", tag: "社交",
-                detail: "有效的人脉基于价值交换，而非单纯认识。先为他人提供价值（分享知识、介绍资源、帮助解决问题），建立信任和好感，当你需要帮助时，别人更愿意回报。",
-                cases: ["行业分享：在专业社区分享经验，吸引同频人脉", "资源对接：为朋友介绍合适的合作伙伴，成为连接器", "主动帮助：看到他人需求时主动提供帮助，不求即时回报"],
-                related: ["弱连接", "社交资本", "互惠原则"]
-            },
-            { 
-                icon: "📊", title: "数据思维", content: "决策用数据说话，别凭感觉。数据不会撒谎，但会告诉你真相。", tag: "分析",
-                detail: "数据思维是用客观数据替代主观直觉做决策。通过收集、分析数据，发现规律、验证假设、预测趋势。在信息时代，数据驱动的决策更准确、更高效。",
-                cases: ["产品优化：通过用户行为数据发现功能使用率，优化产品设计", "营销投放：分析不同渠道的 ROI，调整预算分配", "团队管理：用绩效数据评估员工表现，而非主观印象"],
-                related: ["数据分析", "A/B 测试", "数据可视化"]
-            },
-            { 
-                icon: "🔄", title: "持续学习", content: "每天 30 分钟学习新技能。一年下来，你会比 90% 的人领先。学习是最好的人力资本投资。", tag: "成长",
-                detail: "知识折旧速度加快，持续学习是保持竞争力的关键。每天固定时间学习，利用碎片时间，建立知识体系。学习投资回报率最高，能带来认知升级、机会发现、收入增长。",
-                cases: ["主题阅读：每月专注一个领域，读 3-5 本相关书籍", "在线课程：Coursera、得到等平台系统学习专业知识", "实践应用：学完立即应用，通过教别人巩固知识"],
-                related: ["终身学习", "知识管理", "认知升级"]
-            },
-            { 
-                icon: "💡", title: "创新思维", content: "创新不是发明新东西，而是用旧元素组合出新价值。跨界思维是关键。", tag: "创新",
-                detail: "大多数创新是现有元素的重新组合。跨界思维将不同领域的知识、方法、模式结合，产生新创意。保持好奇心，广泛涉猎，建立知识网络，提高创新概率。",
-                cases: ["苹果 iPod：MP3 播放器+ iTunes 商店+简洁设计=颠覆音乐产业", "Uber：出租车+智能手机+ GPS=共享出行", " Airbnb：民宿+互联网平台+评价系统=共享住宿"],
-                related: ["组合创新", "跨界思维", "第一性原理"]
-            },
-            { 
-                icon: "🎭", title: "情绪管理", content: "情绪是信号不是敌人。识别情绪背后的需求，才能有效管理。", tag: "情商",
-                detail: "情绪传递重要信息：愤怒可能意味着边界被侵犯，焦虑可能预示准备不足。识别情绪、接纳情绪、理解情绪背后的需求，用理性方式满足需求，而非压抑或爆发情绪。",
-                cases: ["压力管理：识别压力源，分解任务，寻求支持", "冲突处理：暂停争论，识别双方情绪需求，寻找共赢方案", "自我激励：用积极情绪驱动行动，而非强迫自律"],
-                related: ["情绪智力", "压力应对", "自我觉察"]
-            },
-            { 
-                icon: "📝", title: "向上管理", content: "向上管理不是讨好，而是让上级知道你的价值和困难，争取资源。", tag: "职场",
-                detail: "向上管理是主动与上级沟通，确保工作方向一致、资源到位、成果可见。定期汇报进展、提前预警风险、提出解决方案，让上级成为你的支持者而非障碍。",
-                cases: ["定期汇报：每周 brief 邮件，让上级知道你在做什么、有什么成果", "资源争取：用数据和逻辑说明为什么需要更多预算/人手", "风险预警：提前告知潜在问题，给出解决方案选项"],
-                related: ["职场沟通", "影响力", "资源管理"]
-            },
-            { 
-                icon: "🎪", title: "精力管理", content: "管理精力而非时间。找到你的黄金时段，做最重要的事。", tag: "效率",
-                detail: "时间是固定的，精力是可变的。识别自己的精力周期（早晨高效、午后低谷），在精力高峰做创造性工作，低谷期做机械性工作。通过睡眠、运动、饮食管理精力水平。",
-                cases: ["时间块：将一天分成精力块，匹配相应难度任务", "番茄工作法：25 分钟专注+5 分钟休息，保持精力可持续", "能量补给：午休 20 分钟、下午茶、轻度运动恢复精力"],
-                related: ["时间管理", "工作效率", "健康习惯"]
-            },
-            { 
-                icon: "🔑", title: "关键决策", content: "重大决策用'10-10-10 法则'：10 分钟、10 个月、10 年后怎么看这个决定？", tag: "决策",
-                detail: "10-10-10 法则帮助克服短期情绪影响，从不同时间维度评估决策。10 分钟后感受如何？10 个月后影响多大？10 年后还重要吗？这个框架避免冲动决策，关注长期价值。",
-                cases: ["职业选择：跳槽到初创公司，短期压力大但长期成长空间大", "投资决策：股市波动短期难受，但长期定投收益可观", "人际关系：冲突时冷静 10 分钟，避免说出伤害关系的话"],
-                related: ["决策框架", "长期思维", "情绪调节"]
-            },
-            { 
-                icon: "🎯", title: "专注力", content: "一次只做一件事。多任务处理是效率杀手，专注才是王道。", tag: "效率",
-                detail: "大脑切换任务需要时间成本，多任务处理降低效率 40%。深度工作（Deep Work）强调长时间无干扰的专注，产出高质量成果。创造专注环境，批量处理任务，保护注意力。",
-                cases: ["手机勿扰：工作时段关闭通知，专注 90 分钟后休息", "任务批处理：集中时间回复邮件、开会，避免碎片化", "环境设计：整洁桌面、降噪耳机、专注音乐提高注意力"],
-                related: ["深度工作", "注意力管理", "生产力"]
-            },
-            { 
-                icon: "🤔", title: "批判性思维", content: "别轻易接受信息，问'证据是什么？''逻辑成立吗？'培养独立思考。", tag: "思维",
-                detail: "批判性思维是理性分析、评估信息的能力。质疑信息来源、验证证据可靠性、检查逻辑漏洞、考虑不同观点。避免认知偏差，做出更明智的判断和决策。",
-                cases: ["新闻阅读：查证多个信源，识别媒体偏见和利益相关", "数据分析：检查数据收集方法、样本代表性、统计显著性", "观点辩论：识别逻辑谬误（稻草人、滑坡效应等）"],
-                related: ["逻辑思维", "信息素养", "认知偏差"]
-            },
-            { 
-                icon: "🌟", title: "个人品牌", content: "你的个人品牌是你离开岗位后别人怎么评价你。让口碑成为你的资产。", tag: "品牌",
-                detail: "个人品牌是你在专业领域的声誉和形象。通过持续输出价值、建立专业形象、维护人际关系，积累信任资本。好的个人品牌带来机会、影响力和职业溢价。",
-                cases: ["内容创作：写博客、做播客、拍视频分享专业知识", "社群参与：在行业社群积极贡献，建立专家形象", "口碑传播：每次合作都超预期交付，让客户主动推荐你"],
-                related: ["专业形象", "影响力建设", "信任资本"]
-            },
-            { 
-                icon: "🚀", title: "快速试错", content: "小步快跑，快速试错。完美是完成的天敌，先做出来再优化。", tag: "执行",
-                detail: "在不确定环境中，快速试错比完美规划更有效。用最小可行产品（MVP）测试假设，收集反馈，快速迭代。失败成本低，学习速度快，能更快找到正确方向。",
-                cases: ["产品开发：先推出核心功能，根据用户反馈迭代优化", "营销测试：小预算测试多个渠道，找到 ROI 最高的再放大", "职业探索：用副业、兼职尝试新方向，验证兴趣和能力"],
-                related: ["精益创业", "敏捷开发", "迭代优化"]
-            }
-        ];
-        
-        // 随机抽取指定数量的不重复项
-        function getRandomItems(arr, count) {
-            const shuffled = [...arr].sort(() => 0.5 - Math.random());
-            return shuffled.slice(0, count);
-        }
-        
-        // 渲染卡片到指定容器（添加点击事件）
-        function renderCards(data, containerId, count) {
-            const container = document.getElementById(containerId);
-            const selected = getRandomItems(data, count);
-            container.innerHTML = selected.map((item, index) => `
-                <div class="card" onclick="showDetail(${JSON.stringify(item).replace(/"/g, '&quot;')})">
-                    <div class="card-icon">${item.icon}</div>
-                    <h3>${item.title}</h3>
-                    <p>${item.content}</p>
-                    <span class="card-tag">${item.tag}</span>
-                </div>
-            `).join('');
-        }
-        
-        // 显示详情模态框
-        function showDetail(item) {
-            document.getElementById('modal-icon').textContent = item.icon;
-            document.getElementById('modal-title').textContent = item.title;
-            document.getElementById('modal-tag').textContent = item.tag;
-            document.getElementById('modal-content').textContent = item.detail || item.content;
-            
-            // 填充实战案例
-            const casesList = document.getElementById('modal-cases');
-            if (item.cases && item.cases.length > 0) {
-                casesList.innerHTML = item.cases.map(caseText => 
-                    `<li><strong>案例：</strong>${caseText}</li>`
-                ).join('');
-            } else {
-                casesList.innerHTML = '<li>暂无案例数据</li>';
-            }
-            
-            // 填充相关知识点
-            const relatedTags = document.getElementById('modal-related');
-            if (item.related && item.related.length > 0) {
-                relatedTags.innerHTML = item.related.map(tag => 
-                    `<span class="related-tag">${tag}</span>`
-                ).join('');
-            } else {
-                relatedTags.innerHTML = '<span class="related-tag">暂无相关标签</span>';
-            }
-            
-            // 显示模态框
-            document.getElementById('detail-modal').style.display = 'flex';
-            document.body.style.overflow = 'hidden';
-            
-            // 更新 URL hash
-            window.location.hash = `detail-${item.title.replace(/\s+/g, '-')}`;
-        }
-        
-        // 关闭模态框
-        function closeModal() {
-            document.getElementById('detail-modal').style.display = 'none';
-            document.body.style.overflow = 'auto';
-            window.location.hash = '';
-        }
-        
-        // 显示随机卡片
-        function showRandomCard() {
-            const allCards = [...businessFacts, ...wisdomCards];
-            const random = allCards[Math.floor(Math.random() * allCards.length)];
-            const card = document.getElementById('random-card');
-            card.style.display = 'block';
-            card.innerHTML = `<div class="card" onclick="showDetail(${JSON.stringify(random).replace(/"/g, '&quot;')})" style="max-width: 400px; margin: 0 auto; text-align: left;">
-                <div class="card-icon">${random.icon}</div>
-                <h3>${random.title}</h3>
-                <p>${random.content}</p>
-                <span class="card-tag">${random.tag}</span>
-            </div>`;
-        }
-        
-        // 页面加载时渲染内容
-        document.addEventListener('DOMContentLoaded', function() {
-            renderCards(businessFacts, 'facts-grid', 3);
-            renderCards(wisdomCards, 'wisdom-grid', 3);
-            
-            // 点击模态框外部关闭
-            document.getElementById('detail-modal').addEventListener('click', function(e) {
-                if (e.target === this) {
-                    closeModal();
-                }
-            });
-            
-            // ESC 键关闭模态框
-            document.addEventListener('keydown', function(e) {
-                if (e.key === 'Escape') {
-                    closeModal();
-                }
-            });
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><b>腾讯出品</b>桌面端 AI Agent 办公助手</span>
+        <h1>把 AI 变成<br><span class="line2">你的<span class="mark">桌面同事</span></span></h1>
+        <p class="lead">大多数 AI 只给你一段回答，<strong>WorkBuddy AI 直接把事做完</strong>：读你的本地文件，写文档、做表格、出 PPT，跑定时任务，还能像人一样操作浏览器和桌面。你负责提要求，它负责交结果。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">免费注册，新人领 450 积分
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">先看看它能做什么</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Free 套餐每月 100 积分</li>
+          <li>每日签到领 25 积分</li>
+          <li>macOS / Windows</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap reveal">
+        <div class="hero-spin" aria-hidden="true"></div>
+        <span class="float-tag tag1"><i></i>签到 +25 积分</span>
+        <span class="float-tag tag2"><i></i>定时任务 · 每天 09:00</span>
+        <div class="mock" role="img" aria-label="WorkBuddy AI 执行任务示意：读取销售表、分析数据、生成幻灯片并导出 PPT">
+          <div class="mock-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-title">WorkBuddy AI · 新任务</span>
+          </div>
+          <div class="mock-body">
+            <div class="bubble user">把这份销售表做成 Q4 汇报 PPT，周五前要。</div>
+            <div class="bubble ai">
+              <div class="ai-head"><span class="spark">✦</span> WorkBuddy 正在处理</div>
+              <ul class="steps">
+                <li>读取本地文件 sales_q4.xlsx（3 个工作表）</li>
+                <li>分析同比 / 环比，找出增长最快的 3 个品类</li>
+                <li>生成 6 页幻灯片与 2 张数据图表</li>
+                <li class="active">导出 Q4汇报.pptx 到桌面…</li>
+              </ul>
+              <div class="result">
+                <span class="file-icon">P</span>
+                <div><strong>Q4汇报.pptx</strong><span>6 页 · 2.4 MB · 已保存到桌面</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">写文档</span><span class="ticker-item">做表格</span><span class="ticker-item">生成 PPT</span><span class="ticker-item">读写本地文件</span><span class="ticker-item">定时任务</span><span class="ticker-item">浏览器操控</span><span class="ticker-item">专家中心</span><span class="ticker-item">技能</span><span class="ticker-item">连接器</span><span class="ticker-item">资料库</span><span class="ticker-item">多模型切换</span>
+      <span class="ticker-item">写文档</span><span class="ticker-item">做表格</span><span class="ticker-item">生成 PPT</span><span class="ticker-item">读写本地文件</span><span class="ticker-item">定时任务</span><span class="ticker-item">浏览器操控</span><span class="ticker-item">专家中心</span><span class="ticker-item">技能</span><span class="ticker-item">连接器</span><span class="ticker-item">资料库</span><span class="ticker-item">多模型切换</span>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Why WorkBuddy</span>
+        <h2>普通 AI 给你答案，<br>WorkBuddy <em>交付结果</em>。</h2>
+        <p class="lead">它的定位不是「聊天框」，而是住在你电脑里的 AI 工作台：能动手、有记忆、会自己干活。</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-num">01 / 能动手</span>
+          <h3>不止会说，还会做</h3>
+          <p>直接读写你电脑里的文件，把一句需求变成可交付的 Word、Excel、PPT 或网页，成品存回本地，而不是丢给你一段「你可以这样做」。</p>
+          <span class="glyph" aria-hidden="true">做</span>
+        </article>
+        <article class="why-card reveal d1">
+          <span class="why-num">02 / 有记忆</span>
+          <h3>懂你的资料和上下文</h3>
+          <p>资料库把文档、表格、网页收进一个工作空间，支持跨文件理解与检索。不用每次从零解释背景，它记得你之前定下的规矩。</p>
+          <span class="glyph" aria-hidden="true">记</span>
+        </article>
+        <article class="why-card reveal d2">
+          <span class="why-num">03 / 会自己干</span>
+          <h3>到点自动执行</h3>
+          <p>用一句话设好定时任务：每天自动签到、生成日报、巡检网站、整理收件箱。你不在电脑前，它照样按点把活干完并留下记录。</p>
+          <span class="glyph" aria-hidden="true">干</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Capabilities</span>
+        <h2>六件最常用的事，<br>交给它就好。</h2>
+        <p class="lead">从一份周报到一整套自动化流程，能力按需取用，不用一次全学会。</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <h3>文档与演示</h3>
+          <p>Word、Excel、PPT、Markdown 从大纲到成品一键生成，还能按你的模板排版美化，交付前自己先校对一遍。</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+          <h3>表格与数据分析</h3>
+          <p>清洗脏数据、写公式、做透视表、出图表和看板。把「这堆数据说明了什么」直接变成能看的结论。</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg></span>
+          <h3>本地文件与资料库</h3>
+          <p>直接在你的文件夹里读写、整理、批量重命名；资料库沉淀常用文档与网页，跨文件理解上下文。</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
+          <h3>专家 · 技能 · 连接器</h3>
+          <p>100+ 领域专家按角色给方法论，技能包按需扩展能力，连接器接通外部应用与数据源，让它真正接入你的工作流。</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>自动化与定时任务</h3>
+          <p>用自然语言说清楚「每天几点做什么」，它按时执行、留下记录，失败会告诉你卡在哪一步。</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M12 14h5"/></svg></span>
+          <h3>浏览器与桌面操控</h3>
+          <p>打开网页、查资料、填表单、截图对比；也能操作本机应用，把重复的点击和录入交给它。</p>
+        </article>
+      </div>
+      <div class="feat-extra reveal">
+        <b>还支持</b>
+        <span>多模型自由切换（Free 可用 Auto、DeepSeek、GLM、Kimi 等，付费解锁 GPT / Gemini / Grok 等全部模型）</span>
+        <span>通过 Slack、Telegram、Discord 远程下任务</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Who is it for</span>
+        <h2>谁最适合用它？</h2>
+        <p class="lead">只要你的日常工作里有「重复」「多步骤」「要交付文件」这三件事中的任意一件，它就能帮上忙。</p>
+      </div>
+      <div class="who-list">
+        <div class="who-item reveal">
+          <span class="n">01</span>
+          <div>
+            <h3>职场办公</h3>
+            <p>周报月报、汇报 PPT、会议纪要、数据表清洗与汇总。一句话交代清楚，剩下的交给它，把时间留给真正需要判断的事。</p>
+            <span class="tagline">周报 · PPT · 会议纪要</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">02</span>
+          <div>
+            <h3>内容与运营</h3>
+            <p>选题调研、长文初稿、排版配图、活动落地页、数据复盘。从想法到可发布的成品，中间的脏活累活它来干。</p>
+            <span class="tagline">选题 · 长文 · 落地页</span>
+          </div>
+        </div>
+        <div class="who-item reveal">
+          <span class="n">03</span>
+          <div>
+            <h3>开发与数据</h3>
+            <p>写脚本、读代码、排查报错、跑数据分析、搭可视化看板，甚至把重复的网页操作写成自动化流程。</p>
+            <span class="tagline">脚本 · 数据分析 · 自动化</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">04</span>
+          <div>
+            <h3>学习与研究</h3>
+            <p>读论文、整理笔记、做思维导图、生成复习提纲、把散落的资料收进资料库，随时提问、随时引用。</p>
+            <span class="tagline">论文 · 笔记 · 思维导图</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START ================= -->
+  <section class="section start" id="start">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Get started</span>
+        <h2>三步上手，<br>第一件活十分钟内交出去。</h2>
+      </div>
+      <div class="steps3">
+        <article class="step reveal">
+          <h3>点链接注册</h3>
+          <p>通过本页的邀请链接下载并注册 WorkBuddy AI 桌面客户端。好友注册即得 <strong>450 积分</strong>，比直接去官网注册多一笔新人奖励。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.6 5.1 17.2 6 11.7 2 7.8 7.6 7z"/></svg>
+            <span>积分实时到账，可在「我的积分」里查看余额与明细。</span>
+          </div>
+        </article>
+        <article class="step reveal d1">
+          <h3>发第一条消息</h3>
+          <p>登录后随便丢给它一个真实任务，比如「帮我把桌面这份表格做成柱状图」或「写一份本周周报模板」。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>
+            <span>发出第一条消息，才算完成一次成功邀请（邀请奖励的生效条件）。</span>
+          </div>
+        </article>
+        <article class="step reveal d2">
+          <h3>每天签到攒积分</h3>
+          <p>打开头像菜单 →「签到领积分」，每天 0 点（北京时间）刷新。Free 档每天 25 积分，当月累计满 3、7、14 天还有额外加赠。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v5l3 2"/><circle cx="10" cy="10" r="8"/></svg>
+            <span>本月从今天算起还有 14 个签到日（含今天），一天不漏就能拿满三档加赠。</span>
+          </div>
+        </article>
+      </div>
+      <div class="start-cta reveal">
+        <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">现在就注册，领 450 积分
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="note">通过本页链接注册 · 新人积分直接到账 · 免费套餐即可使用</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section class="section" id="credits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Credits &amp; rewards</span>
+        <h2>积分和邀请福利，<br>一笔一笔算清楚。</h2>
+        <p class="lead">WorkBuddy 用积分（Credits）计量 AI 用量。除了套餐自带的积分，新人礼、每日签到和邀请好友都是实打实的免费来源。</p>
+      </div>
+
+      <div class="credit-grid">
+        <article class="credit-card reveal">
+          <span class="kicker">你通过本页链接注册</span>
+          <div class="big-num"><b>450</b><span>新人积分</span></div>
+          <h3>注册即得，直接到账</h3>
+          <p>好友通过邀请链接注册，即可获得 450 积分新人礼。此外 Free 套餐每月还有 100 套餐积分，日常轻度使用基本够用。</p>
+          <ul class="credit-list">
+            <li><span>新用户注册礼 + 邀请奖励，以客户端实际显示为准</span></li>
+            <li><span>积分可与套餐积分、加购积分叠加使用</span></li>
+          </ul>
+        </article>
+
+        <article class="credit-card dark reveal d1">
+          <span class="kicker">邀请人（本页站长）</span>
+          <div class="big-num"><b>100</b><span>积分 / 成功邀请 1 人</span></div>
+          <h3>最多 15 人，满额 1700 积分</h3>
+          <p>每成功邀请 1 位好友得 100 积分，上限 15 人；第 3 位和第 5 位还有额外 +100 奖励。</p>
+          <div class="ladder" aria-hidden="true">
+            <span class="ladder-node"><i class="ladder-dot"></i>第 1 人</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>第 2 人</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>第 3 人 +100</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>第 4 人</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>第 5 人 +100</span>
+          </div>
+          <ul class="credit-list">
+            <li><span>成功条件：好友通过链接注册，并在客户端发出第一条消息</span></li>
+            <li><span>15 × 100 + 2 × 100 = <b>1700 积分</b>（满额）</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top:28px" class="reveal">
+        <span class="eyebrow">Daily check-in · Free 档</span>
+        <div class="checkin-strip" style="margin-top:16px">
+          <div class="checkin-cell accent"><div class="lab">每日签到</div><div class="val">25<small>积分 / 天</small></div></div>
+          <div class="checkin-cell"><div class="lab">累计满 3 天</div><div class="val">+50<small>积分</small></div></div>
+          <div class="checkin-cell"><div class="lab">累计满 7 天</div><div class="val">+50<small>积分</small></div></div>
+          <div class="checkin-cell"><div class="lab">累计满 14 天</div><div class="val">+100<small>积分</small></div></div>
+        </div>
+        <div class="checkin-note">
+          <span>每天 0 点（UTC+8）刷新，每天可签到 1 次</span>
+          <span>累计制，断签不清零；每月 1 日重新计算</span>
+          <span>签到积分仅当月有效，次月 1 日清零</span>
+          <span>Pro / Pro+ / Ultra 每日签到分别为 50 / 100 / 200 积分</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">FAQ</span>
+        <h2>你可能想问的。</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>WorkBuddy AI 是免费的吗？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>有免费套餐。Free 套餐每月发放 100 套餐积分，可使用 Auto、Hy4、Hy3、DeepSeek-V4.1-Flash、GLM-5.3、Kimi-K3 等模型；付费套餐 Pro（连续包月 $10/月）、Pro+（$25/月）、Ultra（$100/月）提供更多套餐积分、更高的每日签到积分，并解锁 GPT / Gemini / Grok 系列等全部模型。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>通过本页链接注册，和直接去官网注册有什么区别？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>功能、价格、客户端完全一样，唯一的区别是：通过本页邀请链接注册，你可以额外获得 <strong>450 新人积分</strong>（以客户端实际到账为准）；同时我作为邀请人获得 100 积分推荐奖励。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>邀请奖励什么时候算成功？在哪里看？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>好友通过邀请链接完成注册，并在 WorkBuddy 客户端里发出第一条消息后，即计入一次成功邀请。邀请人可以在头像菜单 →「邀请好友」→「邀请记录」里查看进度和已获得的积分。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>签到积分会过期吗？断签了怎么办？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>签到积分与阶梯奖励仅当月有效，次月 1 日清零；当月累计签到天数每月 1 日重新计算，断签不会清零已累计的天数。漏签当天无法补领，但不会影响后面的签到和累计天数。积分扣除按到期时间从早到晚进行，所以签到积分建议当月优先用掉。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>支持哪些系统和平台？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>提供 macOS 与 Windows 桌面客户端，签到领积分也只在桌面客户端里进行。此外还可以通过 Slack、Telegram、Discord 接入助理，在手机上远程给它下任务。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>积分不够用了怎么办？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>按性价比排序：先把每日签到坚持下来（Free 档全月满签约 950～975 积分）；再邀请真实的朋友或同事使用；确实需要更多可以加购积分（100 分 $2 起，购买后 1 个月内有效）或升级套餐。不建议为了积分去注册小号或使用脚本刷取，官方规则明确会取消资格并追回奖励。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-inner reveal">
+        <span class="eyebrow" style="color:rgba(244,239,228,.6)">Start today</span>
+        <h2>把第一件琐事交给它，<br>你会回来感谢今天的自己。</h2>
+        <p class="lead">注册只要一分钟。通过本页链接注册，新人立得 450 积分，足够你把文档、表格、PPT 各试一遍。</p>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">免费注册，领 450 积分
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <button class="copy-btn" id="copyInvite" type="button" data-url="https://workbuddy.ai/invite?code=N9EDD74P">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+            <span class="url" id="copyLabel">workbuddy.ai/invite?code=N9EDD74P</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:9px;font-size:12px">WB</span>
+        WorkBuddy AI 指南
+      </div>
+      <div class="footer-links">
+        <a href="https://www.workbuddy.ai" target="_blank" rel="noopener">WorkBuddy 官网</a>
+        <a href="https://www.workbuddy.ai/docs/zh/workbuddy/Overview" target="_blank" rel="noopener">官方文档</a>
+        <a href="https://www.workbuddy.ai/docs/zh/workbuddy/check-in-credits" target="_blank" rel="noopener">签到领积分规则</a>
+        <a href="https://www.workbuddy.ai/docs/zh/workbuddy/credits" target="_blank" rel="noopener">积分说明</a>
+        <a href="vnke/">VNKE 商业智慧</a>
+        <a href="mailto:hello@dola.cn">联系：hello@dola.cn</a>
+        <a href="#top">回到顶部</a>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p><strong>利益披露：</strong>本页是个人整理和撰写的 WorkBuddy AI 介绍与使用指南，<strong>并非腾讯官方页面</strong>。页面中的注册按钮均为我的专属邀请链接（<code>workbuddy.ai/invite?code=N9EDD74P</code>）：通过它注册，你会获得 450 新人积分，我作为邀请人也会获得 100 积分推荐奖励，这不会让你多付任何费用。</p>
+      <p>文中功能、价格与积分规则整理自 WorkBuddy 官方文档（积分说明、定价详情、签到领积分）及客户端内实际展示，可能随版本调整，请以客户端与官网最新展示为准。WorkBuddy AI 为腾讯旗下产品，本页与腾讯官方无隶属或代理关系。</p>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year">2026</span> WorkBuddy AI 指南 · 个人独立页面</span>
+      <span>Last updated · 2026-12-18</span>
+    </div>
+  </div>
+</footer>
+
+<div class="lang-suggest" id="langSuggest" hidden>
+  <span>This page is available in English.</span>
+  <a href="en/index.html" hreflang="en" lang="en">Read in English →</a>
+  <button type="button" aria-label="Dismiss" onclick="this.parentNode.hidden=true">×</button>
+</div>
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  // reveal on scroll
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  // FAQ: only one open at a time
+  var faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){ faqs.forEach(function(o){ if (o !== d) o.open = false; }); }
+    });
+  });
+
+  // copy invite link
+  var btn = document.getElementById('copyInvite');
+  var label = document.getElementById('copyLabel');
+  var raw = btn.getAttribute('data-url');
+  var showCopied = function(){
+    btn.classList.add('copied');
+    label.textContent = '已复制，去分享给朋友吧';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('copied');
+      label.textContent = 'workbuddy.ai/invite?code=N9EDD74P';
+    }, 2200);
+  };
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(showCopied).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = raw; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  // mobile nav (simple jump menu)
+  var burger = document.getElementById('burger');
+  if (burger){
+    burger.addEventListener('click', function(){
+      var open = document.querySelector('.nav-links');
+      var expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded){
+        open.style.display = 'flex';
+        open.style.position = 'absolute';
+        open.style.top = '72px'; open.style.left = '18px'; open.style.right = '18px';
+        open.style.flexDirection = 'column'; open.style.alignItems = 'flex-start';
+        open.style.gap = '4px'; open.style.padding = '14px 18px';
+        open.style.background = '#fffdf7';
+        open.style.border = '1px solid rgba(19,22,27,.13)';
+        open.style.borderRadius = '16px';
+        open.style.boxShadow = '0 24px 50px -24px rgba(19,22,27,.4)';
+        open.querySelectorAll('a').forEach(function(a){
+          a.style.display = 'block'; a.style.padding = '9px 4px'; a.style.width = '100%';
+          a.addEventListener('click', function(){ open.style.display = ''; burger.setAttribute('aria-expanded','false'); });
         });
-    </script>
+      } else {
+        open.style.display = '';
+      }
+    });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // suggest English version to non-Chinese browsers (only when the visitor has not chosen a language manually)
+  try {
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    var lang = (navigator.language || '').toLowerCase();
+    if (!pref && lang && lang.indexOf('zh') !== 0) {
+      var sg = document.getElementById('langSuggest');
+      if (sg) sg.hidden = false;
+    }
+  } catch(e){}
+})();
+</script>
 </body>
 </html>
