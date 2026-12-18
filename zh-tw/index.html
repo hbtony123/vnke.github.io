@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy AI 指南：你的桌面 AI 隊友（新用戶 450 積分）</title>
+<meta name="description" content="騰訊 WorkBuddy AI 的獨立指南：它是什麼、能做什麼、如何開始。一款桌面 AI 代理，可讀取本機檔案、撰寫文件、試算表與簡報、執行排程任務等。透過本頁連結註冊可獲得 450 歡迎積分。">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313161b'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' fill='none' stroke='%23ff4d2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vnke.com/zh-tw/">
+<link rel="alternate" hreflang="zh-CN" href="https://vnke.com/">
+<link rel="alternate" hreflang="en" href="https://vnke.com/en/">
+<link rel="alternate" hreflang="zh-TW" href="https://vnke.com/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://vnke.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://vnke.com/ko/">
+<link rel="alternate" hreflang="de" href="https://vnke.com/de/">
+<link rel="alternate" hreflang="fr" href="https://vnke.com/fr/">
+<link rel="alternate" hreflang="es" href="https://vnke.com/es/">
+<link rel="alternate" hreflang="pt" href="https://vnke.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://vnke.com/ru/">
+<link rel="alternate" hreflang="it" href="https://vnke.com/it/">
+<link rel="alternate" hreflang="ar" href="https://vnke.com/ar/">
+<link rel="alternate" hreflang="id" href="https://vnke.com/id/">
+<link rel="alternate" hreflang="vi" href="https://vnke.com/vi/">
+<link rel="alternate" hreflang="x-default" href="https://vnke.com/en/">
+<script>
+(function () {
+  try {
+    var MAP = {'zh':'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN','zh-sg':'zh-CN','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-mo':'zh-TW','zh-hant':'zh-TW','en':'en','ja':'ja','ko':'ko','de':'de','fr':'fr','es':'es','pt':'pt','ru':'ru','it':'it','ar':'ar','id':'id','vi':'vi'};
+    var PATH = {'zh-CN':'/','en':'/en/','zh-TW':'/zh-tw/','ja':'/ja/','ko':'/ko/','de':'/de/','fr':'/fr/','es':'/es/','pt':'/pt/','ru':'/ru/','it':'/it/','ar':'/ar/','id':'/id/','vi':'/vi/'};
+    var p = location.pathname;
+    var cur = 'zh-CN';
+    for (var k in PATH) {
+      if (k !== 'zh-CN' && (p === PATH[k] || p.indexOf(PATH[k]) === 0)) { cur = k; break; }
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get('lang')) return;
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    if (pref === 'zh') pref = 'zh-CN';
+    if (pref && !PATH[pref]) pref = null;
+    var want = pref;
+    if (!want) {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < langs.length && !want; i++) {
+        var tag = String(langs[i] || '').toLowerCase().replace(/_/g, '-');
+        if (MAP[tag]) { want = MAP[tag]; break; }
+        var base = tag.split('-')[0];
+        if (base === 'zh') { want = /-(tw|hk|mo|hant)/.test(tag) ? 'zh-TW' : 'zh-CN'; break; }
+        if (MAP[base]) { want = MAP[base]; break; }
+      }
+      want = want || 'en';
+    }
+    if (want !== cur) { location.replace(PATH[want] + location.search + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WorkBuddy AI 指南首頁">
+      <span class="brand-mark">WB</span>
+      <span>WorkBuddy AI指南<small style="display:block;margin-top:-2px">指南和新用戶獎勵</small></span>
+    </a>
+    <nav class="nav-links" aria-label="頁面導航">
+      <a href="#why">它是什麼</a>
+      <a href="#features">能力</a>
+      <a href="#who">這是給誰的</a>
+      <a href="#start">開始使用</a>
+      <a href="#credits">製作人員</a>
+      <a href="#faq">常問問題</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="lang-pick" id="langPick">
+  <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="選擇語言"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.3 3.9 5 3.9 8s-1.3 5.7-3.9 8c-2.6-2.3-3.9-5-3.9-8s1.3-5.7 3.9-8z"/></svg><span>繁中</span></button>
+  <ul class="lang-menu" role="menu">
+      <li><a href="/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" onclick="try{localStorage.setItem('wb_lang_pref','zh-CN')}catch(e){}">简体中文</a></li>
+      <li><a href="/en/" hreflang="en" lang="en" data-lang="en" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">English</a></li>
+      <li><a class="on" href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang="zh-TW" onclick="try{localStorage.setItem('wb_lang_pref','zh-TW')}catch(e){}">繁體中文</a></li>
+      <li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja" onclick="try{localStorage.setItem('wb_lang_pref','ja')}catch(e){}">日本語</a></li>
+      <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" onclick="try{localStorage.setItem('wb_lang_pref','ko')}catch(e){}">한국어</a></li>
+      <li><a href="/de/" hreflang="de" lang="de" data-lang="de" onclick="try{localStorage.setItem('wb_lang_pref','de')}catch(e){}">Deutsch</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" onclick="try{localStorage.setItem('wb_lang_pref','fr')}catch(e){}">Français</a></li>
+      <li><a href="/es/" hreflang="es" lang="es" data-lang="es" onclick="try{localStorage.setItem('wb_lang_pref','es')}catch(e){}">Español</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt" data-lang="pt" onclick="try{localStorage.setItem('wb_lang_pref','pt')}catch(e){}">Português</a></li>
+      <li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" onclick="try{localStorage.setItem('wb_lang_pref','ru')}catch(e){}">Русский</a></li>
+      <li><a href="/it/" hreflang="it" lang="it" data-lang="it" onclick="try{localStorage.setItem('wb_lang_pref','it')}catch(e){}">Italiano</a></li>
+      <li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar" onclick="try{localStorage.setItem('wb_lang_pref','ar')}catch(e){}">العربية</a></li>
+      <li><a href="/id/" hreflang="id" lang="id" data-lang="id" onclick="try{localStorage.setItem('wb_lang_pref','id')}catch(e){}">Bahasa Indonesia</a></li>
+      <li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" onclick="try{localStorage.setItem('wb_lang_pref','vi')}catch(e){}">Tiếng Việt</a></li>
+  </ul>
+</div>
+<script>(function(){var p=document.getElementById("langPick");if(!p)return;var b=p.querySelector(".lang-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",function(e){if(!p.contains(e.target)){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();</script>
+      <a class="btn btn-primary btn-sm" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">免費註冊 · 450 積分<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <button class="nav-burger" id="burger" aria-label="打開導航" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><b>騰訊出品</b>桌面端 AI Agent 辦公助手</span>
+        <h1>認識你的新<br><span class="line2">AI <span class="mark">隊友</span>。</span></h1>
+        <p class="lead">大多數人工智慧工具都會給你答案。 <strong>WorkBuddy AI 為您完成工作</strong>：它讀取您電腦上的檔案、編寫文件和電子表格、建立投影片、執行排程任務，甚至像人一樣驅動瀏覽器。你描述結果——它提供結果。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">免費註冊 — 可獲得 450 個積分<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">看看它能做什麼</a>
+        </div>
+        <ul class="hero-facts">
+          <li>免費方案：100 積分/月</li>
+          <li>每日簽到：25 積分</li>
+          <li>macOS / Windows</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap reveal">
+        <div class="hero-spin" aria-hidden="true"></div>
+        <span class="float-tag tag1"><i></i>辦理登機手續 +25 積分</span>
+        <span class="float-tag tag2"><i></i>預定 · 每日 09:00</span>
+        <div class="mock" role="img" aria-label="WorkBuddy AI 工作：讀取銷售電子表格、分析它、建立投影片並匯出 PowerPoint 文件">
+          <div class="mock-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-title">WorkBuddy AI·新任務</span>
+          </div>
+          <div class="mock-body">
+            <div class="bubble user">將這份銷售表變成第四季的回顧報告——週五之前需要。</div>
+            <div class="bubble ai">
+              <div class="ai-head"><span class="spark">✦</span>WorkBuddy 就在上面</div>
+              <ul class="steps">
+                <li>讀取本機檔案 sales_q4.xlsx（3 個工作表）</li>
+                <li>比較同比/環比並找出 3 個成長最快的類別</li>
+                <li>建立 6 張投影片和 2 個資料圖表</li>
+                <li class="active">正在將 Q4-review.pptx 匯出到桌面...</li>
+              </ul>
+              <div class="result">
+                <span class="file-icon">P</span>
+                <div><strong>Q4-review.pptx</strong><span>6 張投影片 · 2.4 MB · 儲存到桌面</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">撰寫文件</span><span class="ticker-item">試算表</span><span class="ticker-item">幻燈片</span><span class="ticker-item">本地文件</span><span class="ticker-item">方案任務</span><span class="ticker-item">瀏覽器控制</span><span class="ticker-item">專家</span><span class="ticker-item">技能</span><span class="ticker-item">連接器</span><span class="ticker-item">圖書館</span><span class="ticker-item">多重型號</span>
+      <span class="ticker-item">撰寫文件</span><span class="ticker-item">試算表</span><span class="ticker-item">幻燈片</span><span class="ticker-item">本地文件</span><span class="ticker-item">方案任務</span><span class="ticker-item">瀏覽器控制</span><span class="ticker-item">專家</span><span class="ticker-item">技能</span><span class="ticker-item">連接器</span><span class="ticker-item">圖書館</span><span class="ticker-item">多重型號</span>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">為什麼WorkBuddy</span>
+        <h2>其他 AI 只給答案，<br>WorkBuddy <em>直接交付成果</em>。</h2>
+        <p class="lead">它不是另一個聊天框。它是一個駐留在您電腦上的人工智慧工作台——它會行動、會記憶，並且在您離開時仍能繼續工作。</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-num">01 / IT 行動</span>
+          <h3>它不只是說說而已——它確實如此</h3>
+          <p>在您的電腦上讀取和寫入文件，並將一行請求轉換為完成的 Word、Excel、PowerPoint 或網頁 - 保存在本地，而不是「這裡是如何做到這一點」的段落。</p>
+          <span class="glyph" aria-hidden="true">做</span>
+        </article>
+        <article class="why-card reveal d1">
+          <span class="why-num">02 / 它記得</span>
+          <h3>它了解您的背景</h3>
+          <p>Library 將您的文件、電子表格和網頁保存在一個具有跨文件理解的工作區中。無需每次都重新解釋背景。</p>
+          <span class="glyph" aria-hidden="true">记</span>
+        </article>
+        <article class="why-card reveal d2">
+          <span class="why-num">03 / 單獨工作</span>
+          <h3>按方案運行</h3>
+          <p>用簡單易懂的語言描述任務和時間：每日簽到、晨報、現場監控、收件匣分類。它按時運行，留下日誌，並準確地告訴您卡在哪裡。</p>
+          <span class="glyph" aria-hidden="true">干</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">能力</span>
+        <h2>您每週都會用它來做六件事。 <br>。</h2>
+        <p class="lead">從快速狀態報告到完全自動化的工作流程 - 選擇您需要的內容，無需一次性學習所有內容。</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <h3>文件和投影片</h3>
+          <p>Word、Excel、PowerPoint 和 Markdown 從大綱到最終文件 - 根據您的範本進行格式化並在交付前進行校對。</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+          <h3>電子表格和分析</h3>
+          <p>清理雜亂的數據，編寫公式，建立數據透視表、圖表和儀表板 - 並從簡單的結論中得出「那又怎樣」。</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg></span>
+          <h3>本地文件和庫</h3>
+          <p>在您自己的資料夾中讀取、寫入、整理和批次重命名。庫使關鍵文件和頁面可跨文件搜尋。</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
+          <h3>專家·技能·連結器</h3>
+          <p>100 多名領域專家帶來了真正的方法論、擴展其功能的技能，以及將其插入您已使用的應用程式和資料中的連接器。</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>自動化和規劃任務</h3>
+          <p>用簡單易懂的語言說出要做什麼和什麼時候做。它按時運行、保留記錄並準確報告運行失敗的位置。</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M12 14h5"/></svg></span>
+          <h3>瀏覽器和桌面控制</h3>
+          <p>打開頁面、研究、填寫表格、捕獲螢幕截圖 - 並操作桌面應用程序，將重複的點擊和資料輸入交給它。</p>
+        </article>
+      </div>
+      <div class="feat-extra reveal">
+        <b>還包括</b>
+        <span>模型之間切換（免費：Auto、DeepSeek、GLM、Kimi 等；付費方案解鎖完整陣容，包括 GPT / Gemini / Grok）</span>
+        <span>透過 Slack、Telegram 或 Discord 遠端傳送任務</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">這是給誰的</span>
+        <h2>誰能從中獲益最多？</h2>
+        <p class="lead">如果您的一天涉及任何重複、多步驟或以可交付文件結束的事情，它會有所幫助。</p>
+      </div>
+      <div class="who-list">
+        <div class="who-item reveal">
+          <span class="n">01</span>
+          <div>
+            <h3>辦公室工作</h3>
+            <p>每週報告、回顧、會議記錄、電子表格清理和摘要。用一句話就把它交出來，留出時間來進行判斷。</p>
+            <span class="tagline">報告·講稿·會議記錄</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">02</span>
+          <div>
+            <h3>內容與行銷</h3>
+            <p>研究、長稿、版面、登陸頁面、績效評估。從想法到可發布的資產——它承擔了中間的繁重工作。</p>
+            <span class="tagline">研究·長篇·登陸頁面</span>
+          </div>
+        </div>
+        <div class="who-item reveal">
+          <span class="n">03</span>
+          <div>
+            <h3>開發與數據</h3>
+            <p>編寫腳本、讀取程式碼、偵錯錯誤、執行分析、建立儀表板 - 或將重複的 Web 工作流程轉變為自動化工作流程。</p>
+            <span class="tagline">腳本·分析·自動化</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">04</span>
+          <div>
+            <h3>學習與研究</h3>
+            <p>閱讀論文、整理筆記、建立心智圖和修訂大綱，並將分散的資料保存在一個可搜尋的圖書館中。</p>
+            <span class="tagline">論文 · 筆記 · 心智圖</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START ================= -->
+  <section class="section start" id="start">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">開始使用</span>
+        <h2>三個步驟，<br>十分鐘交出第一件成果。</h2>
+      </div>
+      <div class="steps3">
+        <article class="step reveal">
+          <h3>透過連結註冊</h3>
+          <p>下載 WorkBuddy AI 桌面應用程式並透過此頁面上的邀請連結註冊。註冊後您將獲得 <strong>450 積分 </strong> — 比直接造訪網站更多。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.6 5.1 17.2 6 11.7 2 7.8 7.6 7z"/></svg>
+            <span>積分立即生效——在“我的積分”下查看。</span>
+          </div>
+        </article>
+        <article class="step reveal d1">
+          <h3>發送您的第一則訊息</h3>
+          <p>給它一個真正的任務——“將我桌面上的電子表格變成條形圖”，或“為我起草一份每週報告範本”。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>
+            <span>發送第一則訊息才是邀請的關鍵（推薦獎勵的條件）。</span>
+          </div>
+        </article>
+        <article class="step reveal d2">
+          <h3>每天簽到</h3>
+          <p>開啟頭像選單 →「簽到」。每天 00:00（北京時間，UTC+8）刷新。Free 方案每天 25 積分，累計滿 3、7、14 天還有額外加贈積分。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v5l3 2"/><circle cx="10" cy="10" r="8"/></svg>
+            <span>本月還剩 14 個簽到日（包括今天）——沒有錯過任何一個，您就可以解鎖全部三項獎勵。</span>
+          </div>
+        </article>
+      </div>
+      <div class="start-cta reveal">
+        <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">立即註冊 — 獲得 450 積分<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="note">透過此頁面上的連結·積分立即到達·適用於免費方案</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section class="section" id="credits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">積分和獎勵</span>
+        <h2>積分怎麼算，<br>一行一行算清楚。</h2>
+        <p class="lead">WorkBuddy 以学分计量人工智能的使用情况。除了方案的每月積分之外，註冊獎金、每日簽到和推薦都是真正免費的來源。</p>
+      </div>
+
+      <div class="credit-grid">
+        <article class="credit-card reveal">
+          <span class="kicker">如果您透過此頁面註冊</span>
+          <div class="big-num"><b>450</b><span>歡迎積分</span></div>
+          <h3>註冊時您的</h3>
+          <p>透過邀請連結註冊的好友可獲得450獎勵積分。最重要的是，免費方案每月包含 100 個方案積分 — 通常足夠日常輕度使用。</p>
+          <ul class="credit-list">
+            <li><span>新用戶歡迎+推薦獎金，如應用程式所示</span></li>
+            <li><span>與方案積分和儲值積分疊加</span></li>
+          </ul>
+        </article>
+
+        <article class="credit-card dark reveal d1">
+          <span class="kicker">邀請者（網站所有者）</span>
+          <div class="big-num"><b>100</b><span>積分/成功邀請</span></div>
+          <h3>最多 15 人 — 總共 1,700 積分</h3>
+          <p>每次成功邀請可獲得 100 積分，上限為 15。第 3 次和第 5 次邀請各增加 +100。</p>
+          <div class="ladder" aria-hidden="true">
+            <span class="ladder-node"><i class="ladder-dot"></i>第一名</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>第二名</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>第三+100</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>第四名</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>第五名+100</span>
+          </div>
+          <ul class="credit-list">
+            <li><span>當好友透過連結註冊並在應用程式中發送第一則訊息時進行計數</span></li>
+            <li><span>15 × 100 + 2 × 100 = <b>1,700 積分</b>滿載</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top:28px" class="reveal">
+        <span class="eyebrow">每日簽到·免費套餐</span>
+        <div class="checkin-strip" style="margin-top:16px">
+          <div class="checkin-cell accent"><div class="lab">每日簽到</div><div class="val">25<small>積分/天</small></div></div>
+          <div class="checkin-cell"><div class="lab">3天累計</div><div class="val">+50<small>積分</small></div></div>
+          <div class="checkin-cell"><div class="lab">7天累計</div><div class="val">+50<small>積分</small></div></div>
+          <div class="checkin-cell"><div class="lab">累計14天</div><div class="val">+100<small>積分</small></div></div>
+        </div>
+        <div class="checkin-note">
+          <span>在 00:00 UTC+8 重置，每天一次</span>
+          <span>累積 — 錯過的一天永遠不會重置您的計數；每個月1號重新開始</span>
+          <span>入住積分僅當月有效，於 1 日結算</span>
+          <span>Pro / Pro+ / Ultra 每天賺取 50 / 100 / 200 個積分</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">常問問題</span>
+        <h2>您可能有的問題。</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>WorkBuddy AI免費嗎？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>有免費方案。Free 方案每月提供 100 方案積分，可使用 Auto、Hy4、Hy3、DeepSeek-V4.1-Flash、GLM-5.3、Kimi-K3 等模型；付費方案 Pro（$10/月，按月計費）、Pro+（$25/月）、Ultra（$100/月）提供更多方案積分、更高的每日簽到獎勵，並解鎖 GPT / Gemini / Grok 等完整模型陣容。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>透過此頁面註冊和透過官方網站註冊有什麼區別？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>相同的產品，相同的價格，相同的應用程式。唯一的區別：透過此頁面的邀請鏈接，您將獲得額外的 <strong>450 個歡迎積分 </strong>（如應用程式中所示），而我作為邀請者將收到 100 個積分的推薦獎勵。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>邀請何時算數？我在哪裡可以看到它？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>朋友透過您的連結註冊並在 WorkBuddy 桌面應用程式中發送他們的第一條訊息。邀請者可以在頭像選單→「邀請好友」→「邀請歷史」下追蹤進度和獲得的積分。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>辦理登機手續的積分會過期嗎？如果我錯過一天怎麼辦？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>簽到和里程碑積分僅在當月有效，並於下個月 1 日結算；每個月的天數也從第一天重新開始。錯過的日子無法彌補，但它永遠不會重置您已經累積的日子。積分按到期順序使用，因此請先使用辦理登機積分。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>支援哪些系統？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>macOS 和 Windows 桌面應用程式；僅限桌面辦理登機手續。您也可以將助手連接到Slack、Telegram或Discord以從手機發送任務。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>積分不足？<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>按價值順序：繼續每日簽到（完整的免費月約為 950-975 個積分），邀請真正的朋友或同事，然後充值（100 個積分 2 美元起，1 個月有效）或升級。不要創建額外的帳戶或編寫獎勵——官方規則稱獎勵將被收回並取消資格。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-inner reveal">
+        <span class="eyebrow" style="color:rgba(244,239,228,.6)">從今天開始</span>
+        <h2>今天就把第一件雜事交給它，<br>未來的你會感謝現在的自己。</h2>
+        <p class="lead">註冊需要一分鐘。透過此頁面的鏈接，您可以獲得 450 個積分 — 足以從頭到尾嘗試文件、電子表格和幻燈片。</p>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">免費註冊 — 獲得 450 積分<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <button class="copy-btn" id="copyInvite" type="button" data-url="https://workbuddy.ai/invite?code=N9EDD74P">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+            <span class="url" id="copyLabel">workbuddy.ai/invite?code=N9EDD74P</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:9px;font-size:12px">WB</span>WorkBuddy AI 指南</div>
+      <div class="footer-links">
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">官方網站</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">文件</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">入住規則</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">製作人員解釋</a>
+        <a href="mailto:hello@dola.cn">聯絡人：hello@dola.cn</a>
+        <a href="#top">回到頂部</a>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p><strong>揭露：</strong>這是由個人編寫的獨立指南，<strong>並非官方Tencent頁</strong>。此頁面上的每個註冊按鈕都使用我的個人邀請連結 (<code>workbuddy.ai/invite?code=N9EDD74P</code>)：如果您透過它註冊，您將收到 450 個歡迎積分，而我作為邀請者將收到 100 個積分的推薦獎勵。您無需花費任何額外費用。</p>
+      <p>功能、定價和信用規則總結自 WorkBuddy 的官方文件（信用、定價、簽入）以及桌面應用程式顯示的內容；它們可能會在版本之間發生變化 - 請參閱應用程式和官方網站以了解最新資訊。 WorkBuddy AI 是 Tencent 產品；本頁不隸屬於騰訊，也不受騰訊授權。</p>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year">2026</span>WorkBuddy AI 指南·獨立頁面</span>
+      <span>最後更新·2026-12-18</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){ faqs.forEach(function(o){ if (o !== d) o.open = false; }); }
+    });
+  });
+
+  var btn = document.getElementById('copyInvite');
+  var label = document.getElementById('copyLabel');
+  var raw = btn.getAttribute('data-url');
+  var showCopied = function(){
+    btn.classList.add('copied');
+    label.textContent = '已複製 — 去分享吧';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('copied');
+      label.textContent = 'workbuddy.ai/invite?code=N9EDD74P';
+    }, 2200);
+  };
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(showCopied).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = raw; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  var burger = document.getElementById('burger');
+  if (burger){
+    burger.addEventListener('click', function(){
+      var open = document.querySelector('.nav-links');
+      var expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded){
+        open.style.display = 'flex';
+        open.style.position = 'absolute';
+        open.style.top = '72px'; open.style.left = '18px'; open.style.right = '18px';
+        open.style.flexDirection = 'column'; open.style.alignItems = 'flex-start';
+        open.style.gap = '4px'; open.style.padding = '14px 18px';
+        open.style.background = '#fffdf7';
+        open.style.border = '1px solid rgba(19,22,27,.13)';
+        open.style.borderRadius = '16px';
+        open.style.boxShadow = '0 24px 50px -24px rgba(19,22,27,.4)';
+        open.querySelectorAll('a').forEach(function(a){
+          a.style.display = 'block'; a.style.padding = '9px 4px'; a.style.width = '100%';
+          a.addEventListener('click', function(){ open.style.display = ''; burger.setAttribute('aria-expanded','false'); });
+        });
+      } else {
+        open.style.display = '';
+      }
+    });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  try {
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    var lang = (navigator.language || '').toLowerCase();
+    if (!pref && lang && lang.indexOf('zh') === 0) {
+      var sg = document.getElementById('langSuggest');
+      if (sg) sg.hidden = false;
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

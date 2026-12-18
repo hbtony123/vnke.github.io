@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy AI Hướng dẫn: Đồng đội AI trên máy tính để bàn của bạn (450 credit cho người dùng mới)</title>
+<meta name="description" content="Hướng dẫn độc lập về WorkBuddy AI của Tencent: nó là gì, nó làm gì và bắt đầu như thế nào. Một tác nhân AI trên máy tính để bàn có chức năng đọc các tệp cục bộ, viết tài liệu, bảng tính và trình chiếu, chạy các tác vụ đã lên lịch, v.v. Đăng ký qua liên kết của trang này và nhận 450 credit chào mừng.">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313161b'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' fill='none' stroke='%23ff4d2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vnke.com/vi/">
+<link rel="alternate" hreflang="zh-CN" href="https://vnke.com/">
+<link rel="alternate" hreflang="en" href="https://vnke.com/en/">
+<link rel="alternate" hreflang="zh-TW" href="https://vnke.com/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://vnke.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://vnke.com/ko/">
+<link rel="alternate" hreflang="de" href="https://vnke.com/de/">
+<link rel="alternate" hreflang="fr" href="https://vnke.com/fr/">
+<link rel="alternate" hreflang="es" href="https://vnke.com/es/">
+<link rel="alternate" hreflang="pt" href="https://vnke.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://vnke.com/ru/">
+<link rel="alternate" hreflang="it" href="https://vnke.com/it/">
+<link rel="alternate" hreflang="ar" href="https://vnke.com/ar/">
+<link rel="alternate" hreflang="id" href="https://vnke.com/id/">
+<link rel="alternate" hreflang="vi" href="https://vnke.com/vi/">
+<link rel="alternate" hreflang="x-default" href="https://vnke.com/en/">
+<script>
+(function () {
+  try {
+    var MAP = {'zh':'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN','zh-sg':'zh-CN','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-mo':'zh-TW','zh-hant':'zh-TW','en':'en','ja':'ja','ko':'ko','de':'de','fr':'fr','es':'es','pt':'pt','ru':'ru','it':'it','ar':'ar','id':'id','vi':'vi'};
+    var PATH = {'zh-CN':'/','en':'/en/','zh-TW':'/zh-tw/','ja':'/ja/','ko':'/ko/','de':'/de/','fr':'/fr/','es':'/es/','pt':'/pt/','ru':'/ru/','it':'/it/','ar':'/ar/','id':'/id/','vi':'/vi/'};
+    var p = location.pathname;
+    var cur = 'zh-CN';
+    for (var k in PATH) {
+      if (k !== 'zh-CN' && (p === PATH[k] || p.indexOf(PATH[k]) === 0)) { cur = k; break; }
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get('lang')) return;
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    if (pref === 'zh') pref = 'zh-CN';
+    if (pref && !PATH[pref]) pref = null;
+    var want = pref;
+    if (!want) {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < langs.length && !want; i++) {
+        var tag = String(langs[i] || '').toLowerCase().replace(/_/g, '-');
+        if (MAP[tag]) { want = MAP[tag]; break; }
+        var base = tag.split('-')[0];
+        if (base === 'zh') { want = /-(tw|hk|mo|hant)/.test(tag) ? 'zh-TW' : 'zh-CN'; break; }
+        if (MAP[base]) { want = MAP[base]; break; }
+      }
+      want = want || 'en';
+    }
+    if (want !== cur) { location.replace(PATH[want] + location.search + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WorkBuddy AI Hướng dẫn về nhà">
+      <span class="brand-mark">WB</span>
+      <span>WorkBuddy AI Hướng dẫn<small style="display:block;margin-top:-2px">Hướng dẫn và phần thưởng cho người dùng mới</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Điều hướng trang">
+      <a href="#why">Nó là gì</a>
+      <a href="#features">Khả năng</a>
+      <a href="#who">Nó dành cho ai</a>
+      <a href="#start">Bắt đầu</a>
+      <a href="#credits">Credit</a>
+      <a href="#faq">Câu hỏi thường gặp</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="lang-pick" id="langPick">
+  <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Ngôn ngữ"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.3 3.9 5 3.9 8s-1.3 5.7-3.9 8c-2.6-2.3-3.9-5-3.9-8s1.3-5.7 3.9-8z"/></svg><span>VI</span></button>
+  <ul class="lang-menu" role="menu">
+      <li><a href="/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" onclick="try{localStorage.setItem('wb_lang_pref','zh-CN')}catch(e){}">简体中文</a></li>
+      <li><a href="/en/" hreflang="en" lang="en" data-lang="en" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">English</a></li>
+      <li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang="zh-TW" onclick="try{localStorage.setItem('wb_lang_pref','zh-TW')}catch(e){}">繁體中文</a></li>
+      <li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja" onclick="try{localStorage.setItem('wb_lang_pref','ja')}catch(e){}">日本語</a></li>
+      <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" onclick="try{localStorage.setItem('wb_lang_pref','ko')}catch(e){}">한국어</a></li>
+      <li><a href="/de/" hreflang="de" lang="de" data-lang="de" onclick="try{localStorage.setItem('wb_lang_pref','de')}catch(e){}">Deutsch</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" onclick="try{localStorage.setItem('wb_lang_pref','fr')}catch(e){}">Français</a></li>
+      <li><a href="/es/" hreflang="es" lang="es" data-lang="es" onclick="try{localStorage.setItem('wb_lang_pref','es')}catch(e){}">Español</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt" data-lang="pt" onclick="try{localStorage.setItem('wb_lang_pref','pt')}catch(e){}">Português</a></li>
+      <li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" onclick="try{localStorage.setItem('wb_lang_pref','ru')}catch(e){}">Русский</a></li>
+      <li><a href="/it/" hreflang="it" lang="it" data-lang="it" onclick="try{localStorage.setItem('wb_lang_pref','it')}catch(e){}">Italiano</a></li>
+      <li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar" onclick="try{localStorage.setItem('wb_lang_pref','ar')}catch(e){}">العربية</a></li>
+      <li><a href="/id/" hreflang="id" lang="id" data-lang="id" onclick="try{localStorage.setItem('wb_lang_pref','id')}catch(e){}">Bahasa Indonesia</a></li>
+      <li><a class="on" href="/vi/" hreflang="vi" lang="vi" data-lang="vi" onclick="try{localStorage.setItem('wb_lang_pref','vi')}catch(e){}">Tiếng Việt</a></li>
+  </ul>
+</div>
+<script>(function(){var p=document.getElementById("langPick");if(!p)return;var b=p.querySelector(".lang-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",function(e){if(!p.contains(e.target)){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();</script>
+      <a class="btn btn-primary btn-sm" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Đăng ký miễn phí · 450 credit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <button class="nav-burger" id="burger" aria-label="Mở điều hướng" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><b>TỪ TENCENT</b>Tác nhân AI trên máy tính để bàn cho công việc thực tế</span>
+        <h1>Gặp gỡ<br><span class="line2">đồng đội <span class="mark">AI</span> mới của bạn</span></h1>
+        <p class="lead">Hầu hết các công cụ AI đều đưa ra câu trả lời cho bạn. <strong>WorkBuddy AI giao cho bạn công việc đã hoàn thành</strong>: nó đọc các tệp trên máy tính của bạn, viết tài liệu và bảng tính, xây dựng các bản trình bày, chạy các tác vụ đã lên lịch và thậm chí điều khiển trình duyệt như một con người. Bạn mô tả kết quả - nó mang lại kết quả.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Đăng ký miễn phí — tặng bạn 450 credit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">Xem nó có thể làm gì</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Gói miễn phí: 100 credit/tháng</li>
+          <li>Điểm danh hàng ngày: 25 credit</li>
+          <li>macOS / Windows</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap reveal">
+        <div class="hero-spin" aria-hidden="true"></div>
+        <span class="float-tag tag1"><i></i>Đăng ký +25 credit</span>
+        <span class="float-tag tag2"><i></i>Đã lên lịch · Hàng ngày 09:00</span>
+        <div class="mock" role="img" aria-label="WorkBuddy AI tại nơi làm việc: đọc bảng tính bán hàng, phân tích nó, xây dựng trang trình bày và xuất tệp PowerPoint">
+          <div class="mock-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-title">WorkBuddy AI · Nhiệm vụ mới</span>
+          </div>
+          <div class="mock-body">
+            <div class="bubble user">Biến bảng bán hàng này thành bản đánh giá Q4 — cần thiết trước thứ Sáu.</div>
+            <div class="bubble ai">
+              <div class="ai-head"><span class="spark">✦</span>WorkBuddy có trên đó</div>
+              <ul class="steps">
+                <li>Đọc tệp cục bộ sales_q4.xlsx (3 bảng tính)</li>
+                <li>So sánh YoY/QoQ và tìm ra 3 ngành hàng tăng trưởng nhanh nhất</li>
+                <li>Xây dựng 6 slide và 2 biểu đồ dữ liệu</li>
+                <li class="active">Đang xuất Q4-review.pptx sang Máy tính để bàn…</li>
+              </ul>
+              <div class="result">
+                <span class="file-icon">P</span>
+                <div><strong>Q4-review.pptx</strong><span>6 slide · 2,4 MB · Đã lưu vào Desktop</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Viết tài liệu</span><span class="ticker-item">Bảng tính</span><span class="ticker-item">Sàn trượt</span><span class="ticker-item">Tệp cục bộ</span><span class="ticker-item">Nhiệm vụ theo lịch trình</span><span class="ticker-item">Kiểm soát trình duyệt</span><span class="ticker-item">chuyên gia</span><span class="ticker-item">Kỹ năng</span><span class="ticker-item">Đầu nối</span><span class="ticker-item">Thư viện</span><span class="ticker-item">Đa mô hình</span>
+      <span class="ticker-item">Viết tài liệu</span><span class="ticker-item">Bảng tính</span><span class="ticker-item">Sàn trượt</span><span class="ticker-item">Tệp cục bộ</span><span class="ticker-item">Nhiệm vụ theo lịch trình</span><span class="ticker-item">Kiểm soát trình duyệt</span><span class="ticker-item">chuyên gia</span><span class="ticker-item">Kỹ năng</span><span class="ticker-item">Đầu nối</span><span class="ticker-item">Thư viện</span><span class="ticker-item">Đa mô hình</span>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Tại sao WorkBuddy</span>
+        <h2>AI khác đưa ra câu trả lời.<br>WorkBuddy <em>mang lại kết quả</em>.</h2>
+        <p class="lead">Nó không phải là một hộp trò chuyện khác. Đó là một bàn làm việc AI tồn tại trên máy tính của bạn — nó hoạt động, ghi nhớ và tiếp tục hoạt động khi bạn đi vắng.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-num">01/ HÀNH ĐỘNG CNTT</span>
+          <h3>Nó không chỉ nói - nó còn</h3>
+          <p>Đọc và ghi các tập tin trên máy của bạn và biến một yêu cầu một dòng thành một đoạn Word, Excel, PowerPoint hoặc trang web đã hoàn tất — được lưu cục bộ chứ không phải đoạn văn "đây là cách bạn có thể thực hiện".</p>
+          <span class="glyph" aria-hidden="true">做</span>
+        </article>
+        <article class="why-card reveal d1">
+          <span class="why-num">02/ NÓ NHỚ</span>
+          <h3>Nó biết bối cảnh của bạn</h3>
+          <p>Thư viện lưu giữ tài liệu, bảng tính và trang web của bạn trong một không gian làm việc với khả năng hiểu nhiều tệp. Không giải thích lại lý lịch mỗi lần.</p>
+          <span class="glyph" aria-hidden="true">记</span>
+        </article>
+        <article class="why-card reveal d2">
+          <span class="why-num">03/ NÓ HOẠT ĐỘNG MỘT MÌNH</span>
+          <h3>Chạy theo lịch trình</h3>
+          <p>Mô tả nhiệm vụ và thời gian bằng ngôn ngữ đơn giản: điểm danh hàng ngày, báo cáo buổi sáng, giám sát địa điểm, phân loại hộp thư đến. Nó chạy đúng giờ, để lại nhật ký và cho bạn biết chính xác nơi nó bị kẹt.</p>
+          <span class="glyph" aria-hidden="true">干</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Khả năng</span>
+        <h2>Sáu việc bạn sẽ sử dụng nó,<br>mỗi tuần.</h2>
+        <p class="lead">Từ báo cáo trạng thái nhanh đến quy trình làm việc hoàn toàn tự động — hãy chọn những gì bạn cần, không cần phải tìm hiểu tất cả cùng một lúc.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <h3>Tài liệu &amp; slide</h3>
+          <p>Word, Excel, PowerPoint và Markdown từ bản phác thảo đến tệp cuối cùng — được định dạng theo mẫu của bạn và được hiệu đính trước khi gửi.</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+          <h3>Bảng tính &amp; phân tích</h3>
+          <p>Làm sạch dữ liệu lộn xộn, viết công thức, xây dựng bảng tổng hợp, biểu đồ và trang tổng quan — và nhận được kết luận rõ ràng là "vậy thì sao".</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg></span>
+          <h3>Tệp &amp; Thư viện cục bộ</h3>
+          <p>Đọc, viết, sắp xếp và đổi tên hàng loạt trong các thư mục của riêng bạn. Thư viện giữ các tài liệu và trang chính có thể tìm kiếm được trên các tệp.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
+          <h3>Chuyên gia · Kỹ năng · Người kết nối</h3>
+          <p>Hơn 100 chuyên gia trong miền mang đến phương pháp thực tế, các kỹ năng mở rộng những gì nó có thể làm và các trình kết nối đưa nó vào các ứng dụng và dữ liệu bạn đã sử dụng.</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>Tự động hóa và nhiệm vụ theo lịch trình</h3>
+          <p>Nói những gì cần làm và khi nào, bằng ngôn ngữ đơn giản. Nó chạy đúng giờ, lưu giữ hồ sơ và báo cáo chính xác nơi chạy không thành công.</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M12 14h5"/></svg></span>
+          <h3>Kiểm soát trình duyệt và máy tính để bàn</h3>
+          <p>Mở trang, nghiên cứu, điền biểu mẫu, chụp ảnh màn hình — và vận hành các ứng dụng dành cho máy tính để bàn, thực hiện các thao tác nhấp chuột lặp đi lặp lại và nhập dữ liệu vào đó.</p>
+        </article>
+      </div>
+      <div class="feat-extra reveal">
+        <b>Cũng bao gồm</b>
+        <span>Chuyển đổi giữa các kiểu máy (Miễn phí: Auto, DeepSeek, GLM, Kimi và hơn thế nữa; gói trả phí mở khóa toàn bộ dòng sản phẩm bao gồm GPT / Gemini / Grok)</span>
+        <span>Gửi tác vụ từ xa qua Slack, Telegram hoặc Discord</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Nó dành cho ai</span>
+        <h2>Ai được lợi nhiều nhất từ ​​nó?</h2>
+        <p class="lead">Nếu ngày của bạn liên quan đến bất kỳ điều gì lặp đi lặp lại, nhiều bước hoặc kết thúc bằng một tệp có thể phân phối được thì điều đó có thể hữu ích.</p>
+      </div>
+      <div class="who-list">
+        <div class="who-item reveal">
+          <span class="n">01</span>
+          <div>
+            <h3>Công việc văn phòng</h3>
+            <p>Báo cáo hàng tuần, bản đánh giá, ghi chú cuộc họp, dọn dẹp bảng tính và tóm tắt. Hãy giao nó trong một câu và dành thời gian cho những lời kêu gọi phán xét.</p>
+            <span class="tagline">Báo cáo · Bộ bài · Ghi chú cuộc họp</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">02</span>
+          <div>
+            <h3>Nội dung &amp; tiếp thị</h3>
+            <p>Nghiên cứu, bản nháp dài, bố cục, trang đích, đánh giá hiệu suất. Từ ý tưởng đến nội dung có thể xuất bản - nó thực hiện rất nhiều công việc ở giữa.</p>
+            <span class="tagline">Nghiên cứu · Dạng dài · Trang đích</span>
+          </div>
+        </div>
+        <div class="who-item reveal">
+          <span class="n">03</span>
+          <div>
+            <h3>Nhà phát triển &amp; dữ liệu</h3>
+            <p>Viết tập lệnh, đọc mã, gỡ lỗi, chạy phân tích, xây dựng trang tổng quan — hoặc biến quy trình làm việc web lặp đi lặp lại thành quy trình tự động.</p>
+            <span class="tagline">Tập lệnh · Phân tích · Tự động hóa</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">04</span>
+          <div>
+            <h3>Học tập &amp; nghiên cứu</h3>
+            <p>Đọc bài viết, sắp xếp ghi chú, xây dựng bản đồ tư duy và đề cương ôn tập, đồng thời lưu giữ tài liệu rải rác trong một thư viện có thể tìm kiếm được.</p>
+            <span class="tagline">Giấy tờ · Ghi chú · Sơ đồ tư duy</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START ================= -->
+  <section class="section start" id="start">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Bắt đầu</span>
+        <h2>Ba bước.<br>Nhiệm vụ đầu tiên của bạn được thực hiện sau mười phút.</h2>
+      </div>
+      <div class="steps3">
+        <article class="step reveal">
+          <h3>Đăng ký qua liên kết</h3>
+          <p>Tải xuống ứng dụng máy tính để bàn WorkBuddy AI và đăng ký thông qua liên kết mời trên trang này. Bạn nhận được <strong>450 credit</strong> khi đăng ký — nhiều hơn là truy cập thẳng vào trang web.</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.6 5.1 17.2 6 11.7 2 7.8 7.6 7z"/></svg>
+            <span>Credit sẽ có hiệu lực ngay lập tức — hãy kiểm tra chúng trong phần "Credit của tôi".</span>
+          </div>
+        </article>
+        <article class="step reveal d1">
+          <h3>Gửi tin nhắn đầu tiên của bạn</h3>
+          <p>Hãy giao cho nó một nhiệm vụ thực sự — "biến bảng tính trên máy tính để bàn của tôi thành biểu đồ thanh" hoặc "soạn thảo mẫu báo cáo hàng tuần cho tôi".</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>
+            <span>Việc gửi tin nhắn đầu tiên đó chính là yếu tố khiến lời mời được tính (điều kiện để nhận phần thưởng giới thiệu).</span>
+          </div>
+        </article>
+        <article class="step reveal d2">
+          <h3>Điểm danh mỗi ngày</h3>
+          <p>Mở menu hình đại diện → "Điểm danh". Đặt lại lúc 00:00 giờ Bắc Kinh (UTC+8). Gói Free trả 25 credit mỗi ngày, cộng thêm credit thưởng khi tích lũy đủ 3, 7 và 14 ngày.</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v5l3 2"/><circle cx="10" cy="10" r="8"/></svg>
+            <span>Còn 14 ngày đăng ký trong tháng này, kể cả hôm nay - không bỏ lỡ ngày nào và bạn sẽ mở khóa được cả ba phần thưởng.</span>
+          </div>
+        </article>
+      </div>
+      <div class="start-cta reveal">
+        <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Đăng ký ngay - nhận 450 credit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="note">Thông qua liên kết trên trang này · Credit sẽ đến ngay lập tức · Hoạt động trên gói miễn phí</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section class="section" id="credits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Credit và phần thưởng</span>
+        <h2>Cách tính credit,<br>từng dòng một.</h2>
+        <p class="lead">WorkBuddy mét mức sử dụng AI trong credit. Ngoài khoản credit hàng tháng trong gói của bạn, phần thưởng đăng ký, lượt điểm danh hàng ngày và lượt giới thiệu đều là những nguồn thực sự miễn phí.</p>
+      </div>
+
+      <div class="credit-grid">
+        <article class="credit-card reveal">
+          <span class="kicker">Nếu bạn đăng ký qua trang này</span>
+          <div class="big-num"><b>450</b><span>credit chào mừng</span></div>
+          <h3>Của bạn khi đăng ký</h3>
+          <p>Những người bạn đăng ký qua liên kết mời sẽ nhận được 450 credit thưởng. Ngoài ra, gói Miễn phí bao gồm 100 credit gói mỗi tháng — thường đủ để sử dụng nhẹ nhàng hàng ngày.</p>
+          <ul class="credit-list">
+            <li><span>Chào mừng người dùng mới + tiền thưởng giới thiệu, như được hiển thị trong ứng dụng</span></li>
+            <li><span>Ngăn xếp với các khoản credit gói và các khoản credit nạp tiền</span></li>
+          </ul>
+        </article>
+
+        <article class="credit-card dark reveal d1">
+          <span class="kicker">Người mời (chủ sở hữu trang web)</span>
+          <div class="big-num"><b>100</b><span>credit / lời mời thành công</span></div>
+          <h3>Tối đa 15 người - tổng cộng 1.700 credit</h3>
+          <p>100 credit cho mỗi lời mời thành công, giới hạn ở mức 15. Lời mời thứ 3 và thứ 5, mỗi lời mời thêm +100.</p>
+          <div class="ladder" aria-hidden="true">
+            <span class="ladder-node"><i class="ladder-dot"></i>thứ nhất</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>thứ 2</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>thứ 3 +100</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>thứ 4</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>thứ 5 +100</span>
+          </div>
+          <ul class="credit-list">
+            <li><span>Tính khi bạn bè đăng ký qua link và gửi tin nhắn đầu tiên trong ứng dụng</span></li>
+            <li><span>15 × 100 + 2 × 100 = <b>1.700 credit</b> khi hết công suất</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top:28px" class="reveal">
+        <span class="eyebrow">Điểm danh hàng ngày · Gói miễn phí</span>
+        <div class="checkin-strip" style="margin-top:16px">
+          <div class="checkin-cell accent"><div class="lab">Điểm danh hàng ngày</div><div class="val">25<small>credit / ngày</small></div></div>
+          <div class="checkin-cell"><div class="lab">cộng dồn 3 ngày</div><div class="val">+50<small>credit</small></div></div>
+          <div class="checkin-cell"><div class="lab">cộng dồn 7 ngày</div><div class="val">+50<small>credit</small></div></div>
+          <div class="checkin-cell"><div class="lab">cộng dồn 14 ngày</div><div class="val">+100<small>credit</small></div></div>
+        </div>
+        <div class="checkin-note">
+          <span>Đặt lại lúc 00:00 UTC+8, một lần mỗi ngày</span>
+          <span>Tích lũy - một ngày bị bỏ lỡ không bao giờ đặt lại số đếm của bạn; khởi động lại vào ngày 1 hàng tháng</span>
+          <span>Credit đăng ký chỉ có giá trị cho tháng hiện tại, được xóa vào ngày đầu tiên</span>
+          <span>Pro / Pro+ / Ultra kiếm 50/100/200 credit mỗi ngày</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Câu hỏi thường gặp</span>
+        <h2>Những câu hỏi bạn có thể có.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>WorkBuddy AI có miễn phí không?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Có, có gói miễn phí. Gói Free bao gồm 100 credit mỗi tháng và quyền truy cập vào Auto, Hy4, Hy3, DeepSeek-V4.1-Flash, GLM-5.3, Kimi-K3 và nhiều hơn nữa. Các gói trả phí — Pro ($10/tháng thanh toán theo tháng), Pro+ ($25/tháng), Ultra ($100/tháng) — có nhiều credit hơn, phần thưởng điểm danh hàng ngày cao hơn và mở khóa toàn bộ dòng mô hình, gồm GPT / Gemini / Grok.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Sự khác biệt giữa đăng ký qua trang này và qua trang web chính thức là gì?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Cùng một sản phẩm, cùng một mức giá, cùng một ứng dụng. Điểm khác biệt duy nhất: thông qua liên kết mời của trang này, bạn nhận được thêm <strong>450 credit chào mừng</strong> (như hiển thị trong ứng dụng) và tôi nhận được phần thưởng giới thiệu 100 credit với tư cách là người mời.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Khi nào một lời mời được tính? Tôi có thể nhìn thấy nó ở đâu?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Một người bạn đăng ký thông qua liên kết của bạn và gửi tin nhắn đầu tiên của họ trong ứng dụng máy tính để bàn WorkBuddy. Người mời có thể theo dõi tiến trình và số điểm kiếm được trong menu hình đại diện → "Mời bạn bè" → "Lịch sử mời".</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Credit đăng ký có hết hạn không? Nếu tôi bỏ lỡ một ngày thì sao?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Credit đăng ký và cột mốc chỉ có giá trị cho tháng hiện tại và hết hiệu lực vào ngày 1 của tháng tiếp theo; số ngày hàng tháng cũng bắt đầu lại vào ngày đầu tiên. Một ngày bị bỏ lỡ không thể bù đắp được, nhưng nó không bao giờ đặt lại những ngày bạn đã tích lũy. Credit được chi tiêu theo thứ tự hết hạn, vì vậy hãy sử dụng credit đăng ký trước.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Những hệ thống nào được hỗ trợ?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>macOS và Windows ứng dụng dành cho máy tính để bàn; việc đăng ký chỉ dành cho máy tính để bàn. Bạn cũng có thể kết nối trợ lý với Slack, Telegram hoặc Discord để gửi nhiệm vụ từ điện thoại của mình.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Credit sắp hết?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Theo thứ tự giá trị: duy trì điểm danh hàng ngày (một tháng Free đầy đủ được khoảng 950–975 credit), mời bạn bè hoặc đồng nghiệp thật, sau đó nạp thêm (từ 2 USD cho 100 credit, hiệu lực 1 tháng) hoặc nâng cấp gói. Đừng tạo tài khoản phụ hay dùng script trục lợi phần thưởng — quy định chính thức nêu rõ phần thưởng sẽ bị thu hồi và hủy tư cách nhận thưởng.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-inner reveal">
+        <span class="eyebrow" style="color:rgba(244,239,228,.6)">Bắt đầu ngay hôm nay</span>
+        <h2>Hãy giao việc đầu tiên của bạn ngay hôm nay.<br>Bạn của tương lai sẽ cảm ơn bạn.</h2>
+        <p class="lead">Việc đăng ký mất một phút. Thông qua liên kết của trang này, bạn sẽ nhận được 450 credit — đủ để thử các tài liệu, bảng tính và trang trình bày từ đầu đến cuối.</p>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Đăng ký miễn phí - nhận 450 credit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <button class="copy-btn" id="copyInvite" type="button" data-url="https://workbuddy.ai/invite?code=N9EDD74P">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+            <span class="url" id="copyLabel">workbuddy.ai/invite?code=N9EDD74P</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:9px;font-size:12px">WB</span>WorkBuddy AI Hướng dẫn</div>
+      <div class="footer-links">
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Trang web chính thức</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Tài liệu</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Quy định đăng ký</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Credit giải thích</a>
+        <a href="mailto:hello@dola.cn">Liên hệ: hello@dola.cn</a>
+        <a href="#top">Quay lại đầu trang</a>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p><strong>Tiết lộ:</strong> Đây là hướng dẫn độc lập được viết bởi một cá nhân, <strong>không phải là trang Tencent chính thức</strong>. Mỗi nút đăng ký trên trang này sử dụng liên kết mời cá nhân của tôi (<code>workbuddy.ai/invite?code=N9EDD74P</code>): nếu bạn đăng ký thông qua liên kết đó, bạn sẽ nhận được 450 credit chào mừng và tôi nhận được phần thưởng giới thiệu 100 credit với tư cách là người mời. Bạn không mất thêm chi phí nào cả.</p>
+      <p>Các tính năng, giá cả và quy tắc credit được tóm tắt từ tài liệu chính thức của WorkBuddy (Credit, Bảng giá, Điểm danh) và những gì ứng dụng máy tính để bàn hiển thị; chúng có thể thay đổi giữa các phiên bản — vui lòng xem ứng dụng và trang web chính thức để biết thông tin mới nhất. WorkBuddy AI là sản phẩm của Tencent; trang này không liên kết cũng không được Tencent ủy quyền.</p>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year">2026</span>WorkBuddy AI Hướng dẫn · Trang độc lập</span>
+      <span>Cập nhật lần cuối · 2026-12-18</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){ faqs.forEach(function(o){ if (o !== d) o.open = false; }); }
+    });
+  });
+
+  var btn = document.getElementById('copyInvite');
+  var label = document.getElementById('copyLabel');
+  var raw = btn.getAttribute('data-url');
+  var showCopied = function(){
+    btn.classList.add('copied');
+    label.textContent = 'Đã sao chép - hãy chia sẻ nó';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('copied');
+      label.textContent = 'workbuddy.ai/invite?code=N9EDD74P';
+    }, 2200);
+  };
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(showCopied).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = raw; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  var burger = document.getElementById('burger');
+  if (burger){
+    burger.addEventListener('click', function(){
+      var open = document.querySelector('.nav-links');
+      var expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded){
+        open.style.display = 'flex';
+        open.style.position = 'absolute';
+        open.style.top = '72px'; open.style.left = '18px'; open.style.right = '18px';
+        open.style.flexDirection = 'column'; open.style.alignItems = 'flex-start';
+        open.style.gap = '4px'; open.style.padding = '14px 18px';
+        open.style.background = '#fffdf7';
+        open.style.border = '1px solid rgba(19,22,27,.13)';
+        open.style.borderRadius = '16px';
+        open.style.boxShadow = '0 24px 50px -24px rgba(19,22,27,.4)';
+        open.querySelectorAll('a').forEach(function(a){
+          a.style.display = 'block'; a.style.padding = '9px 4px'; a.style.width = '100%';
+          a.addEventListener('click', function(){ open.style.display = ''; burger.setAttribute('aria-expanded','false'); });
+        });
+      } else {
+        open.style.display = '';
+      }
+    });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  try {
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    var lang = (navigator.language || '').toLowerCase();
+    if (!pref && lang && lang.indexOf('zh') === 0) {
+      var sg = document.getElementById('langSuggest');
+      if (sg) sg.hidden = false;
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy AI Panduan: Rekan Tim AI Desktop Anda (450 kredit untuk pengguna baru)</title>
+<meta name="description" content="Panduan independen untuk WorkBuddy AI oleh Tencent: apa itu, apa fungsinya, dan bagaimana memulainya. Agen AI desktop yang membaca file lokal, menulis dokumen, spreadsheet, dan slide deck, menjalankan tugas terjadwal, dan banyak lagi. Daftar melalui tautan halaman ini dan dapatkan 450 kredit selamat datang.">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313161b'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' fill='none' stroke='%23ff4d2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vnke.com/id/">
+<link rel="alternate" hreflang="zh-CN" href="https://vnke.com/">
+<link rel="alternate" hreflang="en" href="https://vnke.com/en/">
+<link rel="alternate" hreflang="zh-TW" href="https://vnke.com/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://vnke.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://vnke.com/ko/">
+<link rel="alternate" hreflang="de" href="https://vnke.com/de/">
+<link rel="alternate" hreflang="fr" href="https://vnke.com/fr/">
+<link rel="alternate" hreflang="es" href="https://vnke.com/es/">
+<link rel="alternate" hreflang="pt" href="https://vnke.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://vnke.com/ru/">
+<link rel="alternate" hreflang="it" href="https://vnke.com/it/">
+<link rel="alternate" hreflang="ar" href="https://vnke.com/ar/">
+<link rel="alternate" hreflang="id" href="https://vnke.com/id/">
+<link rel="alternate" hreflang="vi" href="https://vnke.com/vi/">
+<link rel="alternate" hreflang="x-default" href="https://vnke.com/en/">
+<script>
+(function () {
+  try {
+    var MAP = {'zh':'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN','zh-sg':'zh-CN','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-mo':'zh-TW','zh-hant':'zh-TW','en':'en','ja':'ja','ko':'ko','de':'de','fr':'fr','es':'es','pt':'pt','ru':'ru','it':'it','ar':'ar','id':'id','vi':'vi'};
+    var PATH = {'zh-CN':'/','en':'/en/','zh-TW':'/zh-tw/','ja':'/ja/','ko':'/ko/','de':'/de/','fr':'/fr/','es':'/es/','pt':'/pt/','ru':'/ru/','it':'/it/','ar':'/ar/','id':'/id/','vi':'/vi/'};
+    var p = location.pathname;
+    var cur = 'zh-CN';
+    for (var k in PATH) {
+      if (k !== 'zh-CN' && (p === PATH[k] || p.indexOf(PATH[k]) === 0)) { cur = k; break; }
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get('lang')) return;
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    if (pref === 'zh') pref = 'zh-CN';
+    if (pref && !PATH[pref]) pref = null;
+    var want = pref;
+    if (!want) {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < langs.length && !want; i++) {
+        var tag = String(langs[i] || '').toLowerCase().replace(/_/g, '-');
+        if (MAP[tag]) { want = MAP[tag]; break; }
+        var base = tag.split('-')[0];
+        if (base === 'zh') { want = /-(tw|hk|mo|hant)/.test(tag) ? 'zh-TW' : 'zh-CN'; break; }
+        if (MAP[base]) { want = MAP[base]; break; }
+      }
+      want = want || 'en';
+    }
+    if (want !== cur) { location.replace(PATH[want] + location.search + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WorkBuddy AI Pandu pulang">
+      <span class="brand-mark">WB</span>
+      <span>WorkBuddy AI Panduan<small style="display:block;margin-top:-2px">Panduan &amp; bonus pengguna baru</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Navigasi halaman">
+      <a href="#why">Apa itu</a>
+      <a href="#features">Kemampuan</a>
+      <a href="#who">Untuk siapa ini</a>
+      <a href="#start">Mulailah</a>
+      <a href="#credits">Kredit</a>
+      <a href="#faq">Pertanyaan Umum</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="lang-pick" id="langPick">
+  <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Bahasa"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.3 3.9 5 3.9 8s-1.3 5.7-3.9 8c-2.6-2.3-3.9-5-3.9-8s1.3-5.7 3.9-8z"/></svg><span>ID</span></button>
+  <ul class="lang-menu" role="menu">
+      <li><a href="/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" onclick="try{localStorage.setItem('wb_lang_pref','zh-CN')}catch(e){}">简体中文</a></li>
+      <li><a href="/en/" hreflang="en" lang="en" data-lang="en" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">English</a></li>
+      <li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang="zh-TW" onclick="try{localStorage.setItem('wb_lang_pref','zh-TW')}catch(e){}">繁體中文</a></li>
+      <li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja" onclick="try{localStorage.setItem('wb_lang_pref','ja')}catch(e){}">日本語</a></li>
+      <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" onclick="try{localStorage.setItem('wb_lang_pref','ko')}catch(e){}">한국어</a></li>
+      <li><a href="/de/" hreflang="de" lang="de" data-lang="de" onclick="try{localStorage.setItem('wb_lang_pref','de')}catch(e){}">Deutsch</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" onclick="try{localStorage.setItem('wb_lang_pref','fr')}catch(e){}">Français</a></li>
+      <li><a href="/es/" hreflang="es" lang="es" data-lang="es" onclick="try{localStorage.setItem('wb_lang_pref','es')}catch(e){}">Español</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt" data-lang="pt" onclick="try{localStorage.setItem('wb_lang_pref','pt')}catch(e){}">Português</a></li>
+      <li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" onclick="try{localStorage.setItem('wb_lang_pref','ru')}catch(e){}">Русский</a></li>
+      <li><a href="/it/" hreflang="it" lang="it" data-lang="it" onclick="try{localStorage.setItem('wb_lang_pref','it')}catch(e){}">Italiano</a></li>
+      <li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar" onclick="try{localStorage.setItem('wb_lang_pref','ar')}catch(e){}">العربية</a></li>
+      <li><a class="on" href="/id/" hreflang="id" lang="id" data-lang="id" onclick="try{localStorage.setItem('wb_lang_pref','id')}catch(e){}">Bahasa Indonesia</a></li>
+      <li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" onclick="try{localStorage.setItem('wb_lang_pref','vi')}catch(e){}">Tiếng Việt</a></li>
+  </ul>
+</div>
+<script>(function(){var p=document.getElementById("langPick");if(!p)return;var b=p.querySelector(".lang-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",function(e){if(!p.contains(e.target)){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();</script>
+      <a class="btn btn-primary btn-sm" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Daftar gratis · 450 kredit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <button class="nav-burger" id="burger" aria-label="Buka navigasi" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><b>OLEH TENCENT</b>Agen AI desktop untuk pekerjaan nyata</span>
+        <h1>Temui<br><span class="line2">rekan setim <span class="mark">AI</span> baru Anda</span></h1>
+        <p class="lead">Sebagian besar alat AI memberi Anda jawabannya. <strong>WorkBuddy AI memberi Anda pekerjaan yang telah selesai</strong>: membaca file di komputer Anda, menulis dokumen dan spreadsheet, membuat slide deck, menjalankan tugas terjadwal, dan bahkan menggerakkan browser seperti manusia. Anda menggambarkan hasilnya - itu memberikan hasil.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Daftar gratis — 450 kredit gratis dari kami<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">Lihat apa yang bisa dilakukannya</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Paket gratis: 100 kredit / bulan</li>
+          <li>Check-in harian: 25 kredit</li>
+          <li>macOS / Windows</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap reveal">
+        <div class="hero-spin" aria-hidden="true"></div>
+        <span class="float-tag tag1"><i></i>Check-in +25 kredit</span>
+        <span class="float-tag tag2"><i></i>Dijadwalkan · Setiap hari 09:00</span>
+        <div class="mock" role="img" aria-label="WorkBuddy AI di tempat kerja: membaca spreadsheet penjualan, menganalisisnya, membuat slide, dan mengekspor file PowerPoint">
+          <div class="mock-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-title">WorkBuddy AI · Tugas baru</span>
+          </div>
+          <div class="mock-body">
+            <div class="bubble user">Ubah lembar penjualan ini menjadi kumpulan ulasan Q4 — dibutuhkan paling lambat hari Jumat.</div>
+            <div class="bubble ai">
+              <div class="ai-head"><span class="spark">✦</span>WorkBuddy ada di dalamnya</div>
+              <ul class="steps">
+                <li>Membaca file lokal sales_q4.xlsx (3 lembar kerja)</li>
+                <li>Membandingkan YoY / QoQ dan menemukan 3 kategori dengan pertumbuhan tercepat</li>
+                <li>Membuat 6 slide dan 2 bagan data</li>
+                <li class="active">Mengekspor Q4-review.pptx ke Desktop…</li>
+              </ul>
+              <div class="result">
+                <span class="file-icon">P</span>
+                <div><strong>Q4-review.pptx</strong><span>6 slide · 2,4 MB · Disimpan ke Desktop</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Tulis dokumen</span><span class="ticker-item">Spreadsheet</span><span class="ticker-item">Geser dek</span><span class="ticker-item">File lokal</span><span class="ticker-item">Tugas terjadwal</span><span class="ticker-item">Kontrol peramban</span><span class="ticker-item">Para ahli</span><span class="ticker-item">Keterampilan</span><span class="ticker-item">Konektor</span><span class="ticker-item">Perpustakaan</span><span class="ticker-item">Multi-model</span>
+      <span class="ticker-item">Tulis dokumen</span><span class="ticker-item">Spreadsheet</span><span class="ticker-item">Geser dek</span><span class="ticker-item">File lokal</span><span class="ticker-item">Tugas terjadwal</span><span class="ticker-item">Kontrol peramban</span><span class="ticker-item">Para ahli</span><span class="ticker-item">Keterampilan</span><span class="ticker-item">Konektor</span><span class="ticker-item">Perpustakaan</span><span class="ticker-item">Multi-model</span>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Mengapa WorkBuddy</span>
+        <h2>AI lainnya memberikan jawaban.<br>WorkBuddy <em>memberikan hasil</em>.</h2>
+        <p class="lead">Ini bukan kotak obrolan lain. Ini adalah meja kerja AI yang ada di komputer Anda — ia bertindak, mengingat, dan terus bekerja saat Anda pergi.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-num">01 / TINDAKANNYA</span>
+          <h3>Ia tidak hanya berbicara — ia memang berbicara</h3>
+          <p>Membaca dan menulis file di mesin Anda dan mengubah permintaan satu baris menjadi Word, Excel, PowerPoint atau halaman web — disimpan secara lokal, bukan paragraf "begini cara Anda melakukannya".</p>
+          <span class="glyph" aria-hidden="true">做</span>
+        </article>
+        <article class="why-card reveal d1">
+          <span class="why-num">02 / ITU INGAT</span>
+          <h3>Ia mengetahui konteks Anda</h3>
+          <p>Perpustakaan menyimpan dokumen, spreadsheet, dan halaman web Anda dalam satu ruang kerja dengan pemahaman lintas file. Tidak perlu menjelaskan ulang latar belakang setiap saat.</p>
+          <span class="glyph" aria-hidden="true">记</span>
+        </article>
+        <article class="why-card reveal d2">
+          <span class="why-num">03 / ITU BEKERJA SENDIRI</span>
+          <h3>Berjalan sesuai jadwal</h3>
+          <p>Jelaskan tugas dan waktu dalam bahasa sederhana: check-in harian, laporan pagi, pemantauan lokasi, triase kotak masuk. Ini berjalan tepat waktu, meninggalkan log, dan memberi tahu Anda di mana tepatnya ia macet.</p>
+          <span class="glyph" aria-hidden="true">干</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kemampuan</span>
+        <h2>Enam hal yang akan Anda gunakan,<br>setiap minggu.</h2>
+        <p class="lead">Dari laporan status cepat hingga alur kerja otomatis penuh — pilih yang Anda perlukan, tidak perlu mempelajari semuanya sekaligus.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <h3>Dokumen &amp; slide</h3>
+          <p>Word, Excel, PowerPoint dan Markdown dari garis besar hingga file akhir — diformat ke templat Anda dan dikoreksi sebelum dikirimkan.</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+          <h3>Spreadsheet &amp; analisis</h3>
+          <p>Bersihkan data yang berantakan, tulis rumus, buat tabel pivot, bagan, dan dasbor — dan dapatkan kesimpulan yang jelas "jadi apa".</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg></span>
+          <h3>File &amp; Perpustakaan lokal</h3>
+          <p>Membaca, menulis, merapikan, dan mengganti nama secara batch di dalam folder Anda sendiri. Perpustakaan membuat dokumen dan halaman penting dapat dicari di seluruh file.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
+          <h3>Ahli · Keterampilan · Penghubung</h3>
+          <p>100+ pakar domain menghadirkan metodologi nyata, keterampilan memperluas kemampuannya, dan konektor menghubungkannya ke aplikasi dan data yang sudah Anda gunakan.</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>Otomatisasi &amp; tugas terjadwal</h3>
+          <p>Katakan apa yang harus dilakukan dan kapan, dalam bahasa yang sederhana. Ini berjalan tepat waktu, menyimpan catatan, dan melaporkan dengan tepat di mana proses gagal.</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M12 14h5"/></svg></span>
+          <h3>Kontrol peramban &amp; desktop</h3>
+          <p>Buka halaman, teliti, isi formulir, ambil tangkapan layar — dan operasikan aplikasi desktop, berikan klik berulang dan entri data ke dalamnya.</p>
+        </article>
+      </div>
+      <div class="feat-extra reveal">
+        <b>Juga disertakan</b>
+        <span>Beralih antar model (Gratis: Auto, DeepSeek, GLM, Kimi dan banyak lagi; paket berbayar membuka jajaran lengkap termasuk GPT / Gemini / Grok)</span>
+        <span>Kirim tugas dari jarak jauh melalui Slack, Telegram atau Discord</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Untuk siapa ini</span>
+        <h2>Siapa yang mendapat manfaat maksimal?</h2>
+        <p class="lead">Jika hari Anda melibatkan sesuatu yang berulang, multi-langkah, atau berakhir dengan file yang dapat dikirim, ini dapat membantu.</p>
+      </div>
+      <div class="who-list">
+        <div class="who-item reveal">
+          <span class="n">01</span>
+          <div>
+            <h3>Pekerjaan kantor</h3>
+            <p>Laporan mingguan, kumpulan tinjauan, catatan rapat, pembersihan spreadsheet, dan ringkasan. Serahkan dalam satu kalimat dan luangkan waktu Anda untuk pengambilan keputusan.</p>
+            <span class="tagline">Laporan · Dek · Catatan rapat</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">02</span>
+          <div>
+            <h3>Konten &amp; pemasaran</h3>
+            <p>Riset, draf panjang, tata letak, halaman arahan, tinjauan kinerja. Dari ide hingga aset yang dapat diterbitkan — hal ini melakukan pekerjaan berat di antaranya.</p>
+            <span class="tagline">Penelitian · Bentuk panjang · Halaman arahan</span>
+          </div>
+        </div>
+        <div class="who-item reveal">
+          <span class="n">03</span>
+          <div>
+            <h3>Pengembangan &amp; data</h3>
+            <p>Tulis skrip, baca kode, debug kesalahan, jalankan analisis, buat dasbor — atau ubah alur kerja web yang berulang menjadi alur kerja otomatis.</p>
+            <span class="tagline">Skrip · Analisis · Otomatisasi</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">04</span>
+          <div>
+            <h3>Studi &amp; penelitian</h3>
+            <p>Baca makalah, atur catatan, buat peta pikiran dan revisi garis besar, dan simpan materi yang tersebar di satu perpustakaan yang dapat dicari.</p>
+            <span class="tagline">Makalah · Catatan · Peta pikiran</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START ================= -->
+  <section class="section start" id="start">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Mulailah</span>
+        <h2>Tiga langkah.<br>Tugas pertama Anda selesai dalam sepuluh menit.</h2>
+      </div>
+      <div class="steps3">
+        <article class="step reveal">
+          <h3>Daftar melalui tautan</h3>
+          <p>Unduh aplikasi desktop WorkBuddy AI dan daftar melalui tautan undangan di halaman ini. Anda mendapatkan <strong>450 kredit</strong> saat mendaftar — lebih banyak daripada langsung membuka situs webnya.</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.6 5.1 17.2 6 11.7 2 7.8 7.6 7z"/></svg>
+            <span>Kredit langsung diterima — periksa di bawah "Kredit saya".</span>
+          </div>
+        </article>
+        <article class="step reveal d1">
+          <h3>Kirim pesan pertama Anda</h3>
+          <p>Berikan tugas nyata — "ubah spreadsheet di desktop saya menjadi diagram batang", atau "buatlah template laporan mingguan untuk saya".</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>
+            <span>Mengirimkan pesan pertama itulah yang membuat undangan tersebut diperhitungkan (syarat untuk hadiah referensi).</span>
+          </div>
+        </article>
+        <article class="step reveal d2">
+          <h3>Periksa setiap hari</h3>
+          <p>Buka menu avatar → "Check-in". Ini direset pada 00:00 waktu Beijing (UTC+8). Tingkat Gratis membayar 25 kredit sehari, ditambah kredit bonus pada 3, 7, dan 14 hari setiap bulan.</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v5l3 2"/><circle cx="10" cy="10" r="8"/></svg>
+            <span>Ada 14 hari check-in tersisa bulan ini termasuk hari ini — jangan lewatkan satu pun dan Anda akan membuka ketiga bonus tersebut.</span>
+          </div>
+        </article>
+      </div>
+      <div class="start-cta reveal">
+        <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Daftar sekarang — dapatkan 450 kredit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="note">Melalui tautan di halaman ini · Kredit tiba secara instan · Bekerja pada paket gratis</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section class="section" id="credits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Kredit &amp; hadiah</span>
+        <h2>Hitungan kredit,<br>baris demi baris.</h2>
+        <p class="lead">WorkBuddy meter penggunaan AI dalam kredit. Selain kredit bulanan paket Anda, bonus pendaftaran, check-in harian, dan rujukan semuanya merupakan sumber yang benar-benar gratis.</p>
+      </div>
+
+      <div class="credit-grid">
+        <article class="credit-card reveal">
+          <span class="kicker">Jika Anda mendaftar melalui halaman ini</span>
+          <div class="big-num"><b>450</b><span>kredit selamat datang</span></div>
+          <h3>Milik Anda saat pendaftaran</h3>
+          <p>Teman yang mendaftar melalui link undangan mendapatkan 450 bonus kredit. Selain itu, paket Gratis mencakup 100 kredit paket setiap bulan — biasanya cukup untuk penggunaan ringan sehari-hari.</p>
+          <ul class="credit-list">
+            <li><span>Selamat datang bagi pengguna baru + bonus rujukan, seperti yang ditunjukkan di aplikasi</span></li>
+            <li><span>Tumpukan dengan kredit paket dan kredit isi ulang</span></li>
+          </ul>
+        </article>
+
+        <article class="credit-card dark reveal d1">
+          <span class="kicker">Pengundang (pemilik situs)</span>
+          <div class="big-num"><b>100</b><span>kredit / undangan berhasil</span></div>
+          <h3>Hingga 15 orang — total 1.700 kredit</h3>
+          <p>100 kredit untuk setiap undangan yang berhasil, dibatasi hingga 15. Undangan ke-3 dan ke-5 masing-masing menambahkan +100 lagi.</p>
+          <div class="ladder" aria-hidden="true">
+            <span class="ladder-node"><i class="ladder-dot"></i>1</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>ke-2</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>tanggal 3 +100</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>ke-4</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>tanggal 5 +100</span>
+          </div>
+          <ul class="credit-list">
+            <li><span>Dihitung ketika teman mendaftar melalui tautan dan mengirimkan pesan pertamanya di aplikasi</span></li>
+            <li><span>15 × 100 + 2 × 100 = <b>1.700 kredit</b> pada kapasitas penuh</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top:28px" class="reveal">
+        <span class="eyebrow">Check-in harian · Tingkat gratis</span>
+        <div class="checkin-strip" style="margin-top:16px">
+          <div class="checkin-cell accent"><div class="lab">Check-in harian</div><div class="val">25<small>kredit / hari</small></div></div>
+          <div class="checkin-cell"><div class="lab">Akumulasi 3 hari</div><div class="val">+50<small>kredit</small></div></div>
+          <div class="checkin-cell"><div class="lab">Akumulasi 7 hari</div><div class="val">+50<small>kredit</small></div></div>
+          <div class="checkin-cell"><div class="lab">Akumulasi 14 hari</div><div class="val">+100<small>kredit</small></div></div>
+        </div>
+        <div class="checkin-note">
+          <span>Direset pada 00:00 UTC+8, sekali sehari</span>
+          <span>Kumulatif — hari yang terlewat tidak pernah mengatur ulang hitungan Anda; dimulai ulang pada tanggal 1 setiap bulannya</span>
+          <span>Kredit check-in hanya berlaku untuk bulan ini, diselesaikan pada tanggal 1</span>
+          <span>Pro / Pro+ / Ultra dapatkan 50/100/200 kredit per hari</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pertanyaan Umum</span>
+        <h2>Pertanyaan yang mungkin Anda miliki.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>Apakah WorkBuddy AI gratis?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Ya, ada paket gratis. Gratis mencakup 100 kredit paket per bulan dan akses ke Auto, Hy4, Hy3, DeepSeek-V4.1-Flash, GLM-5.3, Kimi-K3 dan banyak lagi. Paket berbayar — Pro ($10/bln ditagih setiap bulan), Pro+ ($25/bln), Ultra ($100/bln) — menambahkan lebih banyak kredit paket, hadiah check-in harian yang lebih tinggi, dan jajaran model lengkap termasuk. GPT / Gemini / Grok.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Apa perbedaan mendaftar melalui halaman ini dan melalui situs resmi?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Produk sama, harga sama, aplikasi sama. Satu-satunya perbedaan: melalui tautan undangan halaman ini Anda mendapatkan tambahan <strong>450 kredit selamat datang</strong> (seperti yang ditunjukkan dalam aplikasi), dan saya menerima hadiah rujukan 100 kredit sebagai pengundang.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Kapan sebuah undangan dihitung? Dimana saya bisa melihatnya?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Seorang teman mendaftar melalui tautan Anda dan mengirimkan pesan pertamanya di aplikasi desktop WorkBuddy. Pengundang dapat melacak kemajuan dan memperoleh kredit di bawah menu avatar → "Undang teman" → "Undang riwayat".</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Apakah kredit check-in kedaluwarsa? Bagaimana jika saya melewatkan satu hari?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Kredit check-in dan pencapaian hanya berlaku untuk bulan ini dan diselesaikan pada tanggal 1 bulan berikutnya; hitungan hari bulanan dimulai ulang pada tanggal 1 juga. Hari yang terlewat tidak dapat diganti, namun tidak pernah mengatur ulang hari-hari yang telah Anda kumpulkan. Kredit dibelanjakan berdasarkan urutan masa berlakunya, jadi gunakan kredit check-in terlebih dahulu.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Sistem mana yang didukung?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>macOS dan Windows aplikasi desktop; check-in hanya untuk desktop. Anda juga dapat menghubungkan asisten ke Slack, Telegram atau Discord untuk mengirim tugas dari ponsel Anda.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Kredit hampir habis?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Berdasarkan nilainya: lakukan check-in harian (satu bulan Gratis penuh kira-kira 950–975 kredit), undang teman atau kolega sejati, lalu isi ulang (mulai $2 untuk 100 kredit, berlaku 1 bulan) atau tingkatkan. Jangan membuat akun tambahan atau membuat skrip hadiahnya — peraturan resmi menyatakan bahwa hadiah akan diambil kembali dan kelayakannya dicabut.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-inner reveal">
+        <span class="eyebrow" style="color:rgba(244,239,228,.6)">Mulai hari ini</span>
+        <h2>Serahkan tugas pertama Anda hari ini.<br>Anda di masa depan akan berterima kasih.</h2>
+        <p class="lead">Mendaftar membutuhkan waktu satu menit. Melalui tautan halaman ini Anda mendapatkan 450 kredit — cukup untuk mencoba dokumen, spreadsheet, dan slide secara menyeluruh.</p>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Daftar gratis — dapatkan 450 kredit<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <button class="copy-btn" id="copyInvite" type="button" data-url="https://workbuddy.ai/invite?code=N9EDD74P">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+            <span class="url" id="copyLabel">workbuddy.ai/invite?code=N9EDD74P</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:9px;font-size:12px">WB</span>WorkBuddy AI Panduan</div>
+      <div class="footer-links">
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Situs resmi</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">dokumen</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Aturan check-in</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Kredit menjelaskan</a>
+        <a href="mailto:hello@dola.cn">Kontak: hello@dola.cn</a>
+        <a href="#top">Kembali ke atas</a>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p><strong>Pengungkapan:</strong> Ini adalah panduan independen yang ditulis oleh individu, <strong>bukan halaman Tencent resmi</strong>. Setiap tombol pendaftaran di halaman ini menggunakan tautan undangan pribadi saya (<code>workbuddy.ai/invite?code=N9EDD74P</code>): jika Anda mendaftar melalui tautan ini, Anda menerima 450 kredit selamat datang dan saya menerima hadiah rujukan 100 kredit sebagai pengundang. Anda tidak perlu mengeluarkan biaya tambahan apa pun.</p>
+      <p>Fitur, harga, dan aturan kredit dirangkum dari dokumentasi resmi WorkBuddy (Kredit, Harga, Check-in) dan apa yang ditampilkan aplikasi desktop; versi tersebut dapat berubah antar versi — silakan merujuk ke aplikasi dan situs resmi untuk mengetahui versi terbaru. WorkBuddy AI adalah produk Tencent; halaman ini tidak berafiliasi atau disahkan oleh Tencent.</p>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year">2026</span>WorkBuddy AI Panduan · Halaman independen</span>
+      <span>Terakhir diperbarui · 18-12-2026</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){ faqs.forEach(function(o){ if (o !== d) o.open = false; }); }
+    });
+  });
+
+  var btn = document.getElementById('copyInvite');
+  var label = document.getElementById('copyLabel');
+  var raw = btn.getAttribute('data-url');
+  var showCopied = function(){
+    btn.classList.add('copied');
+    label.textContent = 'Disalin — bagikan';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('copied');
+      label.textContent = 'workbuddy.ai/invite?code=N9EDD74P';
+    }, 2200);
+  };
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(showCopied).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = raw; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  var burger = document.getElementById('burger');
+  if (burger){
+    burger.addEventListener('click', function(){
+      var open = document.querySelector('.nav-links');
+      var expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded){
+        open.style.display = 'flex';
+        open.style.position = 'absolute';
+        open.style.top = '72px'; open.style.left = '18px'; open.style.right = '18px';
+        open.style.flexDirection = 'column'; open.style.alignItems = 'flex-start';
+        open.style.gap = '4px'; open.style.padding = '14px 18px';
+        open.style.background = '#fffdf7';
+        open.style.border = '1px solid rgba(19,22,27,.13)';
+        open.style.borderRadius = '16px';
+        open.style.boxShadow = '0 24px 50px -24px rgba(19,22,27,.4)';
+        open.querySelectorAll('a').forEach(function(a){
+          a.style.display = 'block'; a.style.padding = '9px 4px'; a.style.width = '100%';
+          a.addEventListener('click', function(){ open.style.display = ''; burger.setAttribute('aria-expanded','false'); });
+        });
+      } else {
+        open.style.display = '';
+      }
+    });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  try {
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    var lang = (navigator.language || '').toLowerCase();
+    if (!pref && lang && lang.indexOf('zh') === 0) {
+      var sg = document.getElementById('langSuggest');
+      if (sg) sg.hidden = false;
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

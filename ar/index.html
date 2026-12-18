@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy AI الدليل: زميل فريق الذكاء الاصطناعي لسطح المكتب (450 رصيد للمستخدمين الجدد)</title>
+<meta name="description" content="دليل مستقل لـ WorkBuddy AI من تأليف Tencent: ما هو، وماذا يفعل، وكيف تبدأ. وكيل AI لسطح المكتب يقرأ الملفات المحلية ويكتب المستندات وجداول البيانات ومجموعات الشرائح، ويقوم بتشغيل المهام المجدولة، والمزيد. قم بالتسجيل عبر رابط هذه الصفحة واحصل على 450 رصيد ترحيبية.">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313161b'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' fill='none' stroke='%23ff4d2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vnke.com/ar/">
+<link rel="alternate" hreflang="zh-CN" href="https://vnke.com/">
+<link rel="alternate" hreflang="en" href="https://vnke.com/en/">
+<link rel="alternate" hreflang="zh-TW" href="https://vnke.com/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://vnke.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://vnke.com/ko/">
+<link rel="alternate" hreflang="de" href="https://vnke.com/de/">
+<link rel="alternate" hreflang="fr" href="https://vnke.com/fr/">
+<link rel="alternate" hreflang="es" href="https://vnke.com/es/">
+<link rel="alternate" hreflang="pt" href="https://vnke.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://vnke.com/ru/">
+<link rel="alternate" hreflang="it" href="https://vnke.com/it/">
+<link rel="alternate" hreflang="ar" href="https://vnke.com/ar/">
+<link rel="alternate" hreflang="id" href="https://vnke.com/id/">
+<link rel="alternate" hreflang="vi" href="https://vnke.com/vi/">
+<link rel="alternate" hreflang="x-default" href="https://vnke.com/en/">
+<script>
+(function () {
+  try {
+    var MAP = {'zh':'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN','zh-sg':'zh-CN','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-mo':'zh-TW','zh-hant':'zh-TW','en':'en','ja':'ja','ko':'ko','de':'de','fr':'fr','es':'es','pt':'pt','ru':'ru','it':'it','ar':'ar','id':'id','vi':'vi'};
+    var PATH = {'zh-CN':'/','en':'/en/','zh-TW':'/zh-tw/','ja':'/ja/','ko':'/ko/','de':'/de/','fr':'/fr/','es':'/es/','pt':'/pt/','ru':'/ru/','it':'/it/','ar':'/ar/','id':'/id/','vi':'/vi/'};
+    var p = location.pathname;
+    var cur = 'zh-CN';
+    for (var k in PATH) {
+      if (k !== 'zh-CN' && (p === PATH[k] || p.indexOf(PATH[k]) === 0)) { cur = k; break; }
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get('lang')) return;
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    if (pref === 'zh') pref = 'zh-CN';
+    if (pref && !PATH[pref]) pref = null;
+    var want = pref;
+    if (!want) {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < langs.length && !want; i++) {
+        var tag = String(langs[i] || '').toLowerCase().replace(/_/g, '-');
+        if (MAP[tag]) { want = MAP[tag]; break; }
+        var base = tag.split('-')[0];
+        if (base === 'zh') { want = /-(tw|hk|mo|hant)/.test(tag) ? 'zh-TW' : 'zh-CN'; break; }
+        if (MAP[base]) { want = MAP[base]; break; }
+      }
+      want = want || 'en';
+    }
+    if (want !== cur) { location.replace(PATH[want] + location.search + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WorkBuddy AI دليل المنزل">
+      <span class="brand-mark">WB</span>
+      <span>WorkBuddy AI الدليل<small style="display:block;margin-top:-2px">الدليل ومكافأة المستخدم الجديد</small></span>
+    </a>
+    <nav class="nav-links" aria-label="التنقل في الصفحة">
+      <a href="#why">ما هو عليه</a>
+      <a href="#features">القدرات</a>
+      <a href="#who">لمن هذا؟</a>
+      <a href="#start">ابدأ</a>
+      <a href="#credits">الأرصدة</a>
+      <a href="#faq">التعليمات</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="lang-pick" id="langPick">
+  <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="اللغة"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.3 3.9 5 3.9 8s-1.3 5.7-3.9 8c-2.6-2.3-3.9-5-3.9-8s1.3-5.7 3.9-8z"/></svg><span>AR</span></button>
+  <ul class="lang-menu" role="menu">
+      <li><a href="/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" onclick="try{localStorage.setItem('wb_lang_pref','zh-CN')}catch(e){}">简体中文</a></li>
+      <li><a href="/en/" hreflang="en" lang="en" data-lang="en" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">English</a></li>
+      <li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang="zh-TW" onclick="try{localStorage.setItem('wb_lang_pref','zh-TW')}catch(e){}">繁體中文</a></li>
+      <li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja" onclick="try{localStorage.setItem('wb_lang_pref','ja')}catch(e){}">日本語</a></li>
+      <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" onclick="try{localStorage.setItem('wb_lang_pref','ko')}catch(e){}">한국어</a></li>
+      <li><a href="/de/" hreflang="de" lang="de" data-lang="de" onclick="try{localStorage.setItem('wb_lang_pref','de')}catch(e){}">Deutsch</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" onclick="try{localStorage.setItem('wb_lang_pref','fr')}catch(e){}">Français</a></li>
+      <li><a href="/es/" hreflang="es" lang="es" data-lang="es" onclick="try{localStorage.setItem('wb_lang_pref','es')}catch(e){}">Español</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt" data-lang="pt" onclick="try{localStorage.setItem('wb_lang_pref','pt')}catch(e){}">Português</a></li>
+      <li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" onclick="try{localStorage.setItem('wb_lang_pref','ru')}catch(e){}">Русский</a></li>
+      <li><a href="/it/" hreflang="it" lang="it" data-lang="it" onclick="try{localStorage.setItem('wb_lang_pref','it')}catch(e){}">Italiano</a></li>
+      <li><a class="on" href="/ar/" hreflang="ar" lang="ar" data-lang="ar" onclick="try{localStorage.setItem('wb_lang_pref','ar')}catch(e){}">العربية</a></li>
+      <li><a href="/id/" hreflang="id" lang="id" data-lang="id" onclick="try{localStorage.setItem('wb_lang_pref','id')}catch(e){}">Bahasa Indonesia</a></li>
+      <li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" onclick="try{localStorage.setItem('wb_lang_pref','vi')}catch(e){}">Tiếng Việt</a></li>
+  </ul>
+</div>
+<script>(function(){var p=document.getElementById("langPick");if(!p)return;var b=p.querySelector(".lang-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",function(e){if(!p.contains(e.target)){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();</script>
+      <a class="btn btn-primary btn-sm" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">سجل مجانا · 450 رصيد<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <button class="nav-burger" id="burger" aria-label="افتح التنقل" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><b>من TENCENT</b>وكيل ذكاء اصطناعي لسطح المكتب للعمل الحقيقي</span>
+        <h1>تعرّف على<br><span class="line2">زميلك الجديد <span class="mark">الذكي</span>.</span></h1>
+        <p class="lead">تقدم لك معظم أدوات الذكاء الاصطناعي إجابة. <strong>WorkBuddy AI يسلمك العمل النهائي</strong>: فهو يقرأ الملفات الموجودة على جهاز الكمبيوتر الخاص بك، ويكتب المستندات وجداول البيانات، وينشئ مجموعات الشرائح، ويشغل المهام المجدولة، بل ويدير المتصفح مثل أي شخص. أنت تصف النتيجة – إنها تحقق النتيجة.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">سجل مجانًا - 450 رصيد علينا<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">انظر ماذا يمكن أن يفعل</a>
+        </div>
+        <ul class="hero-facts">
+          <li>خطة مجانية: 100 رصيد / شهر</li>
+          <li>تسجيل الوصول اليومي: 25 رصيد</li>
+          <li>macOS / Windows</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap reveal">
+        <div class="hero-spin" aria-hidden="true"></div>
+        <span class="float-tag tag1"><i></i>تسجيل الوصول +25 رصيد</span>
+        <span class="float-tag tag2"><i></i>مُجدول · يوميًا 09:00</span>
+        <div class="mock" role="img" aria-label="WorkBuddy AI في العمل: قراءة جدول بيانات المبيعات وتحليله وإنشاء الشرائح وتصدير ملف PowerPoint">
+          <div class="mock-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-title">WorkBuddy AI · مهمة جديدة</span>
+          </div>
+          <div class="mock-body">
+            <div class="bubble user">قم بتحويل ورقة المبيعات هذه إلى مجموعة مراجعة للربع الرابع - مطلوبة بحلول يوم الجمعة.</div>
+            <div class="bubble ai">
+              <div class="ai-head"><span class="spark">✦</span>WorkBuddy عليه</div>
+              <ul class="steps">
+                <li>قراءة الملف المحلي sales_q4.xlsx (3 أوراق عمل)</li>
+                <li>المقارنة بين العام والربع السنوي وإيجاد الفئات الثلاث الأسرع نموًا</li>
+                <li>إنشاء 6 شرائح ومخططين للبيانات</li>
+                <li class="active">تصدير Q4-review.pptx إلى سطح المكتب...</li>
+              </ul>
+              <div class="result">
+                <span class="file-icon">P</span>
+                <div><strong>Q4-review.pptx</strong><span>6 شرائح · 2.4 ميجابايت · تم الحفظ على سطح المكتب</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">اكتب المستندات</span><span class="ticker-item">جداول البيانات</span><span class="ticker-item">الطوابق الشرائح</span><span class="ticker-item">الملفات المحلية</span><span class="ticker-item">المهام المجدولة</span><span class="ticker-item">التحكم في المتصفح</span><span class="ticker-item">الخبراء</span><span class="ticker-item">مهارات</span><span class="ticker-item">موصلات</span><span class="ticker-item">مكتبة</span><span class="ticker-item">متعدد النماذج</span>
+      <span class="ticker-item">اكتب المستندات</span><span class="ticker-item">جداول البيانات</span><span class="ticker-item">الطوابق الشرائح</span><span class="ticker-item">الملفات المحلية</span><span class="ticker-item">المهام المجدولة</span><span class="ticker-item">التحكم في المتصفح</span><span class="ticker-item">الخبراء</span><span class="ticker-item">مهارات</span><span class="ticker-item">موصلات</span><span class="ticker-item">مكتبة</span><span class="ticker-item">متعدد النماذج</span>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">لماذا WorkBuddy</span>
+        <h2>الذكاء الاصطناعي الآخر يعطي الإجابات.<br>WorkBuddy <em>يقدم النتائج</em>.</h2>
+        <p class="lead">إنه ليس مربع دردشة آخر. إنها منضدة عمل تعمل بالذكاء الاصطناعي تعيش على جهاز الكمبيوتر الخاص بك - فهي تعمل وتتذكر وتستمر في العمل أثناء غيابك.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-num">01/ أعمال تكنولوجيا المعلومات</span>
+          <h3>إنها لا تتحدث فحسب، بل إنها تفعل ذلك</h3>
+          <p>يقرأ الملفات الموجودة على جهازك ويكتبها ويحول طلبًا من سطر واحد إلى Word أو Excel أو PowerPoint أو صفحة ويب نهائية - يتم حفظها محليًا، وليس فقرة "إليك كيف يمكنك القيام بذلك".</p>
+          <span class="glyph" aria-hidden="true">做</span>
+        </article>
+        <article class="why-card reveal d1">
+          <span class="why-num">02/ يتذكر</span>
+          <h3>فهو يعرف السياق الخاص بك</h3>
+          <p>تحتفظ المكتبة بالمستندات وجداول البيانات وصفحات الويب الخاصة بك في مساحة عمل واحدة مع فهم الملفات المتقاطعة. لا إعادة شرح الخلفية في كل مرة.</p>
+          <span class="glyph" aria-hidden="true">记</span>
+        </article>
+        <article class="why-card reveal d2">
+          <span class="why-num">03/ يعمل بمفرده</span>
+          <h3>يعمل في الموعد المحدد</h3>
+          <p>قم بوصف المهمة والوقت بلغة واضحة: تسجيل الوصول اليومي، التقارير الصباحية، مراقبة الموقع، فرز البريد الوارد. إنه يعمل في الوقت المحدد، ويترك سجلاً، ويخبرك بالضبط بمكان توقفه.</p>
+          <span class="glyph" aria-hidden="true">干</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">القدرات</span>
+        <h2>ستة أشياء ستستخدمها من أجلها،<br>كل أسبوع.</h2>
+        <p class="lead">بدءًا من تقرير الحالة السريع ووصولاً إلى سير العمل الآلي الكامل — اختر ما تحتاج إليه، ولا داعي لتعلمه كله مرة واحدة.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <h3>المستندات والشرائح</h3>
+          <p>Word، Excel، PowerPoint و Markdown من المخطط التفصيلي إلى الملف النهائي - منسق وفقًا للقالب الخاص بك ومراجعته قبل التسليم.</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+          <h3>جداول البيانات والتحليل</h3>
+          <p>قم بتنظيف البيانات الفوضوية، وكتابة الصيغ، وإنشاء جداول محورية، ومخططات، ولوحات معلومات - واحصل على "ماذا في ذلك" في استنتاجات واضحة.</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg></span>
+          <h3>الملفات والمكتبة المحلية</h3>
+          <p>القراءة والكتابة والترتيب وإعادة تسمية الدُفعات داخل المجلدات الخاصة بك. تحتفظ المكتبة بالمستندات والصفحات الرئيسية القابلة للبحث عبر الملفات.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
+          <h3>الخبراء · المهارات · الموصلات</h3>
+          <p>يقدم أكثر من 100 خبير في المجال منهجية حقيقية، وتوسع المهارات ما يمكن أن تفعله، وتقوم الموصلات بتوصيلها بالتطبيقات والبيانات التي تستخدمها بالفعل.</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>الأتمتة والمهام المجدولة</h3>
+          <p>قل ما يجب فعله ومتى، بلغة واضحة. يتم تشغيله في الوقت المحدد، ويحتفظ بسجل، ويبلغ بالضبط عن مكان فشل التشغيل.</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M12 14h5"/></svg></span>
+          <h3>التحكم في المتصفح وسطح المكتب</h3>
+          <p>افتح الصفحات، وابحث، واملأ النماذج، والتقط لقطات الشاشة - وقم بتشغيل تطبيقات سطح المكتب، وقم بالنقرات المتكررة وإدخال البيانات إليها.</p>
+        </article>
+      </div>
+      <div class="feat-extra reveal">
+        <b>وشملت أيضا</b>
+        <span>التبديل بين النماذج (مجاني: Auto، DeepSeek، GLM، Kimi والمزيد؛ الخطط المدفوعة تفتح المجموعة الكاملة بما في ذلك. GPT / Gemini / Grok)</span>
+        <span>أرسل المهام عن بعد عبر Slack أو Telegram أو Discord</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">لمن هذا؟</span>
+        <h2>من يحصل على أقصى استفادة منه؟</h2>
+        <p class="lead">إذا كان يومك يتضمن أي شيء متكرر أو متعدد الخطوات أو ينتهي بملف قابل للتسليم، فقد يساعدك ذلك.</p>
+      </div>
+      <div class="who-list">
+        <div class="who-item reveal">
+          <span class="n">01</span>
+          <div>
+            <h3>العمل المكتبي</h3>
+            <p>التقارير الأسبوعية ومجموعات المراجعة وملاحظات الاجتماعات وتنظيف جداول البيانات والملخصات. سلمها في جملة واحدة واحتفظ بوقتك لإصدار الحكم.</p>
+            <span class="tagline">التقارير · الطوابق · ملاحظات الاجتماع</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">02</span>
+          <div>
+            <h3>المحتوى والتسويق</h3>
+            <p>البحث، والمسودات الطويلة، والتخطيط، والصفحات المقصودة، ومراجعات الأداء. من الفكرة إلى الأصول القابلة للنشر - فهي تقوم بالمهمة الثقيلة بينهما.</p>
+            <span class="tagline">البحث · النماذج الطويلة · الصفحات المقصودة</span>
+          </div>
+        </div>
+        <div class="who-item reveal">
+          <span class="n">03</span>
+          <div>
+            <h3>التطوير والبيانات</h3>
+            <p>يمكنك كتابة البرامج النصية، أو قراءة التعليمات البرمجية، أو تصحيح الأخطاء، أو تشغيل التحليلات، أو إنشاء لوحات المعلومات - أو تحويل سير عمل الويب المتكرر إلى سير عمل تلقائي.</p>
+            <span class="tagline">البرامج النصية · التحليل · الأتمتة</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">04</span>
+          <div>
+            <h3>الدراسة والبحث</h3>
+            <p>اقرأ الأوراق، ونظم الملاحظات، وأنشئ خرائط ذهنية ومخططات للمراجعة، واحتفظ بالمواد المتناثرة في مكتبة واحدة يمكن البحث فيها.</p>
+            <span class="tagline">أوراق · ملاحظات · خرائط ذهنية</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START ================= -->
+  <section class="section start" id="start">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">ابدأ</span>
+        <h2>ثلاث خطوات.<br>تتم مهمتك الأولى خلال عشر دقائق.</h2>
+      </div>
+      <div class="steps3">
+        <article class="step reveal">
+          <h3>قم بالتسجيل عبر الرابط</h3>
+          <p>قم بتنزيل تطبيق سطح المكتب WorkBuddy AI وقم بالتسجيل من خلال رابط الدعوة الموجود في هذه الصفحة. تحصل على <strong>450 رصيد</strong> عند التسجيل — أكثر من مجرد الانتقال مباشرة إلى موقع الويب.</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.6 5.1 17.2 6 11.7 2 7.8 7.6 7z"/></svg>
+            <span>تصل الأرصدة على الفور — تحقق منها ضمن "أرصدةي".</span>
+          </div>
+        </article>
+        <article class="step reveal d1">
+          <h3>أرسل رسالتك الأولى</h3>
+          <p>أعطه مهمة حقيقية - "تحويل جدول البيانات الموجود على سطح المكتب إلى مخطط شريطي"، أو "صياغة قالب تقرير أسبوعي لي".</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>
+            <span>إن إرسال تلك الرسالة الأولى هو ما يجعل الدعوة مهمة (شرط الحصول على مكافأة الإحالة).</span>
+          </div>
+        </article>
+        <article class="step reveal d2">
+          <h3>تحقق في كل يوم</h3>
+          <p>افتح قائمة الصورة الرمزية ← "تسجيل الوصول". تتم إعادة التعيين عند الساعة 00:00 بتوقيت بكين (UTC+8). تمنح الخطة المجانية 25 رصيدًا يوميًا، إضافة إلى أرصدة مكافأة عند بلوغ 3 و7 و14 يومًا تراكميًا.</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v5l3 2"/><circle cx="10" cy="10" r="8"/></svg>
+            <span>يتبقى 14 يومًا لتسجيل الوصول هذا الشهر بما في ذلك اليوم - لا تفوت أيًا منها وستتمكن من فتح جميع المكافآت الثلاثة.</span>
+          </div>
+        </article>
+      </div>
+      <div class="start-cta reveal">
+        <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">سجل الآن – احصل على 450 رصيد<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="note">عبر الرابط الموجود في هذه الصفحة · تصل الأرصدة على الفور · تعمل على الخطة المجانية</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section class="section" id="credits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">الأرصدة والمكافآت</span>
+        <h2>حساب الأرصدة،<br>سطرًا بسطر.</h2>
+        <p class="lead">WorkBuddy يقيس استخدام الذكاء الاصطناعي في الأرصدة. بالإضافة إلى الأرصدة الشهرية لخطتك، فإن مكافأة التسجيل وتسجيل الوصول اليومي والإحالات كلها مصادر مجانية حقًا.</p>
+      </div>
+
+      <div class="credit-grid">
+        <article class="credit-card reveal">
+          <span class="kicker">إذا قمت بالتسجيل عبر هذه الصفحة</span>
+          <div class="big-num"><b>450</b><span>أرصدة الترحيب</span></div>
+          <h3>لك عند التسجيل</h3>
+          <p>يحصل الأصدقاء الذين يسجلون من خلال رابط الدعوة على 450 رصيد إضافية. علاوة على ذلك، تتضمن الخطة المجانية 100 رصيد خطة كل شهر، وهو ما يكفي عادة للاستخدام اليومي الخفيف.</p>
+          <ul class="credit-list">
+            <li><span>ترحيب بالمستخدم الجديد + مكافأة الإحالة، كما هو موضح في التطبيق</span></li>
+            <li><span>مكدسات مع أرصدة الخطة وزيادة الأرصدة</span></li>
+          </ul>
+        </article>
+
+        <article class="credit-card dark reveal d1">
+          <span class="kicker">المدعو (مالك الموقع)</span>
+          <div class="big-num"><b>100</b><span>الأرصدة / دعوة ناجحة</span></div>
+          <h3>ما يصل إلى 15 شخصًا - إجمالي 1700 رصيد</h3>
+          <p>100 رصيد لكل دعوة ناجحة، بحد أقصى 15. تضيف كل من الدعوة الثالثة والخامسة +100 أخرى.</p>
+          <div class="ladder" aria-hidden="true">
+            <span class="ladder-node"><i class="ladder-dot"></i>الأول</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>الثاني</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>الثالث +100</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>الرابع</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>الخامس +100</span>
+          </div>
+          <ul class="credit-list">
+            <li><span>يتم احتسابه عندما يقوم الصديق بالتسجيل عبر الرابط ويرسل رسالته الأولى في التطبيق</span></li>
+            <li><span>15 × 100 + 2 × 100 = <b>1,700 رصيد</b> بكامل طاقتها</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top:28px" class="reveal">
+        <span class="eyebrow">تسجيل وصول يومي · طبقة مجانية</span>
+        <div class="checkin-strip" style="margin-top:16px">
+          <div class="checkin-cell accent"><div class="lab">تسجيل الوصول اليومي</div><div class="val">25<small>أرصدة / يوم</small></div></div>
+          <div class="checkin-cell"><div class="lab">3 أيام تراكمية</div><div class="val">+50<small>أرصدة</small></div></div>
+          <div class="checkin-cell"><div class="lab">7 أيام تراكمية</div><div class="val">+50<small>أرصدة</small></div></div>
+          <div class="checkin-cell"><div class="lab">14 يوما تراكميا</div><div class="val">+100<small>الأرصدة</small></div></div>
+        </div>
+        <div class="checkin-note">
+          <span>تتم إعادة الضبط في الساعة 00:00 UTC+8، مرة واحدة يوميًا</span>
+          <span>تراكمي - لا يؤدي اليوم الضائع إلى إعادة ضبط حسابك أبدًا؛ يعاد تشغيله في الأول من كل شهر</span>
+          <span>أرصدة تسجيل الوصول صالحة للشهر الحالي فقط، ويتم مسحها في اليوم الأول</span>
+          <span>Pro / Pro+ / Ultra يكسبون 50/100/200 رصيد يوميًا</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">التعليمات</span>
+        <h2>أسئلة قد تكون لديكم.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>هل WorkBuddy AI مجاني؟<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>نعم، هناك خطة مجانية. يتضمن مجانًا 100 رصيد خطة شهريًا وإمكانية الوصول إلى Auto، Hy4، Hy3، DeepSeek-V4.1-Flash، GLM-5.3، Kimi-K3 والمزيد. الخطط المدفوعة - Pro (10 دولارات شهريًا يتم الفاتورة بها شهريًا)، Pro+ (25 دولارًا شهريًا)، Ultra (100 دولارات شهريًا) - تضيف المزيد من أرصدة الخطة، ومكافآت تسجيل وصول يومية أعلى ومجموعة الطرازات الكاملة بما في ذلك. GPT / Gemini / جروك.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>ما الفرق بين التسجيل عبر هذه الصفحة وعبر الموقع الرسمي؟<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>نفس المنتج، نفس السعر، نفس التطبيق. الفرق الوحيد: من خلال رابط الدعوة الخاص بهذه الصفحة، تحصل على <strong>450 رصيدًا ترحيبيًا إضافيًا</strong> (كما هو موضح في التطبيق)، وأحصل على مكافأة إحالة قدرها 100 رصيد بصفتي الداعي.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>متى يتم احتساب الدعوة؟ أين يمكنني رؤيته؟<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>يقوم أحد الأصدقاء بالتسجيل من خلال الرابط الخاص بك ويرسل رسالته الأولى في تطبيق سطح المكتب WorkBuddy. يمكن للمدعوين تتبع التقدم والأرصدة المكتسبة ضمن قائمة الصور الرمزية ← "دعوة الأصدقاء" ← "سجل الدعوة".</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>هل تنتهي صلاحية أرصدة تسجيل الوصول؟ ماذا لو فاتني يوم؟<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>أرصدة تسجيل الوصول والمعالم صالحة للشهر الحالي فقط وتكون واضحة في اليوم الأول من الشهر التالي؛ يتم إعادة تشغيل حساب الأيام الشهرية في اليوم الأول أيضًا. لا يمكن تعويض اليوم الضائع، ولكنه لا يعيد أبدًا تعيين الأيام التي تراكمت لديك بالفعل. يتم إنفاق الأرصدة حسب ترتيب انتهاء الصلاحية، لذا استخدم أرصدة تسجيل الوصول أولاً.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>ما هي الأنظمة المدعومة؟<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>macOS و Windows تطبيقات سطح المكتب؛ يتم تسجيل الوصول على سطح المكتب فقط. يمكنك أيضًا توصيل المساعد بـ Slack أو Telegram أو Discord لإرسال المهام من هاتفك.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>تشغيل منخفضة على الأرصدة؟<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>حسب القيمة: استمر في تسجيل الوصول اليومي (يبلغ الشهر المجاني الكامل ما يقرب من 950 إلى 975 رصيد)، وقم بدعوة الأصدقاء أو الزملاء الحقيقيين، ثم اشحن رصيدك (من 2 دولار مقابل 100 رصيد، صالحة لمدة شهر واحد) أو قم بالترقية. لا تقم بإنشاء حسابات إضافية أو كتابة المكافآت - تنص القواعد الرسمية على أنه سيتم استرداد المكافآت وإلغاء الأهلية.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-inner reveal">
+        <span class="eyebrow" style="color:rgba(244,239,228,.6)">ابدأ اليوم</span>
+        <h2>سلّم أول مهامك الروتينية اليوم.<br>نسختك المستقبلية ستشكرك.</h2>
+        <p class="lead">يستغرق التسجيل دقيقة واحدة. من خلال رابط هذه الصفحة، يمكنك الحصول على 450 رصيد ائتمانية للمنزل - وهو ما يكفي لتجربة المستندات وجداول البيانات والشرائح من البداية إلى النهاية.</p>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">سجل مجانًا - احصل على 450 رصيد<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <button class="copy-btn" id="copyInvite" type="button" data-url="https://workbuddy.ai/invite?code=N9EDD74P">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+            <span class="url" id="copyLabel">workbuddy.ai/invite?code=N9EDD74P</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:9px;font-size:12px">WB</span>WorkBuddy AI الدليل</div>
+      <div class="footer-links">
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">الموقع الرسمي</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">المستندات</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">قواعد تسجيل الوصول</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">وأوضح الأرصدة</a>
+        <a href="mailto:hello@dola.cn">جهة الاتصال: hello@dola.cn</a>
+        <a href="#top">العودة إلى الأعلى</a>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p><strong>الإفصاح:</strong> هذا دليل مستقل كتبه فرد، <strong>ليس صفحة Tencent رسمية</strong>. يستخدم كل زر تسجيل في هذه الصفحة رابط الدعوة الشخصي الخاص بي (<code>workbuddy.ai/invite?code=N9EDD74P</code>): إذا قمت بالتسجيل من خلاله، فستتلقى 450 رصيد ترحيب وأحصل على مكافأة إحالة قدرها 100 رصيد بصفتي الداعي. لا يكلفك شيئا إضافيا.</p>
+      <p>يتم تلخيص الميزات والتسعير وقواعد الائتمان من الوثائق الرسمية لـ WorkBuddy (الائتمانات والتسعير وتسجيل الوصول) وما يعرضه تطبيق سطح المكتب؛ وقد تتغير بين الإصدارات - يرجى الرجوع إلى التطبيق والموقع الرسمي للحصول على الأحدث. WorkBuddy AI هو منتج Tencent؛ هذه الصفحة ليست تابعة أو مرخصة من قبل Tencent.</p>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year">2026</span>WorkBuddy AI الدليل · صفحة مستقلة</span>
+      <span>آخر تحديث · 2026-12-18</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){ faqs.forEach(function(o){ if (o !== d) o.open = false; }); }
+    });
+  });
+
+  var btn = document.getElementById('copyInvite');
+  var label = document.getElementById('copyLabel');
+  var raw = btn.getAttribute('data-url');
+  var showCopied = function(){
+    btn.classList.add('copied');
+    label.textContent = 'تم النسخ - اذهب لمشاركته';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('copied');
+      label.textContent = 'workbuddy.ai/invite?code=N9EDD74P';
+    }, 2200);
+  };
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(showCopied).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = raw; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  var burger = document.getElementById('burger');
+  if (burger){
+    burger.addEventListener('click', function(){
+      var open = document.querySelector('.nav-links');
+      var expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded){
+        open.style.display = 'flex';
+        open.style.position = 'absolute';
+        open.style.top = '72px'; open.style.left = '18px'; open.style.right = '18px';
+        open.style.flexDirection = 'column'; open.style.alignItems = 'flex-start';
+        open.style.gap = '4px'; open.style.padding = '14px 18px';
+        open.style.background = '#fffdf7';
+        open.style.border = '1px solid rgba(19,22,27,.13)';
+        open.style.borderRadius = '16px';
+        open.style.boxShadow = '0 24px 50px -24px rgba(19,22,27,.4)';
+        open.querySelectorAll('a').forEach(function(a){
+          a.style.display = 'block'; a.style.padding = '9px 4px'; a.style.width = '100%';
+          a.addEventListener('click', function(){ open.style.display = ''; burger.setAttribute('aria-expanded','false'); });
+        });
+      } else {
+        open.style.display = '';
+      }
+    });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  try {
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    var lang = (navigator.language || '').toLowerCase();
+    if (!pref && lang && lang.indexOf('zh') === 0) {
+      var sg = document.getElementById('langSuggest');
+      if (sg) sg.hidden = false;
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

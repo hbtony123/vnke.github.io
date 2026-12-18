@@ -10,21 +10,48 @@
 <link rel="canonical" href="https://vnke.com/">
 <link rel="alternate" hreflang="zh-CN" href="https://vnke.com/">
 <link rel="alternate" hreflang="en" href="https://vnke.com/en/">
+<link rel="alternate" hreflang="zh-TW" href="https://vnke.com/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://vnke.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://vnke.com/ko/">
+<link rel="alternate" hreflang="de" href="https://vnke.com/de/">
+<link rel="alternate" hreflang="fr" href="https://vnke.com/fr/">
+<link rel="alternate" hreflang="es" href="https://vnke.com/es/">
+<link rel="alternate" hreflang="pt" href="https://vnke.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://vnke.com/ru/">
+<link rel="alternate" hreflang="it" href="https://vnke.com/it/">
+<link rel="alternate" hreflang="ar" href="https://vnke.com/ar/">
+<link rel="alternate" hreflang="id" href="https://vnke.com/id/">
+<link rel="alternate" hreflang="vi" href="https://vnke.com/vi/">
 <link rel="alternate" hreflang="x-default" href="https://vnke.com/en/">
 <script>
 (function () {
   try {
-    var p = location.pathname.replace(/\/+$/, '') || '/';
-    var isEn = p === '/en' || p.indexOf('/en/') === 0;
+    var MAP = {'zh':'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN','zh-sg':'zh-CN','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-mo':'zh-TW','zh-hant':'zh-TW','en':'en','ja':'ja','ko':'ko','de':'de','fr':'fr','es':'es','pt':'pt','ru':'ru','it':'it','ar':'ar','id':'id','vi':'vi'};
+    var PATH = {'zh-CN':'/','en':'/en/','zh-TW':'/zh-tw/','ja':'/ja/','ko':'/ko/','de':'/de/','fr':'/fr/','es':'/es/','pt':'/pt/','ru':'/ru/','it':'/it/','ar':'/ar/','id':'/id/','vi':'/vi/'};
+    var p = location.pathname;
+    var cur = 'zh-CN';
+    for (var k in PATH) {
+      if (k !== 'zh-CN' && (p === PATH[k] || p.indexOf(PATH[k]) === 0)) { cur = k; break; }
+    }
     var q = new URLSearchParams(location.search);
     if (q.get('lang')) return;
     var pref = null;
     try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
-    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
-    var primary = String(langs[0] || 'en').toLowerCase();
-    var want = pref || (primary.indexOf('zh') === 0 ? 'zh' : 'en');
-    if (want === 'zh' && isEn) { location.replace('/' + location.search + location.hash); return; }
-    if (want === 'en' && !isEn) { location.replace('/en/' + location.search + location.hash); return; }
+    if (pref === 'zh') pref = 'zh-CN';
+    if (pref && !PATH[pref]) pref = null;
+    var want = pref;
+    if (!want) {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < langs.length && !want; i++) {
+        var tag = String(langs[i] || '').toLowerCase().replace(/_/g, '-');
+        if (MAP[tag]) { want = MAP[tag]; break; }
+        var base = tag.split('-')[0];
+        if (base === 'zh') { want = /-(tw|hk|mo|hant)/.test(tag) ? 'zh-TW' : 'zh-CN'; break; }
+        if (MAP[base]) { want = MAP[base]; break; }
+      }
+      want = want || 'en';
+    }
+    if (want !== cur) { location.replace(PATH[want] + location.search + location.hash); }
   } catch (e) {}
 })();
 </script>
@@ -48,7 +75,26 @@
       <a href="#faq">常见问题</a>
     </nav>
     <div class="nav-cta">
-      <a class="lang-switch" href="en/index.html" hreflang="en" lang="en" aria-label="Switch to English" title="手动切换语言（默认跟随系统语言）" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">EN</a>
+      <div class="lang-pick" id="langPick">
+  <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="选择语言"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.3 3.9 5 3.9 8s-1.3 5.7-3.9 8c-2.6-2.3-3.9-5-3.9-8s1.3-5.7 3.9-8z"/></svg><span>中文</span></button>
+  <ul class="lang-menu" role="menu">
+      <li><a class="on" href="/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" onclick="try{localStorage.setItem('wb_lang_pref','zh-CN')}catch(e){}">简体中文</a></li>
+      <li><a href="/en/" hreflang="en" lang="en" data-lang="en" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">English</a></li>
+      <li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang="zh-TW" onclick="try{localStorage.setItem('wb_lang_pref','zh-TW')}catch(e){}">繁體中文</a></li>
+      <li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja" onclick="try{localStorage.setItem('wb_lang_pref','ja')}catch(e){}">日本語</a></li>
+      <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" onclick="try{localStorage.setItem('wb_lang_pref','ko')}catch(e){}">한국어</a></li>
+      <li><a href="/de/" hreflang="de" lang="de" data-lang="de" onclick="try{localStorage.setItem('wb_lang_pref','de')}catch(e){}">Deutsch</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" onclick="try{localStorage.setItem('wb_lang_pref','fr')}catch(e){}">Français</a></li>
+      <li><a href="/es/" hreflang="es" lang="es" data-lang="es" onclick="try{localStorage.setItem('wb_lang_pref','es')}catch(e){}">Español</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt" data-lang="pt" onclick="try{localStorage.setItem('wb_lang_pref','pt')}catch(e){}">Português</a></li>
+      <li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" onclick="try{localStorage.setItem('wb_lang_pref','ru')}catch(e){}">Русский</a></li>
+      <li><a href="/it/" hreflang="it" lang="it" data-lang="it" onclick="try{localStorage.setItem('wb_lang_pref','it')}catch(e){}">Italiano</a></li>
+      <li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar" onclick="try{localStorage.setItem('wb_lang_pref','ar')}catch(e){}">العربية</a></li>
+      <li><a href="/id/" hreflang="id" lang="id" data-lang="id" onclick="try{localStorage.setItem('wb_lang_pref','id')}catch(e){}">Bahasa Indonesia</a></li>
+      <li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" onclick="try{localStorage.setItem('wb_lang_pref','vi')}catch(e){}">Tiếng Việt</a></li>
+  </ul>
+</div>
+<script>(function(){var p=document.getElementById("langPick");if(!p)return;var b=p.querySelector(".lang-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",function(e){if(!p.contains(e.target)){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();</script>
       <a class="btn btn-primary btn-sm" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">免费注册 · 领 450 积分
         <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
       </a>
@@ -419,10 +465,10 @@
         WorkBuddy AI 指南
       </div>
       <div class="footer-links">
-        <a href="https://www.workbuddy.ai" target="_blank" rel="noopener">WorkBuddy 官网</a>
-        <a href="https://www.workbuddy.ai/docs/zh/workbuddy/Overview" target="_blank" rel="noopener">官方文档</a>
-        <a href="https://www.workbuddy.ai/docs/zh/workbuddy/check-in-credits" target="_blank" rel="noopener">签到领积分规则</a>
-        <a href="https://www.workbuddy.ai/docs/zh/workbuddy/credits" target="_blank" rel="noopener">积分说明</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">WorkBuddy 官网</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">官方文档</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">签到领积分规则</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">积分说明</a>
         <a href="mailto:hello@dola.cn">联系：hello@dola.cn</a>
         <a href="#top">回到顶部</a>
       </div>
@@ -438,11 +484,6 @@
   </div>
 </footer>
 
-<div class="lang-suggest" id="langSuggest" hidden>
-  <span>This page is available in English.</span>
-  <a href="en/index.html" hreflang="en" lang="en">Read in English →</a>
-  <button type="button" aria-label="Dismiss" onclick="this.parentNode.hidden=true">×</button>
-</div>
 
 <script>
 (function(){
@@ -530,16 +571,6 @@
 
   document.getElementById('year').textContent = new Date().getFullYear();
 
-  // suggest English version to non-Chinese browsers (only when the visitor has not chosen a language manually)
-  try {
-    var pref = null;
-    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
-    var lang = (navigator.language || '').toLowerCase();
-    if (!pref && lang && lang.indexOf('zh') !== 0) {
-      var sg = document.getElementById('langSuggest');
-      if (sg) sg.hidden = false;
-    }
-  } catch(e){}
 })();
 </script>
 </body>

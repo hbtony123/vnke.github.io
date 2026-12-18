@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy AI Руководство: ваш товарищ по команде Desktop AI (450 кредитов для новых пользователей)</title>
+<meta name="description" content="Независимое руководство по WorkBuddy AI от Tencent: что это такое, что оно делает и как начать. Настольный ИИ-агент, который читает локальные файлы, пишет документы, электронные таблицы и слайды, выполняет запланированные задачи и многое другое. Зарегистрируйтесь по ссылке на этой странице и получите 450 приветственных кредитов.">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313161b'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' fill='none' stroke='%23ff4d2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vnke.com/ru/">
+<link rel="alternate" hreflang="zh-CN" href="https://vnke.com/">
+<link rel="alternate" hreflang="en" href="https://vnke.com/en/">
+<link rel="alternate" hreflang="zh-TW" href="https://vnke.com/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://vnke.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://vnke.com/ko/">
+<link rel="alternate" hreflang="de" href="https://vnke.com/de/">
+<link rel="alternate" hreflang="fr" href="https://vnke.com/fr/">
+<link rel="alternate" hreflang="es" href="https://vnke.com/es/">
+<link rel="alternate" hreflang="pt" href="https://vnke.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://vnke.com/ru/">
+<link rel="alternate" hreflang="it" href="https://vnke.com/it/">
+<link rel="alternate" hreflang="ar" href="https://vnke.com/ar/">
+<link rel="alternate" hreflang="id" href="https://vnke.com/id/">
+<link rel="alternate" hreflang="vi" href="https://vnke.com/vi/">
+<link rel="alternate" hreflang="x-default" href="https://vnke.com/en/">
+<script>
+(function () {
+  try {
+    var MAP = {'zh':'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN','zh-sg':'zh-CN','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-mo':'zh-TW','zh-hant':'zh-TW','en':'en','ja':'ja','ko':'ko','de':'de','fr':'fr','es':'es','pt':'pt','ru':'ru','it':'it','ar':'ar','id':'id','vi':'vi'};
+    var PATH = {'zh-CN':'/','en':'/en/','zh-TW':'/zh-tw/','ja':'/ja/','ko':'/ko/','de':'/de/','fr':'/fr/','es':'/es/','pt':'/pt/','ru':'/ru/','it':'/it/','ar':'/ar/','id':'/id/','vi':'/vi/'};
+    var p = location.pathname;
+    var cur = 'zh-CN';
+    for (var k in PATH) {
+      if (k !== 'zh-CN' && (p === PATH[k] || p.indexOf(PATH[k]) === 0)) { cur = k; break; }
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get('lang')) return;
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    if (pref === 'zh') pref = 'zh-CN';
+    if (pref && !PATH[pref]) pref = null;
+    var want = pref;
+    if (!want) {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < langs.length && !want; i++) {
+        var tag = String(langs[i] || '').toLowerCase().replace(/_/g, '-');
+        if (MAP[tag]) { want = MAP[tag]; break; }
+        var base = tag.split('-')[0];
+        if (base === 'zh') { want = /-(tw|hk|mo|hant)/.test(tag) ? 'zh-TW' : 'zh-CN'; break; }
+        if (MAP[base]) { want = MAP[base]; break; }
+      }
+      want = want || 'en';
+    }
+    if (want !== cur) { location.replace(PATH[want] + location.search + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WorkBuddy AI Путеводитель домой">
+      <span class="brand-mark">WB</span>
+      <span>WorkBuddy AI Руководство<small style="display:block;margin-top:-2px">Руководство и бонус для новых пользователей</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Навигация по страницам">
+      <a href="#why">Что это такое</a>
+      <a href="#features">Возможности</a>
+      <a href="#who">Для кого это</a>
+      <a href="#start">Начать</a>
+      <a href="#credits">Кредиты</a>
+      <a href="#faq">Часто задаваемые вопросы</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="lang-pick" id="langPick">
+  <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="Язык"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.3 3.9 5 3.9 8s-1.3 5.7-3.9 8c-2.6-2.3-3.9-5-3.9-8s1.3-5.7 3.9-8z"/></svg><span>RU</span></button>
+  <ul class="lang-menu" role="menu">
+      <li><a href="/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" onclick="try{localStorage.setItem('wb_lang_pref','zh-CN')}catch(e){}">简体中文</a></li>
+      <li><a href="/en/" hreflang="en" lang="en" data-lang="en" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">English</a></li>
+      <li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang="zh-TW" onclick="try{localStorage.setItem('wb_lang_pref','zh-TW')}catch(e){}">繁體中文</a></li>
+      <li><a href="/ja/" hreflang="ja" lang="ja" data-lang="ja" onclick="try{localStorage.setItem('wb_lang_pref','ja')}catch(e){}">日本語</a></li>
+      <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" onclick="try{localStorage.setItem('wb_lang_pref','ko')}catch(e){}">한국어</a></li>
+      <li><a href="/de/" hreflang="de" lang="de" data-lang="de" onclick="try{localStorage.setItem('wb_lang_pref','de')}catch(e){}">Deutsch</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" onclick="try{localStorage.setItem('wb_lang_pref','fr')}catch(e){}">Français</a></li>
+      <li><a href="/es/" hreflang="es" lang="es" data-lang="es" onclick="try{localStorage.setItem('wb_lang_pref','es')}catch(e){}">Español</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt" data-lang="pt" onclick="try{localStorage.setItem('wb_lang_pref','pt')}catch(e){}">Português</a></li>
+      <li><a class="on" href="/ru/" hreflang="ru" lang="ru" data-lang="ru" onclick="try{localStorage.setItem('wb_lang_pref','ru')}catch(e){}">Русский</a></li>
+      <li><a href="/it/" hreflang="it" lang="it" data-lang="it" onclick="try{localStorage.setItem('wb_lang_pref','it')}catch(e){}">Italiano</a></li>
+      <li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar" onclick="try{localStorage.setItem('wb_lang_pref','ar')}catch(e){}">العربية</a></li>
+      <li><a href="/id/" hreflang="id" lang="id" data-lang="id" onclick="try{localStorage.setItem('wb_lang_pref','id')}catch(e){}">Bahasa Indonesia</a></li>
+      <li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" onclick="try{localStorage.setItem('wb_lang_pref','vi')}catch(e){}">Tiếng Việt</a></li>
+  </ul>
+</div>
+<script>(function(){var p=document.getElementById("langPick");if(!p)return;var b=p.querySelector(".lang-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",function(e){if(!p.contains(e.target)){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();</script>
+      <a class="btn btn-primary btn-sm" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Зарегистрируйтесь бесплатно · 450 кредитов<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <button class="nav-burger" id="burger" aria-label="Открыть навигацию" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><b>ОТ TENCENT</b>Настольный ИИ-агент для реальной работы</span>
+        <h1>Ваш новый<br><span class="line2">ИИ-<span class="mark">напарник</span>.</span></h1>
+        <p class="lead">Большинство инструментов искусственного интеллекта дают вам ответ. <strong>WorkBuddy AI передает вам готовую работу</strong>: он читает файлы на вашем компьютере, пишет документы и электронные таблицы, создает слайды, запускает запланированные задачи и даже управляет браузером, как человек. Вы описываете результат — он дает результат.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Зарегистрируйтесь бесплатно — 450 кредитов на нас<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">Посмотрите, что он может сделать</a>
+        </div>
+        <ul class="hero-facts">
+          <li>Бесплатный план: 100 кредитов в месяц.</li>
+          <li>Ежедневная регистрация: 25 кредитов.</li>
+          <li>macOS / Windows</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap reveal">
+        <div class="hero-spin" aria-hidden="true"></div>
+        <span class="float-tag tag1"><i></i>Регистрация +25 кредитов</span>
+        <span class="float-tag tag2"><i></i>По расписанию · Ежедневно в 09:00</span>
+        <div class="mock" role="img" aria-label="WorkBuddy AI на работе: чтение таблицы продаж, ее анализ, создание слайдов и экспорт файла PowerPoint">
+          <div class="mock-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-title">WorkBuddy AI · Новое задание</span>
+          </div>
+          <div class="mock-body">
+            <div class="bubble user">Превратите этот лист продаж в обзорную презентацию за четвертый квартал, которая понадобится к пятнице.</div>
+            <div class="bubble ai">
+              <div class="ai-head"><span class="spark">✦</span>WorkBuddy здесь</div>
+              <ul class="steps">
+                <li>Чтение локального файла sales_q4.xlsx (3 листа)</li>
+                <li>Сравнение YoY/QoQ и определение трех наиболее быстрорастущих категорий</li>
+                <li>Создание 6 слайдов и 2 диаграмм данных.</li>
+                <li class="active">Экспорт Q4-review.pptx на рабочий стол…</li>
+              </ul>
+              <div class="result">
+                <span class="file-icon">P</span>
+                <div><strong>Q4-review.pptx</strong><span>6 слайдов · 2,4 МБ · Сохранено на рабочий стол</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">Написание документов</span><span class="ticker-item">Таблицы</span><span class="ticker-item">Слайд-деки</span><span class="ticker-item">Локальные файлы</span><span class="ticker-item">Запланированные задачи</span><span class="ticker-item">Управление через браузер</span><span class="ticker-item">Эксперты</span><span class="ticker-item">Навыки</span><span class="ticker-item">Разъемы</span><span class="ticker-item">Библиотека</span><span class="ticker-item">Мультимодель</span>
+      <span class="ticker-item">Написание документов</span><span class="ticker-item">Таблицы</span><span class="ticker-item">Слайд-деки</span><span class="ticker-item">Локальные файлы</span><span class="ticker-item">Запланированные задачи</span><span class="ticker-item">Управление через браузер</span><span class="ticker-item">Эксперты</span><span class="ticker-item">Навыки</span><span class="ticker-item">Разъемы</span><span class="ticker-item">Библиотека</span><span class="ticker-item">Мультимодель</span>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Почему WorkBuddy</span>
+        <h2>Другой ИИ дает ответы.<br>WorkBuddy <em>даёт результаты</em>.</h2>
+        <p class="lead">Это не очередной чат. Это инструмент искусственного интеллекта, который живет на вашем компьютере — он действует, запоминает и продолжает работать, пока вас нет.</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-num">01 / ЭТО ДЕЙСТВУЕТ</span>
+          <h3>Он не просто говорит — он делает</h3>
+          <p>Читает и записывает файлы на вашем компьютере и превращает однострочный запрос в готовую Word, Excel, PowerPoint или веб-страницу — сохраняемую локально, а не абзац «вот как вы могли бы это сделать».</p>
+          <span class="glyph" aria-hidden="true">做</span>
+        </article>
+        <article class="why-card reveal d1">
+          <span class="why-num">02 / ОНО ПОМНИТ</span>
+          <h3>Он знает ваш контекст</h3>
+          <p>Библиотека хранит ваши документы, электронные таблицы и веб-страницы в одном рабочем пространстве с возможностью межфайлового понимания. Никаких повторных объяснений каждый раз.</p>
+          <span class="glyph" aria-hidden="true">记</span>
+        </article>
+        <article class="why-card reveal d2">
+          <span class="why-num">03 / ЭТО РАБОТАЕТ ОДИНОЧНО</span>
+          <h3>Работает по расписанию</h3>
+          <p>Опишите задачу и время простым языком: ежедневная проверка, утренние отчеты, мониторинг объекта, сортировка входящих сообщений. Он запускается вовремя, оставляет журнал и точно сообщает, где застрял.</p>
+          <span class="glyph" aria-hidden="true">干</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Возможности</span>
+        <h2>Шесть вещей, для которых вы будете использовать его<br>каждую неделю.</h2>
+        <p class="lead">От быстрого отчета о состоянии до полностью автоматизированного рабочего процесса — выбирайте то, что вам нужно, не нужно изучать все сразу.</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <h3>Документы и слайды</h3>
+          <p>Word, Excel, PowerPoint и Markdown от плана до окончательного файла — отформатированы по вашему шаблону и проверены перед доставкой.</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+          <h3>Таблицы и анализ</h3>
+          <p>Очистите беспорядочные данные, напишите формулы, создавайте сводные таблицы, диаграммы и информационные панели — и получите простые выводы «ну и что».</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg></span>
+          <h3>Локальные файлы и библиотека</h3>
+          <p>Читайте, пишите, приводите в порядок и пакетно переименовывайте файлы в своих папках. Библиотека обеспечивает возможность поиска ключевых документов и страниц по файлам.</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
+          <h3>Эксперты · Навыки · Соединители</h3>
+          <p>Более 100 экспертов в предметной области предлагают реальную методологию, навыки расширяют возможности, а коннекторы подключают ее к приложениям и данным, которые вы уже используете.</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>Автоматизация и запланированные задачи</h3>
+          <p>Скажите, что и когда делать, простым языком. Он запускается вовремя, ведет учет и сообщает, где именно произошел сбой.</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M12 14h5"/></svg></span>
+          <h3>Управление браузером и рабочим столом</h3>
+          <p>Открывайте страницы, исследуйте, заполняйте формы, делайте снимки экрана — и управляйте настольными приложениями, передавая им повторяющиеся щелчки и ввод данных.</p>
+        </article>
+      </div>
+      <div class="feat-extra reveal">
+        <b>Также включено</b>
+        <span>Переключение между моделями (Бесплатно: Auto, DeepSeek, GLM, Kimi и другие; платные планы открывают полную линейку, включая GPT / Gemini / Grok)</span>
+        <span>Отправляйте задачи удаленно через Slack, Telegram или Discord</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Для кого это</span>
+        <h2>Кто получает от этого максимальную выгоду?</h2>
+        <p class="lead">Если ваш день включает в себя что-то повторяющееся, многоэтапное или завершающееся доставляемым файлом, это может помочь.</p>
+      </div>
+      <div class="who-list">
+        <div class="who-item reveal">
+          <span class="n">01</span>
+          <div>
+            <h3>Работа в офисе</h3>
+            <p>Еженедельные отчеты, обзоры, заметки о встречах, очистка электронных таблиц и сводки. Передайте это в одном предложении и оставьте время для вынесения приговора.</p>
+            <span class="tagline">Отчеты · Коллекции · Записи совещаний</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">02</span>
+          <div>
+            <h3>Контент и маркетинг</h3>
+            <p>Исследования, подробные черновики, макеты, целевые страницы, обзоры производительности. От идеи до готового к публикации актива — он выполняет всю тяжелую работу между ними.</p>
+            <span class="tagline">Исследования · Подробные исследования · Целевые страницы</span>
+          </div>
+        </div>
+        <div class="who-item reveal">
+          <span class="n">03</span>
+          <div>
+            <h3>Разработка и данные</h3>
+            <p>Пишите сценарии, читайте код, устраняйте ошибки, проводите анализ, создавайте информационные панели — или превращайте повторяющийся веб-рабочий процесс в автоматизированный.</p>
+            <span class="tagline">Скрипты · Анализ · Автоматизация</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">04</span>
+          <div>
+            <h3>Обучение и исследования</h3>
+            <p>Читайте статьи, систематизируйте заметки, создавайте интеллект-карты и схемы изменений, а также храните разрозненные материалы в одной библиотеке с возможностью поиска.</p>
+            <span class="tagline">Документы · Заметки · Интеллект-карты</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START ================= -->
+  <section class="section start" id="start">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Начать</span>
+        <h2>Три шага.<br>Ваша первая задача выполнена за десять минут.</h2>
+      </div>
+      <div class="steps3">
+        <article class="step reveal">
+          <h3>Зарегистрируйтесь по ссылке</h3>
+          <p>Загрузите настольное приложение WorkBuddy AI и зарегистрируйтесь по ссылке-приглашению на этой странице. Вы получаете <strong>450 кредитов</strong> при регистрации — больше, чем при переходе прямо на сайт.</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.6 5.1 17.2 6 11.7 2 7.8 7.6 7z"/></svg>
+            <span>Кредиты поступают мгновенно — проверьте их в разделе «Мои кредиты».</span>
+          </div>
+        </article>
+        <article class="step reveal d1">
+          <h3>Отправьте свое первое сообщение</h3>
+          <p>Дайте ему реальную задачу — «превратить таблицу на моем рабочем столе в гистограмму» или «составить для меня шаблон еженедельного отчета».</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>
+            <span>Отправка этого первого сообщения – вот что делает приглашение засчитанным (условие получения реферального вознаграждения).</span>
+          </div>
+        </article>
+        <article class="step reveal d2">
+          <h3>Заезд каждый день</h3>
+          <p>Откройте меню аватара → «Регистрация». Он сбрасывается в 00:00 по пекинскому времени (UTC+8). На бесплатном уровне выплачивается 25 кредитов в день, а также бонусные кредиты каждые 3, 7 и 14 дней каждого месяца.</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v5l3 2"/><circle cx="10" cy="10" r="8"/></svg>
+            <span>В этом месяце осталось 14 дней регистрации, включая сегодняшний день — не пропустите ни одного, и вы разблокируете все три бонуса.</span>
+          </div>
+        </article>
+      </div>
+      <div class="start-cta reveal">
+        <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Зарегистрируйтесь сейчас — получите 450 кредитов<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="note">По ссылке на этой странице · Кредиты поступают мгновенно · Работает на бесплатном плане</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section class="section" id="credits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Кредиты и награды</span>
+        <h2>Считаем кредиты,<br>строка за строкой.</h2>
+        <p class="lead">WorkBuddy измеряет использование ИИ в кредитах. Помимо ежемесячных кредитов вашего плана, бонус за регистрацию, ежедневная регистрация и рефералы — все это действительно бесплатные источники.</p>
+      </div>
+
+      <div class="credit-grid">
+        <article class="credit-card reveal">
+          <span class="kicker">Если вы зарегистрируетесь через эту страницу</span>
+          <div class="big-num"><b>450</b><span>приветственные кредиты</span></div>
+          <h3>Ваш при регистрации</h3>
+          <p>Друзья, которые зарегистрируются по пригласительной ссылке, получат 450 бонусных кредитов. Кроме того, бесплатный план включает в себя 100 плановых кредитов каждый месяц — обычно этого достаточно для повседневного использования.</p>
+          <ul class="credit-list">
+            <li><span>Приветственный бонус для нового пользователя + реферальный бонус, как показано в приложении.</span></li>
+            <li><span>Складывается с плановыми кредитами и кредитами для пополнения счета.</span></li>
+          </ul>
+        </article>
+
+        <article class="credit-card dark reveal d1">
+          <span class="kicker">Приглашающий (владелец сайта)</span>
+          <div class="big-num"><b>100</b><span>кредиты / успешное приглашение</span></div>
+          <h3>До 15 человек — всего 1700 кредитов</h3>
+          <p>100 кредитов за каждое успешное приглашение, максимум 15. Третье и пятое приглашения добавляют еще +100.</p>
+          <div class="ladder" aria-hidden="true">
+            <span class="ladder-node"><i class="ladder-dot"></i>1-й</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>2-й</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>3-й +100</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>4-й</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>5-й +100</span>
+          </div>
+          <ul class="credit-list">
+            <li><span>Засчитывается, когда друг зарегистрируется по ссылке и отправит первое сообщение в приложении.</span></li>
+            <li><span>15 × 100 + 2 × 100 = <b>1700 кредитов</b> при полной мощности</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top:28px" class="reveal">
+        <span class="eyebrow">Ежедневная регистрация · Уровень бесплатного пользования</span>
+        <div class="checkin-strip" style="margin-top:16px">
+          <div class="checkin-cell accent"><div class="lab">Ежедневная регистрация</div><div class="val">25<small>кредитов в день</small></div></div>
+          <div class="checkin-cell"><div class="lab">3 дня в совокупности</div><div class="val">+50<small>кредитов</small></div></div>
+          <div class="checkin-cell"><div class="lab">7 дней в совокупности</div><div class="val">+50<small>кредитов</small></div></div>
+          <div class="checkin-cell"><div class="lab">14 дней в совокупности</div><div class="val">+100<small>кредитов</small></div></div>
+        </div>
+        <div class="checkin-note">
+          <span>Сбрасывается в 00:00 UTC+8, один раз в день.</span>
+          <span>Накопительный — пропущенный день никогда не обнуляет ваш счетчик; возобновляется 1 числа каждого месяца</span>
+          <span>Кредиты за регистрацию действительны только в течение текущего месяца и погашены 1-го числа.</span>
+          <span>Pro/Pro+/Ultra зарабатывайте 50/100/200 кредитов в день</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">Часто задаваемые вопросы</span>
+        <h2>Вопросы, которые могут у вас возникнуть.</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>WorkBuddy AI бесплатен?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Да, есть бесплатный план. Бесплатная версия включает 100 плановых кредитов в месяц и доступ к Auto, Hy4, Hy3, DeepSeek-V4.1-Flash, GLM-5.3, Kimi-K3 и многим другим. Платные планы — Pro (10 долларов США в месяц с ежемесячной оплатой), Pro+ (25 долларов США в месяц), Ultra (100 долларов США в месяц) — добавляют гораздо больше плановых кредитов, более высокие награды за ежедневную регистрацию и полную линейку моделей, включая. GPT / Gemini / Грок.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>В чем разница между регистрацией через эту страницу и через официальный сайт?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Тот же продукт, та же цена, то же приложение. Единственное отличие: по ссылке для приглашения на этой странице вы получаете дополнительные <strong>450 приветственных кредитов</strong> (как показано в приложении), а я как приглашающий получаю реферальное вознаграждение в размере 100 кредитов.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Когда приглашение засчитывается? Где я могу это увидеть?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Друг регистрируется по вашей ссылке и отправляет свое первое сообщение в настольном приложении WorkBuddy. Приглашенные могут отслеживать прогресс и заработанные кредиты в меню аватара → «Пригласить друзей» → «История приглашений».</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Срок действия кредитов за регистрацию истекает? Что, если я пропущу день?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>Кредиты за регистрацию и этапы действительны только в течение текущего месяца и аннулируются 1-го числа следующего месяца; отсчет дней месяца также возобновляется 1-го числа. Пропущенный день невозможно восполнить, но он никогда не сбрасывает уже накопленные дни. Кредиты расходуются в порядке истечения срока их действия, поэтому сначала используйте кредиты при регистрации.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Какие системы поддерживаются?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>macOS и Windows настольные приложения; регистрация доступна только для настольных компьютеров. Вы также можете подключить помощника к Slack, Telegram или Discord для отправки задач с телефона.</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>Закончились кредиты?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>В порядке стоимости: продолжайте ежедневную регистрацию (полный бесплатный месяц стоит примерно 950–975 кредитов), пригласите настоящих друзей или коллег, затем пополните счет (от 2 долларов США за 100 кредитов, срок действия 1 месяц) или обновите подписку. Не создавайте дополнительные учетные записи и не записывайте вознаграждения — официальные правила гласят, что вознаграждения будут возвращены, а право на участие аннулировано.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-inner reveal">
+        <span class="eyebrow" style="color:rgba(244,239,228,.6)">Начни сегодня</span>
+        <h2>Доверьте ему первое рутинное дело сегодня.<br>Будущий вы скажет спасибо.</h2>
+        <p class="lead">Регистрация занимает минуту. По ссылке на этой странице вы получаете 450 кредитов на дом — этого достаточно, чтобы опробовать документы, электронные таблицы и слайды подряд.</p>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Зарегистрируйтесь бесплатно — получите 450 кредитов<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <button class="copy-btn" id="copyInvite" type="button" data-url="https://workbuddy.ai/invite?code=N9EDD74P">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+            <span class="url" id="copyLabel">workbuddy.ai/invite?code=N9EDD74P</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:9px;font-size:12px">WB</span>WorkBuddy AI Руководство</div>
+      <div class="footer-links">
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Официальный сайт</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Документы</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Правила регистрации</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">Объяснение кредитов</a>
+        <a href="mailto:hello@dola.cn">Контакт: hello@dola.cn</a>
+        <a href="#top">Вернуться наверх</a>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p><strong>Раскрытие информации:</strong> Это независимое руководство, написанное частным лицом, <strong>не официальная Tencent страница</strong>. Каждая кнопка регистрации на этой странице использует мою личную ссылку для приглашения (<code>workbuddy.ai/invite?code=N9EDD74P</code>): если вы зарегистрируетесь через нее, вы получите 450 приветственных кредитов, а я получаю реферальное вознаграждение в размере 100 кредитов как приглашающий. Это не будет стоить вам ничего лишнего.</p>
+      <p>Функции, цены и правила получения кредитов обобщены из официальной документации WorkBuddy (Кредиты, цены, регистрация) и из того, что отображается в настольном приложении; они могут меняться в зависимости от версии — последние версии можно найти в приложении и на официальном сайте. WorkBuddy AI представляет собой Tencent продукт; эта страница не связана и не авторизована Tencent.</p>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year">2026</span>WorkBuddy AI Руководство · Независимая страница</span>
+      <span>Последнее обновление · 18 декабря 2026 г.</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){ faqs.forEach(function(o){ if (o !== d) o.open = false; }); }
+    });
+  });
+
+  var btn = document.getElementById('copyInvite');
+  var label = document.getElementById('copyLabel');
+  var raw = btn.getAttribute('data-url');
+  var showCopied = function(){
+    btn.classList.add('copied');
+    label.textContent = 'Скопировано — поделись';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('copied');
+      label.textContent = 'workbuddy.ai/invite?code=N9EDD74P';
+    }, 2200);
+  };
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(showCopied).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = raw; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  var burger = document.getElementById('burger');
+  if (burger){
+    burger.addEventListener('click', function(){
+      var open = document.querySelector('.nav-links');
+      var expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded){
+        open.style.display = 'flex';
+        open.style.position = 'absolute';
+        open.style.top = '72px'; open.style.left = '18px'; open.style.right = '18px';
+        open.style.flexDirection = 'column'; open.style.alignItems = 'flex-start';
+        open.style.gap = '4px'; open.style.padding = '14px 18px';
+        open.style.background = '#fffdf7';
+        open.style.border = '1px solid rgba(19,22,27,.13)';
+        open.style.borderRadius = '16px';
+        open.style.boxShadow = '0 24px 50px -24px rgba(19,22,27,.4)';
+        open.querySelectorAll('a').forEach(function(a){
+          a.style.display = 'block'; a.style.padding = '9px 4px'; a.style.width = '100%';
+          a.addEventListener('click', function(){ open.style.display = ''; burger.setAttribute('aria-expanded','false'); });
+        });
+      } else {
+        open.style.display = '';
+      }
+    });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  try {
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    var lang = (navigator.language || '').toLowerCase();
+    if (!pref && lang && lang.indexOf('zh') === 0) {
+      var sg = document.getElementById('langSuggest');
+      if (sg) sg.hidden = false;
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>

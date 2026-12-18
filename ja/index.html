@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WorkBuddy AI ガイド: デスクトップ AI チームメイト (新規ユーザーには 450 クレジット)</title>
+<meta name="description" content="独立したガイドWorkBuddy AIによるTencent: それは何か、何をするのか、そしてどのように始めるのか。ローカル ファイルの読み取り、ドキュメント、スプレッドシート、スライド デッキの書き込み、スケジュールされたタスクの実行などを行うデスクトップ AI エージェント。このページのリンクからサインアップすると、450 ウェルカム クレジットを取得できます。">
+<meta name="theme-color" content="#f5f0e6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313161b'/%3E%3Cpath d='M14 20l7 24 6-16 6 16 7-24' fill='none' stroke='%23ff4d2e' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="canonical" href="https://vnke.com/ja/">
+<link rel="alternate" hreflang="zh-CN" href="https://vnke.com/">
+<link rel="alternate" hreflang="en" href="https://vnke.com/en/">
+<link rel="alternate" hreflang="zh-TW" href="https://vnke.com/zh-tw/">
+<link rel="alternate" hreflang="ja" href="https://vnke.com/ja/">
+<link rel="alternate" hreflang="ko" href="https://vnke.com/ko/">
+<link rel="alternate" hreflang="de" href="https://vnke.com/de/">
+<link rel="alternate" hreflang="fr" href="https://vnke.com/fr/">
+<link rel="alternate" hreflang="es" href="https://vnke.com/es/">
+<link rel="alternate" hreflang="pt" href="https://vnke.com/pt/">
+<link rel="alternate" hreflang="ru" href="https://vnke.com/ru/">
+<link rel="alternate" hreflang="it" href="https://vnke.com/it/">
+<link rel="alternate" hreflang="ar" href="https://vnke.com/ar/">
+<link rel="alternate" hreflang="id" href="https://vnke.com/id/">
+<link rel="alternate" hreflang="vi" href="https://vnke.com/vi/">
+<link rel="alternate" hreflang="x-default" href="https://vnke.com/en/">
+<script>
+(function () {
+  try {
+    var MAP = {'zh':'zh-CN','zh-cn':'zh-CN','zh-hans':'zh-CN','zh-sg':'zh-CN','zh-tw':'zh-TW','zh-hk':'zh-TW','zh-mo':'zh-TW','zh-hant':'zh-TW','en':'en','ja':'ja','ko':'ko','de':'de','fr':'fr','es':'es','pt':'pt','ru':'ru','it':'it','ar':'ar','id':'id','vi':'vi'};
+    var PATH = {'zh-CN':'/','en':'/en/','zh-TW':'/zh-tw/','ja':'/ja/','ko':'/ko/','de':'/de/','fr':'/fr/','es':'/es/','pt':'/pt/','ru':'/ru/','it':'/it/','ar':'/ar/','id':'/id/','vi':'/vi/'};
+    var p = location.pathname;
+    var cur = 'zh-CN';
+    for (var k in PATH) {
+      if (k !== 'zh-CN' && (p === PATH[k] || p.indexOf(PATH[k]) === 0)) { cur = k; break; }
+    }
+    var q = new URLSearchParams(location.search);
+    if (q.get('lang')) return;
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    if (pref === 'zh') pref = 'zh-CN';
+    if (pref && !PATH[pref]) pref = null;
+    var want = pref;
+    if (!want) {
+      var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || 'en'];
+      for (var i = 0; i < langs.length && !want; i++) {
+        var tag = String(langs[i] || '').toLowerCase().replace(/_/g, '-');
+        if (MAP[tag]) { want = MAP[tag]; break; }
+        var base = tag.split('-')[0];
+        if (base === 'zh') { want = /-(tw|hk|mo|hant)/.test(tag) ? 'zh-TW' : 'zh-CN'; break; }
+        if (MAP[base]) { want = MAP[base]; break; }
+      }
+      want = want || 'en';
+    }
+    if (want !== cur) { location.replace(PATH[want] + location.search + location.hash); }
+  } catch (e) {}
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<link rel="stylesheet" href="../assets/styles.css">
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="WorkBuddy AI 家に帰るガイド">
+      <span class="brand-mark">WB</span>
+      <span>WorkBuddy AI ガイド<small style="display:block;margin-top:-2px">ガイドと新規ユーザー ボーナス</small></span>
+    </a>
+    <nav class="nav-links" aria-label="ページナビゲーション">
+      <a href="#why">それは何ですか</a>
+      <a href="#features">能力</a>
+      <a href="#who">誰のためのものか</a>
+      <a href="#start">始めましょう</a>
+      <a href="#credits">クレジット</a>
+      <a href="#faq">よくある質問</a>
+    </nav>
+    <div class="nav-cta">
+      <div class="lang-pick" id="langPick">
+  <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-label="言語"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M2 10h16M10 2c2.6 2.3 3.9 5 3.9 8s-1.3 5.7-3.9 8c-2.6-2.3-3.9-5-3.9-8s1.3-5.7 3.9-8z"/></svg><span>日本語</span></button>
+  <ul class="lang-menu" role="menu">
+      <li><a href="/" hreflang="zh-CN" lang="zh-CN" data-lang="zh-CN" onclick="try{localStorage.setItem('wb_lang_pref','zh-CN')}catch(e){}">简体中文</a></li>
+      <li><a href="/en/" hreflang="en" lang="en" data-lang="en" onclick="try{localStorage.setItem('wb_lang_pref','en')}catch(e){}">English</a></li>
+      <li><a href="/zh-tw/" hreflang="zh-TW" lang="zh-TW" data-lang="zh-TW" onclick="try{localStorage.setItem('wb_lang_pref','zh-TW')}catch(e){}">繁體中文</a></li>
+      <li><a class="on" href="/ja/" hreflang="ja" lang="ja" data-lang="ja" onclick="try{localStorage.setItem('wb_lang_pref','ja')}catch(e){}">日本語</a></li>
+      <li><a href="/ko/" hreflang="ko" lang="ko" data-lang="ko" onclick="try{localStorage.setItem('wb_lang_pref','ko')}catch(e){}">한국어</a></li>
+      <li><a href="/de/" hreflang="de" lang="de" data-lang="de" onclick="try{localStorage.setItem('wb_lang_pref','de')}catch(e){}">Deutsch</a></li>
+      <li><a href="/fr/" hreflang="fr" lang="fr" data-lang="fr" onclick="try{localStorage.setItem('wb_lang_pref','fr')}catch(e){}">Français</a></li>
+      <li><a href="/es/" hreflang="es" lang="es" data-lang="es" onclick="try{localStorage.setItem('wb_lang_pref','es')}catch(e){}">Español</a></li>
+      <li><a href="/pt/" hreflang="pt" lang="pt" data-lang="pt" onclick="try{localStorage.setItem('wb_lang_pref','pt')}catch(e){}">Português</a></li>
+      <li><a href="/ru/" hreflang="ru" lang="ru" data-lang="ru" onclick="try{localStorage.setItem('wb_lang_pref','ru')}catch(e){}">Русский</a></li>
+      <li><a href="/it/" hreflang="it" lang="it" data-lang="it" onclick="try{localStorage.setItem('wb_lang_pref','it')}catch(e){}">Italiano</a></li>
+      <li><a href="/ar/" hreflang="ar" lang="ar" data-lang="ar" onclick="try{localStorage.setItem('wb_lang_pref','ar')}catch(e){}">العربية</a></li>
+      <li><a href="/id/" hreflang="id" lang="id" data-lang="id" onclick="try{localStorage.setItem('wb_lang_pref','id')}catch(e){}">Bahasa Indonesia</a></li>
+      <li><a href="/vi/" hreflang="vi" lang="vi" data-lang="vi" onclick="try{localStorage.setItem('wb_lang_pref','vi')}catch(e){}">Tiếng Việt</a></li>
+  </ul>
+</div>
+<script>(function(){var p=document.getElementById("langPick");if(!p)return;var b=p.querySelector(".lang-btn");b.addEventListener("click",function(e){e.stopPropagation();var o=p.classList.toggle("open");b.setAttribute("aria-expanded",String(o));});document.addEventListener("click",function(e){if(!p.contains(e.target)){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});document.addEventListener("keydown",function(e){if(e.key==="Escape"){p.classList.remove("open");b.setAttribute("aria-expanded","false");}});})();</script>
+      <a class="btn btn-primary btn-sm" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">無料でサインアップ · 450 クレジット<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+      </a>
+      <button class="nav-burger" id="burger" aria-label="ナビゲーションを開く" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="hero-badge"><b>TENCENT 著</b>実際の作業のためのデスクトップ AI エージェント</span>
+        <h1>新しい<br><span class="line2">AI <span class="mark">チームメイト</span>。</span></h1>
+        <p class="lead">ほとんどの AI ツールは答えを提供します。 <strong>WorkBuddy AI は完成した仕事をあなたに渡します</strong>。コンピュータ上のファイルを読み取り、ドキュメントやスプレッドシートを作成し、スライドデッキを作成し、スケジュールされたタスクを実行し、さらには人間のようにブラウザを操作します。あなたは結果を説明します - それは結果をもたらします。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">無料でサインアップ — 450 クレジットが付与されます<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#features">何ができるか見てみましょう</a>
+        </div>
+        <ul class="hero-facts">
+          <li>無料プラン：100クレジット/月</li>
+          <li>毎日のチェックイン: 25 クレジット</li>
+          <li>macOS / Windows</li>
+        </ul>
+      </div>
+
+      <div class="mock-wrap reveal">
+        <div class="hero-spin" aria-hidden="true"></div>
+        <span class="float-tag tag1"><i></i>チェックイン +25 クレジット</span>
+        <span class="float-tag tag2"><i></i>スケジュール済み · 毎日 09:00</span>
+        <div class="mock" role="img" aria-label="WorkBuddy AI は仕事中: 販売スプレッドシートを読み取り、分析し、スライドを作成し、PowerPoint ファイルをエクスポートしています">
+          <div class="mock-bar">
+            <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+            <span class="mock-title">WorkBuddy AI · 新しいタスク</span>
+          </div>
+          <div class="mock-body">
+            <div class="bubble user">このセールスシートを第 4 四半期のレビュー資料に変換します。金曜日までに必要です。</div>
+            <div class="bubble ai">
+              <div class="ai-head"><span class="spark">✦</span>WorkBuddy が表示されています</div>
+              <ul class="steps">
+                <li>ローカル ファイル sales_q4.xlsx を読み取り中 (3 つのワークシート)</li>
+                <li>前年比/前四半期比を比較し、最も急成長している 3 つのカテゴリーを見つける</li>
+                <li>6 つのスライドと 2 つのデータ チャートを構築する</li>
+                <li class="active">Q4-review.pptx をデスクトップにエクスポートしています…</li>
+              </ul>
+              <div class="result">
+                <span class="file-icon">P</span>
+                <div><strong>Q4-review.pptx</strong><span>6 スライド · 2.4 MB · デスクトップに保存</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TICKER ================= -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span class="ticker-item">ドキュメントを書く</span><span class="ticker-item">スプレッドシート</span><span class="ticker-item">スライドデッキ</span><span class="ticker-item">ローカルファイル</span><span class="ticker-item">スケジュールされたタスク</span><span class="ticker-item">ブラウザコントロール</span><span class="ticker-item">専門家</span><span class="ticker-item">スキル</span><span class="ticker-item">コネクタ</span><span class="ticker-item">図書館</span><span class="ticker-item">マルチモデル</span>
+      <span class="ticker-item">ドキュメントを書く</span><span class="ticker-item">スプレッドシート</span><span class="ticker-item">スライドデッキ</span><span class="ticker-item">ローカルファイル</span><span class="ticker-item">スケジュールされたタスク</span><span class="ticker-item">ブラウザコントロール</span><span class="ticker-item">専門家</span><span class="ticker-item">スキル</span><span class="ticker-item">コネクタ</span><span class="ticker-item">図書館</span><span class="ticker-item">マルチモデル</span>
+    </div>
+  </div>
+
+  <!-- ================= WHY ================= -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">なぜ WorkBuddy</span>
+        <h2>他の AI は答えを返します。<br>WorkBuddy は<em>結果を届けます</em>。</h2>
+        <p class="lead">別のチャットボックスではありません。これは、コンピューター上に常駐する AI ワークベンチです。ユーザーが離れている間も動作し、記憶し、動作し続けます。</p>
+      </div>
+      <div class="why-grid">
+        <article class="why-card reveal">
+          <span class="why-num">01 / ITアクト</span>
+          <h3>ただ話すだけではなく、実際に話すのです</h3>
+          <p>マシン上のファイルの読み取りと書き込みを行い、1 行のリクエストを完成した Word、Excel、PowerPoint、または Web ページに変換します。これらは「こうすればいいよ」という段落ではなく、ローカルに保存されます。</p>
+          <span class="glyph" aria-hidden="true">做</span>
+        </article>
+        <article class="why-card reveal d1">
+          <span class="why-num">02 / それは覚えています</span>
+          <h3>それはあなたのコンテキストを知っています</h3>
+          <p>Library は、ドキュメント、スプレッドシート、Web ページを 1 つのワークスペースに保管し、ファイル間の理解を可能にします。毎回背景を改めて説明する必要はありません。</p>
+          <span class="glyph" aria-hidden="true">记</span>
+        </article>
+        <article class="why-card reveal d2">
+          <span class="why-num">03 / それは単独で機能します</span>
+          <h3>スケジュールどおりに実行</h3>
+          <p>毎日のチェックイン、朝のレポート、サイトの監視、受信箱のトリアージなど、タスクと時間をわかりやすい言葉で説明します。時間通りに実行され、ログが残され、どこで詰まったのかを正確に教えてくれます。</p>
+          <span class="glyph" aria-hidden="true">干</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FEATURES ================= -->
+  <section class="features" id="features">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">能力</span>
+        <h2><br>毎週、6 つの用途に使用します。</h2>
+        <p class="lead">簡単なステータス レポートから完全に自動化されたワークフローまで、必要なものを選択してください。一度にすべてを学ぶ必要はありません。</p>
+      </div>
+      <div class="feat-grid">
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span>
+          <h3>ドキュメントとスライド</h3>
+          <p>Word、Excel、PowerPoint、Markdown のアウトラインから最終ファイルまで - テンプレートに合わせてフォーマットされ、納品前に校正されます。</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg></span>
+          <h3>スプレッドシートと分析</h3>
+          <p>乱雑なデータを整理し、数式を作成し、ピボット テーブル、グラフ、ダッシュボードを構築し、「だからどうしたのか」を明白な結論で導き出します。</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3M7 9h4M7 13h7"/></svg></span>
+          <h3>ローカルファイルとライブラリ</h3>
+          <p>自分のフォルダー内で読み取り、書き込み、整理、名前の一括変更を行います。ライブラリでは、主要なドキュメントとページをファイル間で検索できるようにしておきます。</p>
+        </article>
+        <article class="feat reveal">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg></span>
+          <h3>専門家 · スキル · コネクター</h3>
+          <p>100 人以上のドメイン専門家が実際の方法論をもたらし、スキルによってできることが拡張され、コネクタによってそれがすでに使用されているアプリやデータに接続されます。</p>
+        </article>
+        <article class="feat reveal d1">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></span>
+          <h3>自動化とスケジュールされたタスク</h3>
+          <p>いつ何をすべきかを分かりやすい言葉で伝えます。時間どおりに実行され、記録が保持され、実行が失敗した場所が正確にレポートされます。</p>
+        </article>
+        <article class="feat reveal d2">
+          <span class="feat-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9l2.5 2.5L7 14M12 14h5"/></svg></span>
+          <h3>ブラウザとデスクトップのコントロール</h3>
+          <p>ページを開いたり、調べたり、フォームに記入したり、スクリーンショットをキャプチャしたり、デスクトップ アプリを操作して、繰り返しクリックしたりデータ入力したりできます。</p>
+        </article>
+      </div>
+      <div class="feat-extra reveal">
+        <b>こちらも付属</b>
+        <span>モデル間の切り替え (無料: Auto、DeepSeek、GLM、Kimi など。有料プランでは GPT / Gemini / Grok を含む全ラインナップのロックが解除されます)</span>
+        <span>Slack、Telegram、または Discord 経由でタスクをリモート送信します</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO ================= -->
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">誰のためのものか</span>
+        <h2>誰がそれを最大限に活用できるでしょうか?</h2>
+        <p class="lead">一日の中で繰り返しや複数のステップが含まれる場合、または成果物ファイルで終わる場合には、それが役に立ちます。</p>
+      </div>
+      <div class="who-list">
+        <div class="who-item reveal">
+          <span class="n">01</span>
+          <div>
+            <h3>事務</h3>
+            <p>週次レポート、レビュー資料、会議メモ、スプレッドシートのクリーンアップと要約。一文で提出し、判決まで時間を守ってください。</p>
+            <span class="tagline">レポート、資料、会議メモ</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">02</span>
+          <div>
+            <h3>コンテンツとマーケティング</h3>
+            <p>調査、長文の下書き、レイアウト、ランディング ページ、パフォーマンス レビュー。アイデアから公開可能なアセットまで、その間の重労働を行います。</p>
+            <span class="tagline">リサーチ · 長文 · ランディング ページ</span>
+          </div>
+        </div>
+        <div class="who-item reveal">
+          <span class="n">03</span>
+          <div>
+            <h3>開発とデータ</h3>
+            <p>スクリプトの作成、コードの読み取り、エラーのデバッグ、分析の実行、ダッシュボードの構築、または反復的な Web ワークフローを自動化します。</p>
+            <span class="tagline">スクリプト · 分析 · 自動化</span>
+          </div>
+        </div>
+        <div class="who-item reveal d1">
+          <span class="n">04</span>
+          <div>
+            <h3>調査研究</h3>
+            <p>論文を読み、メモを整理し、マインド マップと改訂概要を作成し、散在する資料を 1 つの検索可能なライブラリに保管します。</p>
+            <span class="tagline">論文・メモ・マインドマップ</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= START ================= -->
+  <section class="section start" id="start">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">始めましょう</span>
+        <h2>3 つのステップ。<br>最初のタスクは 10 分で完了します。</h2>
+      </div>
+      <div class="steps3">
+        <article class="step reveal">
+          <h3>リンクからサインアップしてください</h3>
+          <p>WorkBuddy AI デスクトップ アプリをダウンロードし、このページの招待リンクからサインアップします。登録すると <strong>450 クレジット</strong> を獲得できます。ウェブサイトに直接アクセスするよりも多くのクレジットが得られます。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2l2.4 5 5.6.8-4 3.9.9 5.5L10 14.6 5.1 17.2 6 11.7 2 7.8 7.6 7z"/></svg>
+            <span>クレジットはすぐに反映されます。「マイ クレジット」で確認してください。</span>
+          </div>
+        </article>
+        <article class="step reveal d1">
+          <h3>最初のメッセージを送信する</h3>
+          <p>実際のタスクを与えてください。「デスクトップ上のスプレッドシートを棒グラフに変える」、または「週次レポートのテンプレートを作成する」などです。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10l4 4 8-8"/></svg>
+            <span>最初のメッセージを送信することで、招待がカウントされます (紹介報酬の条件)。</span>
+          </div>
+        </article>
+        <article class="step reveal d2">
+          <h3>毎日チェックイン</h3>
+          <p>アバター メニュー →「チェックイン」を開きます。北京時間 (UTC+8) 0:00 にリセットされます。無料プランは 1 日 25 クレジット、さらに累計 3 日・7 日・14 日でボーナス クレジットがもらえます。</p>
+          <div class="hint">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5v5l3 2"/><circle cx="10" cy="10" r="8"/></svg>
+            <span>今月は今日を含めてチェックイン日が 14 日残っています。チェックインを逃さないと、3 つのボーナスすべてのロックが解除されます。</span>
+          </div>
+        </article>
+      </div>
+      <div class="start-cta reveal">
+        <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">今すぐサインアップ — 450 クレジットを獲得<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+        </a>
+        <span class="note">このページのリンク経由 · クレジットはすぐに届きます · 無料プランで動作します</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= CREDITS ================= -->
+  <section class="section" id="credits">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">クレジットと特典</span>
+        <h2>クレジットの計算を、<br>一行ずつ。</h2>
+        <p class="lead">WorkBuddy は AI の使用量をクレジット単位で計測します。プランの毎月のクレジットのほかに、サインアップ ボーナス、毎日のチェックイン、紹介はすべて完全に無料のソースです。</p>
+      </div>
+
+      <div class="credit-grid">
+        <article class="credit-card reveal">
+          <span class="kicker">このページからお申し込みの場合</span>
+          <div class="big-num"><b>450</b><span>ウェルカムクレジット</span></div>
+          <h3>登録時のあなたのもの</h3>
+          <p>招待リンクを通じて登録した友達には 450 ボーナス クレジットが与えられます。それに加えて、無料プランには毎月 100 プラン クレジットが含まれており、通常は毎日の軽い使用には十分です。</p>
+          <ul class="credit-list">
+            <li><span>アプリに表示される新規ユーザー歓迎 + 紹介ボーナス</span></li>
+            <li><span>プラン クレジットとトップアップ クレジットのスタック</span></li>
+          </ul>
+        </article>
+
+        <article class="credit-card dark reveal d1">
+          <span class="kicker">招待者（サイト所有者）</span>
+          <div class="big-num"><b>100</b><span>クレジット / 招待の成功</span></div>
+          <h3>最大 15 名 — 合計 1,700 クレジット</h3>
+          <p>招待が成功するたびに 100 クレジット (上限は 15)。3 回目と 5 回目の招待ではそれぞれさらに +100 が追加されます。</p>
+          <div class="ladder" aria-hidden="true">
+            <span class="ladder-node"><i class="ladder-dot"></i>1位</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>2番目</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>3回目+100</span>
+            <span class="ladder-node"><i class="ladder-dot"></i>4位</span>
+            <span class="ladder-node bonus"><i class="ladder-dot"></i>5回目+100</span>
+          </div>
+          <ul class="credit-list">
+            <li><span>友達がリンク経由で登録し、アプリで最初のメッセージを送信したときにカウントされます</span></li>
+            <li><span>15 × 100 + 2 × 100 = <b>1,700 クレジット</b> (フル容量時)</span></li>
+          </ul>
+        </article>
+      </div>
+
+      <div style="margin-top:28px" class="reveal">
+        <span class="eyebrow">毎日のチェックイン · 無料利用枠</span>
+        <div class="checkin-strip" style="margin-top:16px">
+          <div class="checkin-cell accent"><div class="lab">毎日のチェックイン</div><div class="val">25<small>クレジット/日</small></div></div>
+          <div class="checkin-cell"><div class="lab">3日間累計</div><div class="val">+50<small>クレジット</small></div></div>
+          <div class="checkin-cell"><div class="lab">7日間累計</div><div class="val">+50<small>クレジット</small></div></div>
+          <div class="checkin-cell"><div class="lab">14日間累計</div><div class="val">+100<small>クレジット</small></div></div>
+        </div>
+        <div class="checkin-note">
+          <span>1 日に 1 回、00:00 UTC+8 にリセットされます</span>
+          <span>累積 — 欠席した日によってカウントがリセットされることはありません。毎月1日に再開します</span>
+          <span>チェックイン クレジットは当月のみ有効で、1 日に消去されます。</span>
+          <span>Pro / Pro+ / Ultra は 1 日あたり 50 / 100 / 200 クレジットを獲得できます</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FAQ ================= -->
+  <section class="section" id="faq" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <span class="eyebrow">よくある質問</span>
+        <h2>あなたが抱くかもしれない質問。</h2>
+      </div>
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>WorkBuddy AI は無料ですか?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>はい、無料プランがあります。無料には、毎月 100 プラン クレジットと、Auto、Hy4、Hy3、DeepSeek-V4.1-Flash、GLM-5.3、Kimi-K3 などへのアクセスが含まれます。有料プラン — Pro ($10/月、毎月請求)、Pro+ ($25/月)、Ultra ($100/月) — には、はるかに多くのプラン クレジット、より高い毎日のチェックイン特典、およびフル モデル ラインナップが追加されます。 GPT / Gemini / グロク。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>このページからのサインアップと公式サイトからのサインアップの違いは何ですか?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>同じ製品、同じ価格、同じアプリ。唯一の違いは、このページの招待リンクを通じて、追加の <strong> 450 ウェルカム クレジット</strong> (アプリに表示されているとおり) を獲得し、私は招待者として 100 クレジットの紹介報酬を受け取ります。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>招待はいつカウントされますか?どこで見られますか?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>友人はあなたのリンクを通じて登録し、WorkBuddy デスクトップ アプリで最初のメッセージを送信します。招待者は、アバターメニュー→「友達を招待」→「招待履歴」で進行状況と獲得したクレジットを追跡できます。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>チェックイン クレジットの有効期限はありますか?一日欠席した場合はどうなりますか?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>チェックインおよびマイルストーン クレジットは当月のみ有効で、翌月 1 日に消去されます。毎月の日数カウントも 1 日に再開されます。逃した日を取り戻すことはできませんが、すでに蓄積した日数がリセットされることはありません。クレジットは有効期限が切れた順に消費されるため、チェックイン クレジットを最初に使用してください。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>どのシステムがサポートされていますか?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>macOS および Windows デスクトップ アプリ。チェックインはデスクトップのみです。アシスタントを Slack、Telegram、または Discord に接続して、携帯電話からタスクを送信することもできます。</p>
+          </div>
+        </details>
+        <details class="faq-item">
+          <summary>クレジットが不足していますか?<span class="plus" aria-hidden="true"></span></summary>
+          <div class="a">
+            <p>価値の高い順に、毎日チェックインを続ける (無料の 1 か月はおよそ 950 ～ 975 クレジット)、実際の友人や同僚を招待し、次にチャージする (100 クレジットで 2 ドルから、有効期間は 1 か月)、またはアップグレードします。追加のアカウントを作成したり、報酬のスクリプトを作成したりしないでください。公式ルールでは、報酬は回収され、資格が取り消されると規定されています。</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="final">
+    <div class="wrap">
+      <div class="final-inner reveal">
+        <span class="eyebrow" style="color:rgba(244,239,228,.6)">今日から始めましょう</span>
+        <h2>今日、最初の面倒な仕事を任せてみてください。<br>未来のあなたが感謝します。</h2>
+        <p class="lead">サインアップには 1 分かかります。このページのリンクを通じて、このハウスで 450 クレジットを獲得できます。これは、ドキュメント、スプレッドシート、スライドを端から端まで試してみるのに十分です。</p>
+        <div class="final-actions">
+          <a class="btn btn-primary" href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">無料でサインアップ — 450 クレジットを獲得<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>
+          </a>
+          <button class="copy-btn" id="copyInvite" type="button" data-url="https://workbuddy.ai/invite?code=N9EDD74P">
+            <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2"/><path d="M13 7V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/></svg>
+            <span class="url" id="copyLabel">workbuddy.ai/invite?code=N9EDD74P</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <span class="brand-mark" style="width:32px;height:32px;border-radius:9px;font-size:12px">WB</span>WorkBuddy AI ガイド</div>
+      <div class="footer-links">
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">公式サイト</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">ドキュメント</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">チェックインのルール</a>
+        <a href="https://workbuddy.ai/invite?code=N9EDD74P" target="_blank" rel="noopener">クレジットの説明</a>
+        <a href="mailto:hello@dola.cn">連絡先: hello@dola.cn</a>
+        <a href="#top">トップに戻る</a>
+      </div>
+    </div>
+    <div class="disclosure">
+      <p><strong>開示:</strong> これは個人によって書かれた独立したガイドであり、<strong>公式のTencentページ</strong>ではありません。このページのすべてのサインアップ ボタンは、私の個人的な招待リンク (<code>workbuddy.ai/invite?code=N9EDD74P</code>) を使用しています。それを通じて登録すると、450 ウェルカム クレジットを受け取り、招待者として私は 100 クレジットの紹介報酬を受け取ります。余分な費用はかかりません。</p>
+      <p>機能、価格設定、クレジット ルールは、WorkBuddy の公式ドキュメント (クレジット、価格設定、チェックイン) とデスクトップ アプリの表示内容から要約されています。バージョン間で変更される可能性があります。最新情報についてはアプリおよび公式サイトを参照してください。 WorkBuddy AI は Tencent 製品です。このページは Tencent と提携または認可されていません。</p>
+    </div>
+    <div class="footer-meta">
+      <span>© <span id="year">2026</span>WorkBuddy AI ガイド · 独立したページ</span>
+      <span>最終更新日 · 2026-12-18</span>
+    </div>
+  </div>
+</footer>
+
+
+<script>
+(function(){
+  var header = document.getElementById('siteHeader');
+  var onScroll = function(){
+    if (window.scrollY > 12) header.classList.add('scrolled');
+    else header.classList.remove('scrolled');
+  };
+  onScroll();
+  window.addEventListener('scroll', onScroll, {passive:true});
+
+  var items = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); }
+      });
+    }, {threshold:.12, rootMargin:'0px 0px -8% 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  } else {
+    items.forEach(function(el){ el.classList.add('in'); });
+  }
+
+  var faqs = document.querySelectorAll('.faq-item');
+  faqs.forEach(function(d){
+    d.addEventListener('toggle', function(){
+      if (d.open){ faqs.forEach(function(o){ if (o !== d) o.open = false; }); }
+    });
+  });
+
+  var btn = document.getElementById('copyInvite');
+  var label = document.getElementById('copyLabel');
+  var raw = btn.getAttribute('data-url');
+  var showCopied = function(){
+    btn.classList.add('copied');
+    label.textContent = 'コピーしました - 共有してください';
+    clearTimeout(btn._t);
+    btn._t = setTimeout(function(){
+      btn.classList.remove('copied');
+      label.textContent = 'workbuddy.ai/invite?code=N9EDD74P';
+    }, 2200);
+  };
+  btn.addEventListener('click', function(){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(raw).then(showCopied).catch(function(){ fallback(); });
+    } else { fallback(); }
+    function fallback(){
+      var ta = document.createElement('textarea');
+      ta.value = raw; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showCopied(); } catch(e){}
+      document.body.removeChild(ta);
+    }
+  });
+
+  var burger = document.getElementById('burger');
+  if (burger){
+    burger.addEventListener('click', function(){
+      var open = document.querySelector('.nav-links');
+      var expanded = burger.getAttribute('aria-expanded') === 'true';
+      burger.setAttribute('aria-expanded', String(!expanded));
+      if (!expanded){
+        open.style.display = 'flex';
+        open.style.position = 'absolute';
+        open.style.top = '72px'; open.style.left = '18px'; open.style.right = '18px';
+        open.style.flexDirection = 'column'; open.style.alignItems = 'flex-start';
+        open.style.gap = '4px'; open.style.padding = '14px 18px';
+        open.style.background = '#fffdf7';
+        open.style.border = '1px solid rgba(19,22,27,.13)';
+        open.style.borderRadius = '16px';
+        open.style.boxShadow = '0 24px 50px -24px rgba(19,22,27,.4)';
+        open.querySelectorAll('a').forEach(function(a){
+          a.style.display = 'block'; a.style.padding = '9px 4px'; a.style.width = '100%';
+          a.addEventListener('click', function(){ open.style.display = ''; burger.setAttribute('aria-expanded','false'); });
+        });
+      } else {
+        open.style.display = '';
+      }
+    });
+  }
+
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  try {
+    var pref = null;
+    try { pref = localStorage.getItem('wb_lang_pref'); } catch (e) {}
+    var lang = (navigator.language || '').toLowerCase();
+    if (!pref && lang && lang.indexOf('zh') === 0) {
+      var sg = document.getElementById('langSuggest');
+      if (sg) sg.hidden = false;
+    }
+  } catch(e){}
+})();
+</script>
+</body>
+</html>
