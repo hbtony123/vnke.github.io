@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://vnke.com/</loc><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://vnke.com/en/</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://vnke.com/zh-tw/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/ja/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/ko/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/de/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/fr/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/es/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/pt/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/ru/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/it/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/ar/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/id/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://vnke.com/vi/</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+</urlset>
